@@ -241,8 +241,8 @@
             <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
                 <div class="lg:col-span-4">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-12 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm">
-                            <x-public.picture src="images/logo/puj-sm.png"
+                        <div class="flex h-12 w-14 shrink-0 items-center justify-center">
+                            <x-public.picture src="images/logo/logo-white.png"
                                               alt="Logo {{ $companyName }}"
                                               picture-class="flex h-full w-full items-center justify-center"
                                               class="h-full w-full object-contain" />
