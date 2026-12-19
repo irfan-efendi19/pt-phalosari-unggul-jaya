@@ -1,0 +1,183 @@
+<?php
+
+namespace App\Filament\Support;
+
+use App\Exceptions\ImageOptimizationException;
+use App\Services\ImageOptimizer;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
+use Filament\Notifications\Notification;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+
+class OptimizedFileUpload
+{
+    /**
+     * Configure a Filament FileUpload component to accept only supported raster images
+     * and automatically convert/compress uploads to WebP via ImageOptimizer.
+     */
+    public static function configureImage(
+        FileUpload $upload,
+        string $directory,
+        ?string $disk = null,
+        ?int $maxWidth = null,
+        ?int $quality = null,
+    ): FileUpload {
+        $targetDisk = $disk ?? (string) config('image.disk', 'public');
+        /** @var array<int, string> $allowedMimes */
+        $allowedMimes = config('image.allowed_mimes', [
+            'image/jpeg',
+            'image/png',
+            'image/gif',
+            'image/bmp',
+            'image/x-ms-bmp',
+            'image/webp',
+        ]);
+        $maxUploadKb = (int) config('image.max_upload_kb', 10240);
+
+        return $upload
+            ->disk($targetDisk)
+            ->directory($directory)
+            ->acceptedFileTypes($allowedMimes)
+            ->maxSize($maxUploadKb)
+            ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality): string {
+                try {
+                    return app(ImageOptimizer::class)->store(
+                        file: $file,
+                        directory: $directory,
+                        disk: $targetDisk,
+                        maxWidth: $maxWidth,
+                        quality: $quality,
+                    );
+                } catch (ImageOptimizationException $exception) {
+                    static::notifyAndFail($component->getStatePath(), $exception->getMessage());
+                }
+            });
+    }
+
+    /**
+     * Configure a Filament FileUpload component that accepts both PDF documents
+     * and images. Images are converted to WebP; PDFs are stored safely with a unique name.
+     *
+     * @param  array<int, string>  $documentMimes
+     */
+    public static function configureDocumentOrImage(
+        FileUpload $upload,
+        string $directory,
+        array $documentMimes = ['application/pdf'],
+        ?string $disk = null,
+        ?int $maxWidth = null,
+        ?int $quality = null,
+    ): FileUpload {
+        $targetDisk = $disk ?? (string) config('image.disk', 'public');
+        /** @var array<int, string> $imageMimes */
+        $imageMimes = config('image.allowed_mimes', []);
+        $maxUploadKb = (int) config('image.max_upload_kb', 10240);
+
+        return $upload
+            ->disk($targetDisk)
+            ->directory($directory)
+            ->acceptedFileTypes(array_values(array_unique([...$documentMimes, ...$imageMimes])))
+            ->maxSize($maxUploadKb)
+            ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file) use ($directory, $documentMimes, $targetDisk, $maxWidth, $quality): string {
+                $optimizer = app(ImageOptimizer::class);
+
+                if ($optimizer->isAllowedImage($file)) {
+                    try {
+                        return $optimizer->store(
+                            file: $file,
+                            directory: $directory,
+                            disk: $targetDisk,
+                            maxWidth: $maxWidth,
+                            quality: $quality,
+                        );
+                    } catch (ImageOptimizationException $exception) {
+                        static::notifyAndFail($component->getStatePath(), $exception->getMessage());
+                    }
+                }
+
+                $realPath = $file->getRealPath();
+                $detectedMime = $realPath !== false ? $optimizer->detectMimeType($realPath) : '';
+
+                if (! in_array($detectedMime, $documentMimes, true)) {
+                    static::notifyAndFail(
+                        $component->getStatePath(),
+                        'Format file tidak didukung. Unggah dokumen PDF atau gambar (JPG, PNG, GIF statis, BMP, WebP).'
+                    );
+                }
+
+                $extension = $detectedMime === 'application/pdf' ? 'pdf' : 'bin';
+                $filename = sprintf('%s-%d.%s', Str::uuid()->toString(), now()->timestamp, $extension);
+                $trimmedDirectory = trim($directory, '/');
+                $path = $trimmedDirectory !== '' ? $trimmedDirectory.'/'.$filename : $filename;
+
+                $contents = $realPath !== false ? file_get_contents($realPath) : false;
+
+                if ($contents === false || ! Storage::disk($targetDisk)->put($path, $contents, ['visibility' => 'public'])) {
+                    static::notifyAndFail(
+                        $component->getStatePath(),
+                        'Gagal menyimpan dokumen yang diunggah.'
+                    );
+                }
+
+                return $path;
+            });
+    }
+
+    /**
+     * Configure a Filament RichEditor component so uploaded image attachments
+     * are automatically converted and compressed to WebP via ImageOptimizer.
+     */
+    public static function configureRichEditor(
+        RichEditor $editor,
+        string $directory,
+        ?string $disk = null,
+        ?int $maxWidth = null,
+        ?int $quality = null,
+    ): RichEditor {
+        $targetDisk = $disk ?? (string) config('image.disk', 'public');
+        /** @var array<int, string> $allowedMimes */
+        $allowedMimes = config('image.allowed_mimes', []);
+        $maxUploadKb = (int) config('image.max_upload_kb', 10240);
+
+        return $editor
+            ->fileAttachmentsDisk($targetDisk)
+            ->fileAttachmentsDirectory($directory)
+            ->fileAttachmentsVisibility('public')
+            ->fileAttachmentsAcceptedFileTypes($allowedMimes)
+            ->fileAttachmentsMaxSize($maxUploadKb)
+            ->saveUploadedFileAttachmentUsing(function (RichEditor $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality): string {
+                try {
+                    return app(ImageOptimizer::class)->store(
+                        file: $file,
+                        directory: $directory,
+                        disk: $targetDisk,
+                        maxWidth: $maxWidth,
+                        quality: $quality,
+                    );
+                } catch (ImageOptimizationException $exception) {
+                    static::notifyAndFail($component->getStatePath(), $exception->getMessage());
+                }
+            });
+    }
+
+    /**
+     * Send an error toast notification and throw a field-level validation exception.
+     *
+     * @throws ValidationException
+     */
+    protected static function notifyAndFail(string $statePath, string $message): never
+    {
+        Notification::make()
+            ->danger()
+            ->title('Upload gambar gagal')
+            ->body($message)
+            ->send();
+
+        throw ValidationException::withMessages([
+            $statePath => $message,
+        ]);
+    }
+}

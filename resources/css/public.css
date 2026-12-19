@@ -1,0 +1,290 @@
+@import 'tailwindcss';
+
+@source '../../resources/views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-mono: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    /* Hygienic Sky-Porcelain Studio Canvas */
+    --color-canvas: #F3F8FC;
+    --color-surface: #FFFFFF;
+    --color-stone-band: #E7F2FA;
+    --color-ink: #0D1E2D;
+    --color-ink-muted: #475D70;
+    --color-hairline: #D4E4F1;
+
+    /* Phalosari Brand Cerulean & Cobalt Blue (puj.png + PIN POST) */
+    --color-brand: #1A71AD;
+    --color-brand-dark: #104E7C;
+    --color-brand-bright: #2B8BCB;
+    --color-brand-sky: #8ACBF3;
+    --color-brand-soft: #E5F3FC;
+
+    /* PIN POST Signature Highlight Yellow & Verified Green */
+    --color-highlight: #FFE11B;
+    --color-verified: #22A83A;
+    --color-verified-soft: #E8F8EC;
+
+    /* PUJ Logo Secondary Orange (#E37716) & Crimson Arrow (#D71F23) */
+    --color-amber-brand: #E37716;
+    --color-amber-deep: #B85B08;
+    --color-amber-soft: #FEF4EA;
+    --color-crimson: #D71F23;
+    --color-crimson-soft: #FDECEC;
+
+    /* Cold-Chain Spec Accent */
+    --color-cold: #156A9E;
+    --color-cold-soft: #E5F3FC;
+}
+
+/* Hero ambient & entrance motion */
+@keyframes puj-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -10px, 0);
+    }
+}
+
+@keyframes puj-drift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+        transform: translate3d(22px, -14px, 0) scale(1.08);
+    }
+    66% {
+        transform: translate3d(-16px, 12px, 0) scale(0.94);
+    }
+}
+
+@keyframes puj-pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 168, 58, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(34, 168, 58, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 168, 58, 0);
+    }
+}
+
+@keyframes puj-highlight-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -3px, 0);
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: #F3F8FC;
+        color: #0D1E2D;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* Keep anchor targets clear of the sticky header */
+    [id] {
+        scroll-margin-top: 6rem;
+    }
+
+    :where(a, button, summary, [role='button']):focus-visible {
+        outline: 2px solid var(--color-brand-bright);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background-color: var(--color-brand);
+        color: #ffffff;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        font: inherit;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+
+        [data-aos] {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    }
+}
+
+@layer components {
+    /* PIN POST Signature Highlight Heading Block (e.g., "Jaminan Mutu", "Kontak Resmi") */
+    .puj-highlight-block {
+        @apply inline-block rounded-lg bg-highlight px-3.5 py-1 font-extrabold tracking-tight text-ink shadow-[0_3px_10px_rgba(255,225,27,0.28)];
+    }
+
+    /* PIN POST Translucent Frosted Glass Pill Card */
+    .puj-glass-pill {
+        @apply rounded-2xl border border-white/85 bg-white/80 shadow-[0_8px_24px_rgba(16,78,124,0.10)] backdrop-blur-md;
+    }
+
+    /* PIN POST White Action Pill with Circular Crimson-Orange Arrow Badge */
+    .puj-action-pill {
+        @apply inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-ink shadow-[0_6px_18px_rgba(13,30,45,0.12)] ring-1 ring-hairline transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(26,113,173,0.18)];
+    }
+
+    .puj-action-pill-icon {
+        @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-crimson to-amber-brand text-[10px] text-white transition-transform duration-200;
+    }
+
+    .puj-action-pill:hover .puj-action-pill-icon {
+        transform: translateX(2px);
+    }
+
+    /* Solid brand variant of the action pill */
+    .puj-action-pill.puj-action-pill-solid {
+        background-image: linear-gradient(135deg, var(--color-brand-bright), var(--color-brand));
+        color: #ffffff;
+        box-shadow: 0 10px 24px rgba(26, 113, 173, 0.28);
+        --tw-ring-color: transparent;
+    }
+
+    .puj-action-pill.puj-action-pill-solid:hover {
+        background-image: linear-gradient(135deg, var(--color-brand), var(--color-brand-dark));
+        box-shadow: 0 14px 30px rgba(16, 78, 124, 0.34);
+    }
+
+    .puj-action-pill-solid .puj-action-pill-icon {
+        background-image: none;
+        background-color: var(--color-highlight);
+        color: var(--color-ink);
+    }
+
+    /* Shared buttons */
+    .puj-btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .puj-btn-primary {
+        @apply bg-brand text-white shadow-[0_8px_20px_rgba(26,113,173,0.24)] hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_12px_26px_rgba(16,78,124,0.30)];
+    }
+
+    .puj-btn-wa {
+        @apply bg-verified text-white shadow-[0_8px_20px_rgba(34,168,58,0.22)] hover:-translate-y-0.5 hover:bg-emerald-600;
+    }
+
+    .puj-btn-outline {
+        @apply border border-hairline bg-surface text-ink hover:-translate-y-0.5 hover:border-brand-bright hover:text-brand;
+    }
+
+    /* Hero animated helpers */
+    .puj-hero-blob {
+        animation: puj-drift 14s ease-in-out infinite;
+        will-change: transform;
+    }
+
+    .puj-hero-blob-alt {
+        animation: puj-drift 18s ease-in-out infinite reverse;
+        animation-delay: -6s;
+        will-change: transform;
+    }
+
+    .puj-hero-visual {
+        animation: puj-float 6s ease-in-out infinite;
+        will-change: transform;
+    }
+
+    .puj-status-dot {
+        animation: puj-pulse-ring 2s ease-out infinite;
+    }
+
+    .puj-hero-highlight {
+        animation: puj-highlight-float 5s ease-in-out infinite;
+        box-shadow: 0 6px 18px rgba(255, 225, 27, 0.35);
+        will-change: transform;
+        backface-visibility: hidden;
+    }
+
+    /* Decorative background helpers */
+    .puj-dot-grid {
+        background-image: radial-gradient(circle, rgba(16, 78, 124, 0.18) 1px, transparent 1px);
+        background-size: 22px 22px;
+    }
+
+    .puj-mask-fade-center {
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+        mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+    }
+
+    .puj-mask-fade-bottom {
+        -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+    }
+
+    /* Form controls */
+    .puj-label {
+        @apply block text-xs font-bold tracking-wide text-ink;
+    }
+
+    .puj-input {
+        @apply block w-full rounded-xl border border-hairline bg-canvas px-4 py-2.5 text-sm text-ink shadow-[inset_0_1px_2px_rgba(13,30,45,0.03)] transition duration-200 placeholder:text-ink-muted/55 hover:border-brand-sky/80 focus:border-brand focus:bg-surface focus:outline-none focus:ring-4 focus:ring-brand/15;
+    }
+
+    .puj-textarea {
+        @apply min-h-28 resize-y leading-relaxed;
+    }
+
+    .puj-checkbox {
+        @apply mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-hairline accent-[var(--color-brand)];
+    }
+
+    /* Selectable product option card on the RFQ form */
+    .puj-check-card {
+        @apply relative flex cursor-pointer items-start gap-3 rounded-xl border border-transparent p-2.5 text-xs transition duration-200 hover:border-hairline hover:bg-surface;
+    }
+
+    .puj-check-card:has(input:checked) {
+        border-color: color-mix(in oklab, var(--color-brand) 42%, transparent);
+        background-color: var(--color-brand-soft);
+        box-shadow: 0 6px 16px rgba(16, 78, 124, 0.08);
+    }
+
+    /* Statistics band value */
+    .puj-stat-value {
+        @apply font-mono text-xl font-extrabold leading-tight tracking-tight tabular-nums sm:text-2xl;
+    }
+
+    /* Softer alert treatments */
+    .puj-alert-success {
+        @apply rounded-2xl border border-verified/30 bg-verified-soft p-5 text-sm text-ink;
+    }
+
+    .puj-alert-error {
+        @apply rounded-2xl border border-crimson/25 bg-crimson-soft p-4 text-xs text-crimson;
+    }
+}

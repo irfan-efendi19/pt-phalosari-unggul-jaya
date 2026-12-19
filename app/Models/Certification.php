@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Models;
+
+use App\Concerns\LogsAdminActivity;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+
+/**
+ * @property int $id
+ * @property string $title
+ * @property string $issuer
+ * @property string $certificate_number
+ * @property Carbon|null $issued_at
+ * @property Carbon|null $valid_until
+ * @property bool $is_lifetime
+ * @property string|null $scope
+ * @property string|null $description
+ * @property string|null $logo_path
+ * @property string|null $document_path
+ * @property int $sort_order
+ * @property bool $is_published
+ */
+class Certification extends Model
+{
+    use LogsAdminActivity;
+
+    protected $fillable = [
+        'title',
+        'issuer',
+        'certificate_number',
+        'issued_at',
+        'valid_until',
+        'is_lifetime',
+        'scope',
+        'description',
+        'logo_path',
+        'document_path',
+        'sort_order',
+        'is_published',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'issued_at' => 'date',
+            'valid_until' => 'date',
+            'is_lifetime' => 'boolean',
+            'is_published' => 'boolean',
+            'sort_order' => 'integer',
+        ];
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true)->orderBy('sort_order');
+    }
+
+    public function getLogoUrlAttribute(): ?string
+    {
+        if (blank($this->logo_path)) {
+            return null;
+        }
+
+        if (Str::startsWith($this->logo_path, ['http://', 'https://', '/'])) {
+            return $this->logo_path;
+        }
+
+        if (file_exists(public_path($this->logo_path))) {
+            return asset($this->logo_path);
+        }
+
+        return asset('storage/'.ltrim($this->logo_path, '/'));
+    }
+
+    public function getDocumentUrlAttribute(): ?string
+    {
+        if (blank($this->document_path)) {
+            return null;
+        }
+
+        if (Str::startsWith($this->document_path, ['http://', 'https://', '/'])) {
+            return $this->document_path;
+        }
+
+        if (Str::startsWith($this->document_path, 'documents/')) {
+            return asset($this->document_path);
+        }
+
+        return asset('storage/'.$this->document_path);
+    }
+
+    public function validityLabel(): string
+    {
+        if ($this->is_lifetime) {
+            return 'Berlaku Tetap (Selama Produk/Proses Sesuai Standar)';
+        }
+
+        if ($this->valid_until) {
+            return 'Berlaku s.d. '.$this->valid_until->translatedFormat('d M Y');
+        }
+
+        return 'Aktif';
+    }
+}

@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Filament\Resources\JobApplications\Tables;
+
+use App\Models\JobApplication;
+use Filament\Actions\Action;
+use Filament\Actions\EditAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Storage;
+
+class JobApplicationsTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('applicant_name')
+                    ->label('Nama Pelamar')
+                    ->searchable()
+                    ->weight('bold')
+                    ->description(fn (JobApplication $record): string => $record->email.' · '.$record->phone),
+                TextColumn::make('jobOpening.title')
+                    ->label('Lowongan')
+                    ->searchable(),
+                TextColumn::make('city')
+                    ->label('Domisili'),
+                TextColumn::make('education')
+                    ->label('Pendidikan'),
+                TextColumn::make('status')
+                    ->label('Status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'baru' => 'warning',
+                        'ditinjau' => 'info',
+                        'wawancara' => 'primary',
+                        'diterima' => 'success',
+                        'ditolak' => 'danger',
+                        default => 'gray',
+                    })
+                    ->formatStateUsing(fn (string $state): string => JobApplication::STATUSES[$state] ?? ucfirst($state)),
+                TextColumn::make('created_at')
+                    ->label('Dikirim')
+                    ->dateTime('d M Y H:i')
+                    ->sortable(),
+            ])
+            ->defaultSort('created_at', 'desc')
+            ->filters([
+                SelectFilter::make('status')
+                    ->label('Status')
+                    ->options(JobApplication::STATUSES),
+                SelectFilter::make('job_opening_id')
+                    ->label('Lowongan')
+                    ->relationship('jobOpening', 'title'),
+            ])
+            ->recordActions([
+                Action::make('downloadCv')
+                    ->label('Unduh CV')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->action(function (JobApplication $record) {
+                        if (! Storage::disk('local')->exists($record->cv_path)) {
+                            return null;
+                        }
+
+                        return Storage::disk('local')->download($record->cv_path);
+                    }),
+                EditAction::make(),
+            ]);
+    }
+}

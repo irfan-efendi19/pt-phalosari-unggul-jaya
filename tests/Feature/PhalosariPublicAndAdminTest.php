@@ -1,0 +1,188 @@
+<?php
+
+use App\Filament\Resources\Products\ProductResource;
+use App\Filament\Resources\QuoteRequests\QuoteRequestResource;
+use App\Filament\Resources\Users\UserResource;
+use App\Mail\QuoteRequestConfirmationMail;
+use App\Mail\QuoteRequestSalesNotificationMail;
+use App\Models\ActivityLog;
+use App\Models\CatalogDownload;
+use App\Models\JobApplication;
+use App\Models\JobOpening;
+use App\Models\Product;
+use App\Models\ProductCategory;
+use App\Models\QuoteRequest;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+
+beforeEach(function (): void {
+    $this->seed(DatabaseSeeder::class);
+});
+
+test('all public pages render successfully', function (): void {
+    $category = ProductCategory::query()->firstOrFail();
+    $product = Product::query()->firstOrFail();
+    $job = JobOpening::query()->firstOrFail();
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('PT. Phalosari Unggul Jaya')
+        ->assertSee('Fasilitas RPA PT. Phalosari Unggul Jaya')
+        ->assertSee('ABF (Air Blast Freezer)')
+        ->assertSee('Gudang Cold Storage');
+    $this->get(route('about'))
+        ->assertOk()
+        ->assertSee('Visi Perusahaan')
+        ->assertSee('±8.000 ekor per jam')
+        ->assertSee('Eviscerasi')
+        ->assertSee('Marinasi')
+        ->assertSee('16 ruang pembekuan cepat')
+        ->assertSee('±1.000 ton');
+    $this->get(route('products.index'))->assertOk()->assertSee($product->name);
+    $this->get(route('products.category', $category))->assertOk()->assertSee($category->name);
+    $this->get(route('products.show', $product))->assertOk()->assertSee('Spesifikasi Standar QAQC');
+    $this->get(route('certifications'))->assertOk()->assertSee('ID35410000184210824');
+    $this->get(route('careers.index'))->assertOk()->assertSee($job->title);
+    $this->get(route('careers.show', $job))->assertOk()->assertSee('Kirim Lamaran');
+    $this->get(route('contact'))->assertOk()->assertSee('Formulir Permintaan Penawaran');
+    $this->get(route('privacy'))->assertOk()->assertSee('UU PDP');
+    $this->get(route('sitemap'))->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+    $this->get(route('robots'))->assertOk()->assertSee('Sitemap:');
+});
+
+test('product catalog filters by category, storage type, and keyword', function (): void {
+    $this->get(route('products.index', ['kategori' => 'mdm']))
+        ->assertOk()
+        ->assertSee('MDM Diva')
+        ->assertSee('MDM Permata');
+
+    $this->get(route('products.index', ['kategori' => 'produk-parting']))
+        ->assertOk()
+        ->assertSee('Potongan Karkas Utuh')
+        ->assertSee('Potongan Paha &amp; Dada', false)
+        ->assertSee('AP 4')
+        ->assertSee('Dada Utuh');
+
+    $this->get(route('products.index', ['q' => 'SBB Dice']))
+        ->assertOk()
+        ->assertSee('SBB Dice');
+
+    $this->get(route('products.index', ['suhu' => 'chilled']))
+        ->assertOk()
+        ->assertSee('SP (Karkas Reguler)');
+});
+
+test('catalog pdf download returns pdf and records download metric', function (): void {
+    $response = $this->post(route('catalog.download'), [
+        'name' => 'Andi Procurement',
+        'company' => 'PT Mitra Kuliner',
+        'email' => 'andi@mitrakuliner.id',
+    ]);
+
+    $response->assertOk();
+    $response->assertHeader('Content-Type', 'application/pdf');
+    expect($response->getContent())->toStartWith('%PDF-1.4');
+
+    expect(CatalogDownload::query()->where('email', 'andi@mitrakuliner.id')->exists())->toBeTrue();
+});
+
+test('quote request form validates, blocks spam, saves lead, and queues emails', function (): void {
+    Mail::fake();
+
+    // Spam honeypot fails
+    $this->post(route('quotes.store'), [
+        'name' => 'Bot',
+        'company' => 'Spam Co',
+        'business_type' => 'Lainnya',
+        'email' => 'bot@spam.test',
+        'whatsapp' => '08123456789',
+        'interested_products' => ['SP (Karkas Reguler)'],
+        'monthly_volume' => '100 – 500 kg / bulan',
+        'destination_city' => 'Surabaya',
+        'privacy_agreed' => '1',
+        'spam_answer' => '7',
+        'website' => 'https://spam.example',
+    ])->assertSessionHasErrors('website');
+
+    // Valid quote submission
+    $response = $this->post(route('quotes.store'), [
+        'name' => 'Dewi Lestari',
+        'company' => 'PT Rasa Nusantara',
+        'business_type' => 'Katering / Jasa Boga',
+        'email' => 'dewi@rasanusantara.co.id',
+        'whatsapp' => '081299887766',
+        'interested_products' => ['SP (Karkas Reguler)'],
+        'monthly_volume' => '1 – 3 Ton / bulan',
+        'destination_city' => 'Semarang',
+        'notes' => 'Pengiriman rutin mingguan.',
+        'privacy_agreed' => '1',
+        'spam_answer' => '7',
+    ]);
+
+    $response->assertRedirect(route('contact'));
+    $response->assertSessionHas('quote_success');
+
+    $quote = QuoteRequest::query()->where('email', 'dewi@rasanusantara.co.id')->first();
+    expect($quote)->not->toBeNull()
+        ->and($quote->status)->toBe('baru')
+        ->and($quote->company)->toBe('PT Rasa Nusantara');
+
+    Mail::assertQueued(QuoteRequestConfirmationMail::class);
+    Mail::assertQueued(QuoteRequestSalesNotificationMail::class);
+});
+
+test('career application uploads cv and records application', function (): void {
+    Storage::fake('local');
+
+    $job = JobOpening::query()->firstOrFail();
+    $file = UploadedFile::fake()->create('cv-pelamar.pdf', 250, 'application/pdf');
+
+    $response = $this->post(route('careers.apply', $job), [
+        'applicant_name' => 'Fajar Pratama',
+        'email' => 'fajar@example.com',
+        'phone' => '081234001122',
+        'city' => 'Sidoarjo',
+        'education' => 'S1 Teknologi Pangan',
+        'experience_years' => '2 tahun',
+        'cover_letter' => 'Siap bergabung dengan tim QAQC.',
+        'cv' => $file,
+        'privacy_agreed' => '1',
+    ]);
+
+    $response->assertRedirect(route('careers.show', $job));
+    $response->assertSessionHas('career_success');
+
+    $application = JobApplication::query()->where('email', 'fajar@example.com')->first();
+    expect($application)->not->toBeNull();
+    Storage::disk('local')->assertExists($application->cv_path);
+});
+
+test('filament admin access and role permissions work as specified', function (): void {
+    $this->get('/admin')->assertRedirect('/admin/login');
+
+    $superAdmin = User::query()->where('role', 'super_admin')->firstOrFail();
+    $sales = User::query()->where('role', 'sales')->firstOrFail();
+
+    $this->actingAs($superAdmin)->get('/admin')->assertOk();
+    expect(UserResource::canViewAny())->toBeTrue()
+        ->and(ProductResource::canCreate())->toBeTrue()
+        ->and(QuoteRequestResource::canEdit(QuoteRequest::query()->firstOrFail()))->toBeTrue();
+
+    // Activity logging when admin creates a category
+    $category = ProductCategory::query()->create([
+        'name' => 'Olahan Uji',
+        'slug' => 'olahan-uji',
+        'sort_order' => 99,
+        'is_active' => true,
+    ]);
+    expect(ActivityLog::query()->where('subject_id', $category->id)->where('action', 'created')->exists())->toBeTrue();
+
+    $this->flushSession();
+    $this->actingAs($sales)->get('/admin')->assertOk();
+    expect(UserResource::canViewAny())->toBeFalse()
+        ->and(ProductResource::canCreate())->toBeFalse()
+        ->and(QuoteRequestResource::canEdit(QuoteRequest::query()->firstOrFail()))->toBeTrue();
+});

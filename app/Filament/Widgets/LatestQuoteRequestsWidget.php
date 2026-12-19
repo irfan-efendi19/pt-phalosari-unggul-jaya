@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Filament\Widgets;
+
+use App\Models\QuoteRequest;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Filament\Widgets\TableWidget;
+
+class LatestQuoteRequestsWidget extends TableWidget
+{
+    protected static ?string $heading = 'Permintaan Penawaran Terbaru (Lead B2B)';
+
+    protected int|string|array $columnSpan = 'full';
+
+    public function table(Table $table): Table
+    {
+        return $table
+            ->query(QuoteRequest::query()->latest()->limit(5))
+            ->columns([
+                TextColumn::make('reference_code')
+                    ->label('Kode RFQ')
+                    ->searchable()
+                    ->weight('bold'),
+                TextColumn::make('company')
+                    ->label('Perusahaan')
+                    ->description(fn (QuoteRequest $record): string => $record->name.' · '.$record->business_type),
+                TextColumn::make('monthly_volume')
+                    ->label('Estimasi Volume'),
+                TextColumn::make('destination_city')
+                    ->label('Kota Tujuan'),
+                TextColumn::make('status')
+                    ->label('Status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'baru' => 'warning',
+                        'dihubungi' => 'info',
+                        'negosiasi' => 'primary',
+                        'selesai' => 'success',
+                        'batal' => 'danger',
+                        default => 'gray',
+                    })
+                    ->formatStateUsing(fn (string $state): string => QuoteRequest::STATUSES[$state] ?? ucfirst($state)),
+                TextColumn::make('created_at')
+                    ->label('Masuk')
+                    ->since(),
+            ])
+            ->paginated(false);
+    }
+}

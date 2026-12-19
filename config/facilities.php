@@ -1,0 +1,72 @@
+<?php
+
+return [
+    'title' => 'Fasilitas RPA PT. Phalosari Unggul Jaya',
+    'subtitle' => 'Fasilitas lengkap dari pemotongan hingga penyimpanan beku, dalam satu lokasi.',
+    'items' => [
+        [
+            'number' => '01',
+            'name' => 'Pemotongan',
+            'description' => 'Penyembelihan ayam secara higienis, kapasitas ±35.000 ekor per hari',
+            'metric' => '±35.000 ekor/hari',
+            'icon' => 'fa-solid fa-industry',
+            'accent' => 'brand',
+        ],
+        [
+            'number' => '02',
+            'name' => 'Eviscerasi',
+            'description' => 'Pengeluaran jeroan dan pembersihan karkas',
+            'metric' => 'Zona Higienis',
+            'icon' => 'fa-solid fa-droplet',
+            'accent' => 'brand',
+        ],
+        [
+            'number' => '03',
+            'name' => 'Parting',
+            'description' => 'Pemotongan karkas menjadi bagian-bagian (dada, paha, sayap, dll.)',
+            'metric' => 'Potongan Terukur',
+            'icon' => 'fa-solid fa-cubes-stacked',
+            'accent' => 'amber',
+        ],
+        [
+            'number' => '04',
+            'name' => 'Boneless',
+            'description' => 'Pemisahan daging dari tulang untuk produk boneless',
+            'metric' => 'Ruang Berpendingin',
+            'icon' => 'fa-solid fa-layer-group',
+            'accent' => 'amber',
+        ],
+        [
+            'number' => '05',
+            'name' => 'Marinasi',
+            'description' => 'Pembumbuan produk ayam',
+            'metric' => 'Standar Horeca & QSR',
+            'icon' => 'fa-solid fa-bowl-food',
+            'accent' => 'crimson',
+        ],
+        [
+            'number' => '06',
+            'name' => 'Packing',
+            'description' => 'Pengemasan produk sesuai kebutuhan pelanggan',
+            'metric' => 'Food-Grade',
+            'icon' => 'fa-solid fa-box-open',
+            'accent' => 'verified',
+        ],
+        [
+            'number' => '07',
+            'name' => 'ABF (Air Blast Freezer)',
+            'description' => 'Pembekuan cepat untuk menjaga kualitas dan rantai dingin',
+            'metric' => 'Pembekuan Cepat',
+            'icon' => 'fa-solid fa-wind',
+            'accent' => 'brand',
+        ],
+        [
+            'number' => '08',
+            'name' => 'Gudang Cold Storage',
+            'description' => 'Penyimpanan beku berkapasitas ±1.000 ton',
+            'metric' => '±1.000 Ton',
+            'icon' => 'fa-regular fa-snowflake',
+            'accent' => 'verified',
+        ],
+    ],
+];
