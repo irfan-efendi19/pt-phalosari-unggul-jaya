@@ -20,6 +20,19 @@ Aplikasi web profil perusahaan, katalog produk, sistem permintaan penawaran (quo
 
 ---
 
+## Tampilan Aplikasi
+
+### Beranda
+![Halaman Beranda PT. Phalosari Unggul Jaya](feature/Screenshot%202026-12-19%20115811.png)
+
+### Katalog Produk B2B
+![Halaman Katalog Produk B2B](feature/Screenshot%202026-12-19%20115834.png)
+
+### Karir & Talenta
+![Halaman Karir dan Lowongan Kerja](feature/Screenshot%202026-12-19%20115855.png)
+
+---
+
 ## Persyaratan Sistem
 
 Pastikan lingkungan lokal maupun server production memenuhi kebutuhan berikut:
