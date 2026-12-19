@@ -54,7 +54,7 @@
             <div class="grid gap-4 sm:grid-cols-2 lg:col-span-6" data-aos="fade-up" data-aos-delay="100">
                 <div class="flex flex-col overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_8px_24px_rgba(16,78,124,0.07)] transition duration-300 hover:-translate-y-0.5 hover:border-brand-bright hover:shadow-[0_14px_32px_rgba(16,78,124,0.12)]">
                     <div class="relative min-h-52 flex-1 overflow-hidden bg-stone-band">
-                        <x-public.picture src="images/facilities/potong.png" alt="Lini pemotongan higienis PT. Phalosari Unggul Jaya" class="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" />
+                        <x-public.picture src="images/logo/pack.png" alt="Ruang proses &amp; packing berpendingin PT. Phalosari Unggul Jaya" class="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" />
                         <span class="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-brand shadow-xs">Ruang Proses</span>
                     </div>
                     <div class="p-4 text-xs">
