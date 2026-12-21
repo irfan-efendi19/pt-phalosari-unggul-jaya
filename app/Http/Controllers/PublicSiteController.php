@@ -196,7 +196,10 @@ class PublicSiteController extends Controller
             '## Kontak Sales & Pemesanan B2B',
             'Alamat : '.str_replace(["\r\n", "\r", "\n"], ' | ', $settings['contact_address'] ?? 'Jawa Timur, Indonesia'),
             'Telepon: '.($settings['contact_phone'] ?? '(0321) 884-2100'),
-            'WhatsApp: +'.($settings['contact_whatsapp'] ?? '6281134567890'),
+            'WhatsApp: +'.($settings['contact_whatsapp'] ?? '628588888888'),
+            ...collect(Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null))
+                ->map(fn (array $contact): string => '  - '.$contact['label'].': +'.$contact['phone'])
+                ->all(),
             'Email  : '.($settings['contact_email'] ?? 'sales@phalosari.co.id'),
             '---',
             '## Ringkasan Kategori Produk',

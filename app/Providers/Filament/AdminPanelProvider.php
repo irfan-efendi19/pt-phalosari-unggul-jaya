@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Login;
+use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\LatestQuoteRequestsWidget;
 use App\Filament\Widgets\RpaStatsOverview;
 use Filament\Http\Middleware\Authenticate;
@@ -9,11 +11,10 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -29,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
             ->brandName('PT. Phalosari Unggul Jaya')
             ->brandLogo(asset('images/logo/puj-sm.png'))
             ->brandLogoHeight('2.25rem')
@@ -52,10 +53,27 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
                 RpaStatsOverview::class,
                 LatestQuoteRequestsWidget::class,
             ])
+            ->renderHook(
+                PanelsRenderHook::STYLES_AFTER,
+                function (): string {
+                    if (request()->routeIs('filament.admin.auth.*')) {
+                        return '';
+                    }
+
+                    return '<link rel="stylesheet" href="'.e(asset('css/admin-theme.css')).'?v='.e((string) @filemtime(public_path('css/admin-theme.css'))).'">';
+                },
+            )
+            ->renderHook(
+                PanelsRenderHook::TOPBAR_LOGO_AFTER,
+                fn (): string => view('filament.partials.topbar-brand')->render(),
+            )
+            ->renderHook(
+                PanelsRenderHook::FOOTER,
+                fn (): string => view('filament.partials.footer')->render(),
+            )
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,

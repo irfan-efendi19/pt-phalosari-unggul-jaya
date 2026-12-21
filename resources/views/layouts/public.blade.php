@@ -3,10 +3,19 @@
     $companyName = $siteSettings['company_name'] ?? 'PT. Phalosari Unggul Jaya';
     $defaultTitle = $siteSettings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya — Supplier Daging Ayam Halal Berkualitas';
     $defaultDesc = $siteSettings['seo_default_description'] ?? 'Supplier daging ayam B2B terpercaya: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.';
-    $waNumber = preg_replace('/\D+/', '', $siteSettings['contact_whatsapp'] ?? '6281134567890') ?: '6281134567890';
+    $waNumber = preg_replace('/\D+/', '', $siteSettings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
+    $footerContacts = \App\Models\Setting::contactLines($siteSettings['contact_whatsapp_contacts'] ?? null);
+    if ($footerContacts === []) {
+        $footerContacts = [['label' => 'WhatsApp Sales', 'phone' => $waNumber, 'digits' => $waNumber]];
+    }
     $navCategories = \App\Models\ProductCategory::query()->active()->get();
     $footerLocations = \App\Models\Setting::addressLines($siteSettings['contact_address'] ?? "Unit 1: Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
     $waDefaultText = trim($__env->yieldContent('wa_message', 'Halo Tim Sales PT. Phalosari Unggul Jaya, kami ingin berkonsultasi mengenai pasokan produk daging ayam B2B.'));
+    $jakartaNow = now('Asia/Jakarta');
+    $isSalesOnline = $jakartaNow->dayOfWeekIso >= 1
+        && $jakartaNow->dayOfWeekIso <= 6
+        && $jakartaNow->hour >= 7
+        && $jakartaNow->hour < 16;
     $orgSchema = [
         chr(64) . 'context' => 'https://schema.org',
         chr(64) . 'type' => 'Organization',
@@ -323,10 +332,15 @@
                                 @endforeach
                             </div>
                         </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-brands fa-whatsapp text-emerald-300"></i>
-                            <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener" class="font-semibold hover:text-white">+{{ $waNumber }}</a>
-                        </li>
+                        @foreach($footerContacts as $contact)
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-brands fa-whatsapp mt-0.5 text-emerald-300"></i>
+                                <div class="min-w-0">
+                                    <a href="https://wa.me/{{ $contact['digits'] }}" target="_blank" rel="noopener" class="block font-semibold hover:text-white">+{{ $contact['phone'] }}</a>
+                                    <span class="block text-xs text-sky-200/80">{{ $contact['label'] }}</span>
+                                </div>
+                            </li>
+                        @endforeach
                         <li class="flex items-center gap-2.5">
                             <i class="fa-regular fa-envelope text-brand-sky"></i>
                             <a href="mailto:{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}" class="transition hover:text-white">{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}</a>
@@ -355,10 +369,21 @@
        target="_blank"
        rel="noopener"
        aria-label="Konsultasi Sales via WhatsApp"
-       class="group fixed bottom-5 right-4 z-40 inline-flex items-center gap-2.5 rounded-full bg-verified px-3.5 py-3 text-sm font-bold text-white shadow-[0_12px_30px_rgba(34,168,58,0.38)] ring-2 ring-white transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-600 focus:outline-none sm:right-5 sm:px-4">
-        <span aria-hidden="true" class="absolute inset-0 -z-10 rounded-full bg-verified/40 opacity-0 blur-md transition duration-300 group-hover:opacity-100"></span>
-        <i class="fa-brands fa-whatsapp text-xl"></i>
-        <span class="hidden sm:inline">Chat Sales B2B</span>
+       class="group fixed bottom-5 right-4 z-40 inline-flex items-center gap-2.5 rounded-full bg-surface/95 p-1.5 shadow-[0_14px_36px_rgba(13,30,45,0.22)] ring-1 ring-hairline backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(26,113,173,0.26)] focus:outline-none sm:right-5 sm:gap-3 sm:pr-4">
+        <span aria-hidden="true" class="absolute -inset-1 -z-10 rounded-full bg-verified/30 opacity-0 blur-lg transition duration-300 group-hover:opacity-100"></span>
+        <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_16px_rgba(34,168,58,0.35)] {{ $isSalesOnline ? 'bg-gradient-to-br from-emerald-500 to-verified' : 'bg-gradient-to-br from-slate-400 to-slate-600' }}">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="absolute -right-0.5 -top-0.5 flex h-3 w-3">
+                @if($isSalesOnline)
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-verified opacity-60"></span>
+                @endif
+                <span class="relative inline-flex h-3 w-3 rounded-full ring-2 ring-white {{ $isSalesOnline ? 'bg-verified' : 'bg-amber-brand' }}"></span>
+            </span>
+        </span>
+        <span class="hidden flex-col pr-0.5 leading-tight sm:flex">
+            <span class="font-mono text-[9px] font-bold uppercase tracking-[0.14em] {{ $isSalesOnline ? 'text-verified' : 'text-amber-deep' }}">{{ $isSalesOnline ? 'Online' : 'Offline' }}</span>
+            <span class="text-sm font-extrabold text-ink transition group-hover:text-brand">Chat Sales B2B</span>
+        </span>
     </a>
 
     {{-- Modal Unduh Katalog PDF (PRD F-06) --}}

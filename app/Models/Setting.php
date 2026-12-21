@@ -71,6 +71,45 @@ class Setting extends Model
             ->all();
     }
 
+    /**
+     * Parse lines in the format "Label: 6281-2345-6789" into WhatsApp contacts.
+     *
+     * @return array<int, array{label: string, phone: string, digits: string}>
+     */
+    public static function contactLines(?string $value): array
+    {
+        $lines = preg_split('/\r\n|\r|\n/', (string) $value) ?: [];
+
+        return collect($lines)
+            ->map(fn (string $line): string => trim($line))
+            ->filter()
+            ->map(function (string $line): ?array {
+                if (str_contains($line, ':')) {
+                    [$label, $phone] = explode(':', $line, 2);
+                    $label = trim($label);
+                    $phone = trim($phone);
+                } else {
+                    $label = 'WhatsApp';
+                    $phone = $line;
+                }
+
+                $digits = preg_replace('/\D+/', '', $phone) ?? '';
+
+                if ($digits === '') {
+                    return null;
+                }
+
+                return [
+                    'label' => $label,
+                    'phone' => $phone,
+                    'digits' => $digits,
+                ];
+            })
+            ->filter()
+            ->values()
+            ->all();
+    }
+
     public static function getValue(string $key, ?string $default = null): ?string
     {
         try {

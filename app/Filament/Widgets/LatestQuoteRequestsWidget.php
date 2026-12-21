@@ -2,7 +2,10 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Resources\QuoteRequests\QuoteRequestResource;
 use App\Models\QuoteRequest;
+use Filament\Actions\Action;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
@@ -45,6 +48,17 @@ class LatestQuoteRequestsWidget extends TableWidget
                     ->label('Masuk')
                     ->since(),
             ])
+            ->headerActions([
+                Action::make('viewAll')
+                    ->label('Lihat semua')
+                    ->icon(Heroicon::OutlinedArrowRight)
+                    ->iconPosition('after')
+                    ->url(QuoteRequestResource::getUrl('index'))
+                    ->color('gray'),
+            ])
+            ->emptyStateHeading('Belum ada permintaan penawaran')
+            ->emptyStateDescription('Lead B2B dari situs publik akan muncul di sini.')
+            ->emptyStateIcon(Heroicon::OutlinedInboxArrowDown)
             ->paginated(false);
     }
 }

@@ -40,7 +40,7 @@
                 'alt' => $img->alt_text ?: $product->name,
             ]);
         }
-        $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '6281134567890') ?: '6281134567890';
+        $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
         $waText = 'Halo Tim Sales PT. Phalosari Unggul Jaya, saya ingin meminta penawaran untuk produk: ' . $product->name . ($product->sku ? ' [' . $product->sku . ']' : '');
     @endphp
 

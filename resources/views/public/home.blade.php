@@ -5,7 +5,10 @@
 
 @section('content')
     @php
-        $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '6281134567890') ?: '6281134567890';
+        $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
+        $primaryWaContact = \App\Models\Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null)[0] ?? null;
+        $primaryWaPhone = $primaryWaContact['phone'] ?? $waNumber;
+        $primaryWaLabel = $primaryWaContact['label'] ?? 'WhatsApp Sales';
     @endphp
 
     {{-- Asymmetric Editorial Studio Hero (PUJ Logo + PIN POST Visual Language) --}}
@@ -54,48 +57,77 @@
                     {{-- Compact PIN POST Trust & Quick Contact Strip --}}
                     <div class="mt-8 grid gap-3 sm:grid-cols-2" data-aos="fade-up" data-aos-delay="320">
                         <a href="{{ route('certifications') }}"
-                           class="puj-glass-pill group flex items-start gap-3.5 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-verified/60 hover:bg-white">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="rounded-md bg-highlight px-2 py-0.5 text-xs font-extrabold text-ink">Jaminan Mutu</span>
-                                    <i class="fa-solid fa-arrow-right text-[11px] text-brand transition group-hover:translate-x-0.5"></i>
+                           class="puj-glass-pill group flex flex-col p-4 transition duration-200 hover:-translate-y-0.5 hover:border-verified/60 hover:bg-white">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="rounded-md bg-highlight px-2 py-0.5 text-xs font-extrabold text-ink">Jaminan Mutu</span>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-brand transition group-hover:translate-x-0.5">
+                                    <span>Lihat Sertifikasi</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </span>
+                            </div>
+
+                            <div class="mt-3 flex items-start gap-2.5 rounded-xl border border-brand/15 bg-white/75 px-2.5 py-2">
+                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm text-brand">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-xs font-extrabold text-ink">3 Sertifikasi Aktif</p>
+                                    <p class="mt-0.5 text-[11px] leading-snug text-ink-muted">
+                                        Halal Indonesia · ISO 9001:2015 · NKV RPH-U 3517150-023 &amp; 3517150-010
+                                    </p>
                                 </div>
-                                <p class="mt-1.5 text-xs font-semibold leading-snug text-ink">
-                                    Halal Indonesia · ISO 9001:2015 · NKV RPH-U 3517150-023 &amp; 3517150-010
-                                </p>
-                                <p class="mt-0.5 text-[11px] text-ink-muted">
-                                    Standar halal, mutu &amp; keamanan pangan ASUH
-                                </p>
+                            </div>
+
+                            <div class="mt-auto grid grid-cols-3 gap-1.5 pt-2">
+                                <span class="inline-flex items-center justify-center gap-1 rounded-lg border border-verified/20 bg-verified-soft px-1.5 py-1.5 font-mono text-[10px] font-bold text-verified">
+                                    <i class="fa-solid fa-certificate text-[9px]"></i> Halal
+                                </span>
+                                <span class="inline-flex items-center justify-center gap-1 rounded-lg border border-brand/15 bg-brand-soft px-1.5 py-1.5 font-mono text-[10px] font-bold text-brand">
+                                    <i class="fa-solid fa-shield-halved text-[9px]"></i> ISO 9001
+                                </span>
+                                <span class="inline-flex items-center justify-center gap-1 rounded-lg border border-amber-brand/20 bg-amber-soft px-1.5 py-1.5 font-mono text-[10px] font-bold text-amber-deep">
+                                    <i class="fa-solid fa-clipboard-check text-[9px]"></i> NKV
+                                </span>
                             </div>
                         </a>
 
-                        <div class="puj-glass-pill flex items-start gap-3.5 p-4">
-                            <a href="https://wa.me/{{ $waNumber }}"
-                               target="_blank"
-                               rel="noopener"
-                               aria-label="WhatsApp Resmi PT. Phalosari Unggul Jaya"
-                               class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-verified text-base text-white shadow-sm ring-2 ring-white transition hover:bg-emerald-600">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </a>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="rounded-md bg-highlight px-2 py-0.5 text-xs font-extrabold text-ink">Kontak Resmi</span>
-                                    <a href="{{ $settings['social_instagram'] ?? 'https://instagram.com/phalosari.official' }}"
-                                       target="_blank"
-                                       rel="noopener"
-                                       class="font-mono text-[11px] font-bold text-brand hover:underline">
-                                        @phalosari.official
-                                    </a>
-                                </div>
+                        <div class="puj-glass-pill flex flex-col p-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="rounded-md bg-highlight px-2 py-0.5 text-xs font-extrabold text-ink">Kontak Resmi</span>
+                                <a href="{{ $settings['social_instagram'] ?? 'https://instagram.com/phalosari.official' }}"
+                                   target="_blank"
+                                   rel="noopener"
+                                   class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-brand transition hover:text-brand-dark">
+                                    <i class="fa-brands fa-instagram text-xs"></i>
+                                    <span>@phalosari.official</span>
+                                </a>
+                            </div>
+
+                            <div class="mt-3 grid flex-1 gap-1.5">
                                 <a href="https://wa.me/{{ $waNumber }}"
                                    target="_blank"
                                    rel="noopener"
-                                   class="mt-1.5 block truncate font-mono text-xs font-extrabold text-ink hover:text-brand">
-                                    WA Sales: +{{ $waNumber }}
+                                   aria-label="WhatsApp Resmi PT. Phalosari Unggul Jaya"
+                                   class="group flex items-center gap-2.5 rounded-xl border border-verified/25 bg-verified-soft/80 px-2.5 py-2 transition duration-200 hover:border-verified/60 hover:bg-verified-soft">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-verified text-sm text-white shadow-sm">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate text-[10px] font-semibold uppercase tracking-wide text-ink-muted">{{ $primaryWaLabel }}</span>
+                                        <span class="block font-mono text-xs font-extrabold tracking-tight text-ink">+{{ $primaryWaPhone }}</span>
+                                    </span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-verified/60 transition group-hover:text-verified"></i>
                                 </a>
+
                                 <a href="mailto:{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}"
-                                   class="mt-0.5 block truncate text-[11px] text-ink-muted hover:text-brand">
-                                    {{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}
+                                   class="group flex items-center gap-2.5 rounded-xl border border-hairline/80 bg-white/75 px-2.5 py-2 transition duration-200 hover:border-brand-bright/60 hover:bg-white">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm text-brand">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block text-[10px] font-semibold uppercase tracking-wide text-ink-muted">Email Penawaran</span>
+                                        <span class="block truncate text-[11px] font-bold text-ink group-hover:text-brand">{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}</span>
+                                    </span>
                                 </a>
                             </div>
                         </div>

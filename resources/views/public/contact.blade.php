@@ -5,7 +5,11 @@
 
 @section('content')
     @php
-        $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '6281134567890') ?: '6281134567890';
+        $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
+        $waContacts = \App\Models\Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null);
+        if ($waContacts === []) {
+            $waContacts = [['label' => 'WhatsApp Customer Service B2B', 'phone' => $waNumber, 'digits' => $waNumber]];
+        }
         $selectedProducts = old('interested_products', $preselectedProduct !== '' ? [$preselectedProduct] : []);
         $locations = \App\Models\Setting::addressLines($settings['contact_address'] ?? "Unit 1: Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
     @endphp
@@ -202,15 +206,17 @@
                     </div>
 
                     <div class="mt-5 space-y-3">
-                        <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener" class="puj-glass-pill flex items-center gap-3.5 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-verified">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-verified text-xl text-white">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-[11px] font-semibold text-ink-muted">WhatsApp Customer Service B2B</p>
-                                <p class="truncate font-mono text-base font-extrabold text-ink">+{{ $waNumber }}</p>
-                            </div>
-                        </a>
+                        @foreach($waContacts as $contact)
+                            <a href="https://wa.me/{{ $contact['digits'] }}" target="_blank" rel="noopener" class="puj-glass-pill flex items-center gap-3.5 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-verified">
+                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-verified text-xl text-white">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[11px] font-semibold text-ink-muted">{{ $contact['label'] }}</p>
+                                    <p class="font-mono text-sm font-extrabold tracking-tight text-ink sm:text-base">+{{ $contact['phone'] }}</p>
+                                </div>
+                            </a>
+                        @endforeach
 
                         <a href="mailto:{{ $settings['contact_email'] ?? 'sales@phalosari.co.id' }}" class="puj-glass-pill flex items-center gap-3.5 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-bright">
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-lg text-white">
