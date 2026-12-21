@@ -89,7 +89,7 @@
                 <i aria-hidden="true" class="fa-solid fa-quote-left pointer-events-none absolute right-6 top-6 text-4xl text-brand-soft"></i>
                 <span class="puj-highlight-block text-xs uppercase tracking-wider">Visi Perusahaan</span>
                 <h2 class="relative mt-4 font-serif text-2xl italic leading-snug text-ink sm:text-3xl">
-                    “Menjadi mitra rumah potong ayam B2B paling terpercaya di Indonesia dalam konsistensi mutu, kehalalan, dan ketepatan rantai dingin.”
+                    “Menjadi perusahaan terdepan dalam penyediaan bahan makanan yang ASUH (Aman, Sehat, Utuh, dan Halal) dan bermutu tinggi.”
                 </h2>
             </div>
 
@@ -98,15 +98,19 @@
                 <ul class="mt-5 space-y-3.5 text-sm leading-relaxed text-ink-muted">
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand font-mono text-[11px] font-bold text-white">01</span>
-                        <span>Menjalankan proses pemotongan unggas yang 100% sesuai syariat Halal serta standar ASUH (Aman, Sehat, Utuh, Halal).</span>
+                        <span>Mengelola peternakan closed house sendiri untuk menjaga mutu ayam dari hulu.</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-brand font-mono text-[11px] font-bold text-white">02</span>
-                        <span>Menjamin keseragaman gramasi, kebersihan potongan, dan keutuhan rantai dingin pada setiap pengiriman.</span>
+                        <span>Memproses ayam secara higienis di RPA bersertifikat Halal dan ber-NKV.</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-verified font-mono text-[11px] font-bold text-white">03</span>
-                        <span>Membangun kemitraan jangka panjang yang transparan bersama peternak lokal, pelaku UMKM, Horeca, dan industri pengolahan.</span>
+                        <span>Menjaga pasokan dan rantai dingin melalui cold storage dan ABF.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-crimson font-mono text-[11px] font-bold text-white">04</span>
+                        <span>Melayani pelanggan dengan produk yang konsisten dan tepat waktu.</span>
                     </li>
                 </ul>
             </div>
