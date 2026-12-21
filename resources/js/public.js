@@ -19,3 +19,18 @@ AOS.init({
 window.addEventListener('load', () => {
     AOS.refresh();
 });
+
+// Hide the floating chat widget while the footer is in view so it doesn't
+// cover footer links on small screens.
+const chatWidget = document.getElementById('puj-chat-widget');
+const siteFooter = document.getElementById('site-footer');
+
+if (chatWidget && siteFooter && 'IntersectionObserver' in window) {
+    const footerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            chatWidget.classList.toggle('is-hidden', entry.isIntersecting);
+        });
+    });
+
+    footerObserver.observe(siteFooter);
+}

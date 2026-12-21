@@ -244,7 +244,7 @@
     </main>
 
     {{-- Footer matching PIN POST deep cerulean bottom band --}}
-    <footer class="relative overflow-hidden bg-gradient-to-b from-[#0E3C61] to-[#082741] text-white">
+    <footer id="site-footer" class="relative overflow-hidden bg-gradient-to-b from-[#0E3C61] to-[#082741] text-white">
         <div aria-hidden="true" class="puj-dot-grid puj-mask-fade-bottom pointer-events-none absolute inset-0 opacity-10"></div>
         <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
             <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
@@ -365,11 +365,12 @@
     </footer>
 
     {{-- Floating WhatsApp Pill Button (PRD F-09) --}}
-    <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode($waDefaultText) }}"
+    <a id="puj-chat-widget"
+       href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode($waDefaultText) }}"
        target="_blank"
        rel="noopener"
        aria-label="Konsultasi Customer Service via WhatsApp"
-       class="group fixed bottom-5 right-4 z-40 inline-flex items-center gap-2.5 rounded-full bg-surface/95 p-1.5 shadow-[0_14px_36px_rgba(13,30,45,0.22)] ring-1 ring-hairline backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(26,113,173,0.26)] focus:outline-none sm:right-5 sm:gap-3 sm:pr-4">
+       class="puj-chat-widget group fixed bottom-5 right-4 z-40 inline-flex items-center gap-2.5 rounded-full bg-surface/95 p-1.5 shadow-[0_14px_36px_rgba(13,30,45,0.22)] ring-1 ring-hairline backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(26,113,173,0.26)] focus:outline-none sm:right-5 sm:gap-3 sm:pr-4">
         <span aria-hidden="true" class="absolute -inset-1 -z-10 rounded-full bg-verified/30 opacity-0 blur-lg transition duration-300 group-hover:opacity-100"></span>
         <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_16px_rgba(34,168,58,0.35)] {{ $isSalesOnline ? 'bg-gradient-to-br from-emerald-500 to-verified' : 'bg-gradient-to-br from-slate-400 to-slate-600' }}">
             <i class="fa-brands fa-whatsapp text-2xl"></i>

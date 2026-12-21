@@ -288,3 +288,15 @@
         @apply rounded-2xl border border-crimson/25 bg-crimson-soft p-4 text-xs text-crimson;
     }
 }
+
+/* Floating chat widget steps aside while the footer navigation is in view */
+.puj-chat-widget {
+    transition: opacity 250ms ease, transform 250ms ease, visibility 250ms;
+}
+
+.puj-chat-widget.is-hidden {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(0.75rem);
+    pointer-events: none;
+}
