@@ -14,10 +14,10 @@
                 <span class="puj-highlight-block text-xs uppercase tracking-wider">Karir &amp; Talenta</span>
             </div>
             <h1 class="mt-3 max-w-3xl text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                Bangun Karier di Industri Pangan &amp; Rantai Dingin Modern
+                Bergabung Bersama Tim Kami
             </h1>
-            <p class="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-ink-muted">
-                Kami membuka kesempatan bagi kandidat berintegritas di bidang keamanan pangan (QAQC/Halal), logistik cold storage, teknik pendingin, dan kemitraan B2B.
+            <p class="mt-4 max-w-2xl text-pretty text-base font-medium leading-relaxed text-ink-muted">
+                Dedikasikan dirimu dan jadilah SDM unggulan dari perusahaan kami.
             </p>
 
             <div class="mt-7 flex flex-wrap items-center gap-2">

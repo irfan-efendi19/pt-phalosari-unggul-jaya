@@ -38,9 +38,9 @@ class ProductsTable
                 TextColumn::make('storage_type')
                     ->label('Suhu')
                     ->formatStateUsing(fn (string $state): string => match ($state) {
-                        'chilled' => 'Chilled',
+                        'chilled' => 'Fresh',
                         'frozen' => 'Frozen',
-                        'chilled_frozen' => 'Chilled & Frozen',
+                        'chilled_frozen' => 'Fresh & Frozen',
                         default => $state,
                     }),
                 IconColumn::make('is_featured')

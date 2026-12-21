@@ -69,18 +69,18 @@ class ProductForm
                     Select::make('storage_type')
                         ->label('Tipe Rantai Dingin')
                         ->options([
-                            'chilled' => 'Chilled (0–4°C)',
+                            'chilled' => 'Fresh (0–4°C)',
                             'frozen' => 'Frozen (-18°C)',
-                            'chilled_frozen' => 'Chilled & Frozen',
+                            'chilled_frozen' => 'Fresh & Frozen',
                         ])
                         ->default('frozen')
                         ->required(),
                     TextInput::make('storage_condition')
                         ->label('Detail Kondisi Penyimpanan')
-                        ->placeholder('cth: Chilled 0–4°C atau Frozen -18°C'),
+                        ->placeholder('cth: Fresh 0–4°C atau Frozen -18°C'),
                     TextInput::make('shelf_life')
                         ->label('Masa Simpan')
-                        ->placeholder('cth: 3 hari (Chilled) / 12 bulan (Frozen)'),
+                        ->placeholder('cth: 3 hari (Fresh) / 12 bulan (Frozen)'),
                     TextInput::make('minimum_order')
                         ->label('Minimum Pemesanan (MOQ)')
                         ->placeholder('cth: 100 kg per pengiriman'),

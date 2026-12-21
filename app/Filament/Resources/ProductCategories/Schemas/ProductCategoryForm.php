@@ -43,7 +43,7 @@ class ProductCategoryForm
                         ->placeholder('cth: 0,7 – 2,0 kg / ekor'),
                     TextInput::make('storage_summary')
                         ->label('Ringkasan Penyimpanan')
-                        ->placeholder('cth: Chilled 0–4°C / Frozen -18°C'),
+                        ->placeholder('cth: Fresh 0–4°C / Frozen -18°C'),
                     Textarea::make('description')
                         ->label('Deskripsi Kategori')
                         ->rows(3)

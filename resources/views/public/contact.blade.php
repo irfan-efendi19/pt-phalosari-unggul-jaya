@@ -175,7 +175,7 @@
 
                             <div class="mt-4">
                                 <label for="notes" class="puj-label">Catatan Spesifikasi / Jadwal Kirim</label>
-                                <textarea id="notes" name="notes" rows="3" placeholder="cth: Butuh kondisi chilled untuk kirim setiap Senin & Kamis pagi, atau butuh uji sampel..." class="puj-input puj-textarea mt-1.5">{{ old('notes') }}</textarea>
+                                <textarea id="notes" name="notes" rows="3" placeholder="cth: Butuh kondisi fresh untuk kirim setiap Senin & Kamis pagi, atau butuh uji sampel..." class="puj-input puj-textarea mt-1.5">{{ old('notes') }}</textarea>
                             </div>
                         </div>
 

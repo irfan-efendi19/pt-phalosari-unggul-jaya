@@ -32,7 +32,7 @@
                     Dalam industri kuliner dan manufaktur pangan, fluktuasi ukuran potongan, kontaminasi silang, dan rantai dingin yang terputus langsung berdampak pada rendemen dan biaya produksi mitra. Karena itu kami merancang fasilitas RPA berbasis alur satu arah (<em>one-way flow</em>) yang memisahkan zona kotor (penerimaan dan pencabutan bulu) dari zona bersih (eviserasi, pendinginan, pemotongan, dan pengemasan).
                 </p>
                 <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
-                    Didukung oleh tim Juru Sembelih Halal (JULEHA) tersertifikasi, dokter hewan pengawas NKV, serta analis laboratorium QAQC internal, setiap pengiriman dilengkapi kejelasan batch produksi dan standar suhu terverifikasi.
+                    Didukung oleh tim juru sembelih halal tersertifikasi dan sertifikasi NKV, setiap pengiriman dilengkapi kejelasan batch produksi dan standar suhu terverifikasi.
                 </p>
 
                 <div class="grid grid-cols-3 gap-3 rounded-2xl border border-hairline bg-surface p-4 shadow-xs sm:gap-4 sm:p-5">

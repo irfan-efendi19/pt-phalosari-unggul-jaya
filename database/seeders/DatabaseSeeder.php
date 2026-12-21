@@ -941,7 +941,7 @@ class DatabaseSeeder extends Seeder
     {
         $jobs = [
             [
-                'title' => 'Staff QAQC & Pengawas Halal (JULEHA / Inspector)',
+                'title' => 'Staff QAQC & Pengawas Halal (Inspector)',
                 'slug' => 'staff-qaqc-pengawas-halal',
                 'department' => 'QAQC & Keamanan Pangan',
                 'location' => 'Plant Produksi — Jawa Timur',
@@ -1046,7 +1046,7 @@ class DatabaseSeeder extends Seeder
                 'interested_products' => ['SP (Karkas Reguler)', 'AP 4'],
                 'monthly_volume' => '1 – 3 Ton / bulan',
                 'destination_city' => 'Surabaya',
-                'notes' => 'Butuh jadwal pengiriman rutin 3 kali seminggu pagi hari kondisi chilled.',
+                'notes' => 'Butuh jadwal pengiriman rutin 3 kali seminggu pagi hari kondisi fresh.',
                 'status' => 'dihubungi',
                 'privacy_agreed_at' => now()->subDays(3),
             ],

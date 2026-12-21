@@ -129,9 +129,9 @@ class Product extends Model
     public function storageTypeLabel(): string
     {
         return match ($this->storage_type) {
-            'chilled' => 'Chilled (0–4°C)',
+            'chilled' => 'Fresh (0–4°C)',
             'frozen' => 'Frozen (-18°C)',
-            'chilled_frozen' => 'Chilled & Frozen',
+            'chilled_frozen' => 'Fresh & Frozen',
             default => ucfirst($this->storage_type),
         };
     }

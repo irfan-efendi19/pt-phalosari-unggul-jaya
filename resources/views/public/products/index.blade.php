@@ -57,7 +57,7 @@
                         <label for="suhu" class="sr-only">Kondisi Suhu</label>
                         <select id="suhu" name="suhu" class="puj-input">
                             <option value="">Semua Suhu</option>
-                            <option value="chilled" @selected($activeStorage === 'chilled')>Chilled (0–4°C)</option>
+                            <option value="chilled" @selected($activeStorage === 'chilled')>Fresh (0–4°C)</option>
                             <option value="frozen" @selected($activeStorage === 'frozen')>Frozen (-18°C)</option>
                         </select>
                     </div>
@@ -106,7 +106,7 @@
                 @endif
                 @if($activeStorage !== '')
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 font-semibold text-brand">
-                        <i class="fa-regular fa-snowflake text-[10px]"></i> {{ $activeStorage === 'chilled' ? 'Chilled 0–4°C' : 'Frozen -18°C' }}
+                        <i class="fa-regular fa-snowflake text-[10px]"></i> {{ $activeStorage === 'chilled' ? 'Fresh 0–4°C' : 'Frozen -18°C' }}
                     </span>
                 @endif
             </div>

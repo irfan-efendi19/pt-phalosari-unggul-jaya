@@ -194,7 +194,7 @@
                 <p class="puj-stat-value mt-3 text-ink">
                     {{ $settings['stat_daily_capacity'] ?? '±35.000 Ekor/Hari' }}
                 </p>
-                <p class="mt-1 text-[11px] text-ink-muted sm:text-xs">Penyembelihan higienis &amp; JULEHA tersertifikasi</p>
+                <p class="mt-1 text-[11px] text-ink-muted sm:text-xs">Penyembelihan higienis &amp; tersertifikasi</p>
             </div>
             <div data-aos="fade-up" data-aos-delay="60" class="group px-4 py-5 transition duration-200 hover:bg-brand-soft/30 sm:px-7 sm:py-6">
                 <div class="flex items-center gap-2">
