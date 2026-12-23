@@ -104,26 +104,9 @@ class Product extends Model
         return $query->where('is_published', true)->orderBy('sort_order');
     }
 
-    public function getThumbnailUrlAttribute(): string
+    public function getThumbnailUrlAttribute(): ?string
     {
-        $source = $this->thumbnail;
-        if (blank($source) && $this->relationLoaded('category') && $this->category) {
-            return $this->category->image_url;
-        }
-
-        if (blank($source)) {
-            return asset('images/categories/karkas.jpg');
-        }
-
-        if (Str::startsWith($source, ['http://', 'https://', '/'])) {
-            return $source;
-        }
-
-        if (Str::startsWith($source, 'images/')) {
-            return asset($source);
-        }
-
-        return asset('storage/'.$source);
+        return ProductCategory::existingImageUrl($this->thumbnail);
     }
 
     public function storageTypeLabel(): string

@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'karkas-broiler',
                 'subtitle' => 'Karkas Ayam Broiler Utuh',
                 'description' => 'Karkas ayam broiler utuh hasil pemotongan yang sudah dibersihkan dari bulu, darah, dan jeroan, serta tanpa kepala dan ceker.',
-                'image' => 'images/categories/karkas.jpg',
+                'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '0,4 Kg – 2,5 Kg ke atas',
                 'sort_order' => 1,
@@ -87,7 +87,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'ayam-utuh',
                 'subtitle' => 'Kepala, Leher & Ceker Utuh',
                 'description' => 'Ayam broiler utuh hasil pemotongan, sudah dibersihkan dari bulu, darah, dan jeroan. Kepala, leher, dan ceker masih utuh dan menyatu dengan badan.',
-                'image' => 'images/categories/karkas.jpg',
+                'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '0,4 Kg – 2,5 Kg ke atas',
                 'sort_order' => 2,
@@ -99,7 +99,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'boneless-dada',
                 'subtitle' => 'Daging Dada Tanpa Tulang',
                 'description' => 'Daging dada ayam pilihan tanpa tulang, padat, dan rendah lemak.',
-                'image' => 'images/categories/boneless.jpg',
+                'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '± 1 Kg / kemasan',
                 'sort_order' => 3,
@@ -111,7 +111,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'boneless-paha',
                 'subtitle' => 'Daging Paha Tanpa Tulang',
                 'description' => 'Daging paha ayam pilihan tanpa tulang, empuk, juicy, dan gurih.',
-                'image' => 'images/categories/boneless.jpg',
+                'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '± 1 Kg / kemasan',
                 'sort_order' => 4,
@@ -123,7 +123,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'boneless-ceker-premium',
                 'subtitle' => 'Ceker Ayam Tanpa Tulang',
                 'description' => 'Ceker ayam pilihan tanpa tulang, bertekstur kenyal dan lembut, diproses higienis.',
-                'image' => 'images/categories/sampingan.jpg',
+                'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '± 1 Kg / kemasan',
                 'sort_order' => 5,
@@ -135,7 +135,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'produk-parting',
                 'subtitle' => 'Potongan Karkas Utuh, Paha & Dada',
                 'description' => 'Pilihan potongan karkas utuh (AP 4, AP 10, AP 18, AP 22) serta potongan paha dan dada yang bersih dan higienis.',
-                'image' => 'images/categories/parting.jpg',
+                'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => 'AP 4–22, Paha & Dada',
                 'sort_order' => 6,
@@ -147,7 +147,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'mdm',
                 'subtitle' => 'Pasta Daging Halus',
                 'description' => 'Daging berbentuk pasta halus yang diperoleh dari sisa daging pada tulang menggunakan mesin bertekanan tinggi.',
-                'image' => 'images/categories/mdm.jpg',
+                'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '± 2 Kg / ± 5 Kg',
                 'sort_order' => 7,
@@ -159,7 +159,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'produk-sampingan',
                 'subtitle' => 'Jeroan, Ceker, Sayap, Kulit, Lemak & Tunggir',
                 'description' => 'Produk sampingan ayam bersih dan higienis meliputi hati, ampela, jantung, ceker, sayap, kulit, lemak, dan tunggir.',
-                'image' => 'images/categories/sampingan.jpg',
+                'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '± 1 Kg / kemasan',
                 'sort_order' => 8,
@@ -202,7 +202,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Kisaran Berat' => '0,4 Kg – 2,5 Kg',
                 ],
-                'thumbnail' => 'images/categories/karkas.jpg',
+                'thumbnail' => null,
                 'is_featured' => true,
             ],
             [
@@ -217,7 +217,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Kisaran Berat' => '0,4 Kg – 2,5 Kg',
                 ],
-                'thumbnail' => 'images/categories/karkas.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -232,7 +232,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Kisaran Berat' => '2,5 Kg ke atas',
                 ],
-                'thumbnail' => 'images/categories/karkas.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -249,7 +249,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Kisaran Berat' => '0,4 Kg – 2,5 Kg ke atas',
                 ],
-                'thumbnail' => 'images/categories/karkas.jpg',
+                'thumbnail' => null,
                 'is_featured' => true,
             ],
 
@@ -267,7 +267,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SBB SB',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => true,
             ],
             [
@@ -283,7 +283,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SBB SK',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -299,7 +299,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SOBB',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -315,7 +315,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SBB Dice',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -331,7 +331,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SBB Slice',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -347,7 +347,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SBB Fille',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -365,7 +365,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SBL SB',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => true,
             ],
             [
@@ -381,7 +381,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SBL SK',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -397,7 +397,7 @@ class DatabaseSeeder extends Seeder
                     'Kode' => 'SOBL',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/boneless.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -414,7 +414,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -432,7 +432,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Potongan Karkas Utuh',
                     'Kode Produk' => 'AP 4',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => true,
             ],
             [
@@ -448,7 +448,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Potongan Karkas Utuh',
                     'Kode Produk' => 'AP 10',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -464,7 +464,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Potongan Karkas Utuh',
                     'Kode Produk' => 'AP 18',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -480,7 +480,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Potongan Karkas Utuh',
                     'Kode Produk' => 'AP 22',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -497,7 +497,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Subkategori' => 'Potongan Paha & Dada',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -512,7 +512,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Subkategori' => 'Potongan Paha & Dada',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -527,7 +527,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Subkategori' => 'Potongan Paha & Dada',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -542,7 +542,7 @@ class DatabaseSeeder extends Seeder
                 'specifications' => [
                     'Subkategori' => 'Potongan Paha & Dada',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -560,7 +560,7 @@ class DatabaseSeeder extends Seeder
                     'Bentuk Produk' => 'Pasta daging halus',
                     'Pilihan Berat Kemasan' => '± 2 Kg / ± 5 Kg',
                 ],
-                'thumbnail' => 'images/categories/mdm.jpg',
+                'thumbnail' => null,
                 'is_featured' => true,
             ],
             [
@@ -576,7 +576,7 @@ class DatabaseSeeder extends Seeder
                     'Bentuk Produk' => 'Pasta daging halus',
                     'Pilihan Berat Kemasan' => '± 2 Kg / ± 5 Kg',
                 ],
-                'thumbnail' => 'images/categories/mdm.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -594,7 +594,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Hati, Ampela & Jantung',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -610,7 +610,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Hati, Ampela & Jantung',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -626,7 +626,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Hati, Ampela & Jantung',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -642,7 +642,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Hati, Ampela & Jantung',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -662,7 +662,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Size besar',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -680,7 +680,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Size kecil',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -698,7 +698,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Size besar',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -716,7 +716,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Size kecil',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -735,7 +735,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Ukuran besar',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -752,7 +752,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Ukuran kecil',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -769,7 +769,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Ukuran super besar',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -786,7 +786,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Standar',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -803,7 +803,7 @@ class DatabaseSeeder extends Seeder
                     'Ukuran' => 'Standar',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/parting.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
 
@@ -821,7 +821,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Kulit, Lemak & Tunggir',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -837,7 +837,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Kulit, Lemak & Tunggir',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
@@ -853,7 +853,7 @@ class DatabaseSeeder extends Seeder
                     'Subkategori' => 'Kulit, Lemak & Tunggir',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
-                'thumbnail' => 'images/categories/sampingan.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
             ],
         ];

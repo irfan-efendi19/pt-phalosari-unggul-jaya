@@ -256,21 +256,33 @@
                 <a href="{{ route('products.category', $leadCategory) }}"
                    data-aos="fade-up"
                    class="group relative flex flex-col overflow-hidden rounded-3xl border border-hairline bg-surface shadow-[0_8px_28px_rgba(16,78,124,0.08)] transition duration-300 hover:-translate-y-1 hover:border-brand-bright hover:shadow-[0_18px_40px_rgba(16,78,124,0.14)] lg:col-span-5">
-                    <div class="relative aspect-[16/10] overflow-hidden bg-stone-band lg:aspect-[16/9]">
-                        <x-public.picture :src="$leadCategory->image ?: 'images/categories/karkas.jpg'"
-                                          :alt="$leadCategory->name"
-                                          class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"></div>
-                        <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-                            <span class="rounded-full bg-highlight px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-ink shadow-xs">
-                                Kategori Utama
-                            </span>
-                            <span class="rounded-full bg-white/90 px-2.5 py-1 font-mono text-[10px] font-bold text-brand backdrop-blur-xs">
-                                {{ $leadCategory->products_count }} SKU
-                            </span>
+                    @if($leadCategory->image_url)
+                        <div class="relative aspect-[16/10] overflow-hidden bg-stone-band lg:aspect-[16/9]">
+                            <x-public.picture :src="$leadCategory->image_url"
+                                              :alt="$leadCategory->name"
+                                              class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"></div>
+                            <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+                                <span class="rounded-full bg-highlight px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-ink shadow-xs">
+                                    Kategori Utama
+                                </span>
+                                <span class="rounded-full bg-white/90 px-2.5 py-1 font-mono text-[10px] font-bold text-brand backdrop-blur-xs">
+                                    {{ $leadCategory->products_count }} SKU
+                                </span>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                     <div class="flex flex-1 flex-col p-6">
+                        @unless($leadCategory->image_url)
+                            <div class="mb-4 flex flex-wrap items-center gap-2">
+                                <span class="rounded-full bg-highlight px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-ink shadow-xs">
+                                    Kategori Utama
+                                </span>
+                                <span class="rounded-full bg-stone-band px-2.5 py-1 font-mono text-[10px] font-bold text-brand">
+                                    {{ $leadCategory->products_count }} SKU
+                                </span>
+                            </div>
+                        @endunless
                         <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">{{ $leadCategory->subtitle }}</p>
                         <h3 class="mt-1.5 text-2xl font-extrabold text-ink transition group-hover:text-brand">{{ $leadCategory->name }}</h3>
                         <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{{ $leadCategory->description }}</p>
@@ -315,16 +327,23 @@
                        data-aos-delay="{{ $loop->index * 70 }}"
                        class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_6px_22px_rgba(16,78,124,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand-bright hover:shadow-[0_16px_34px_rgba(16,78,124,0.12)] @if($loop->last && $otherCategories->count() % 2 === 1) sm:col-span-2 @endif">
                         <div>
-                            <div class="relative aspect-[16/10] overflow-hidden bg-stone-band">
-                                <x-public.picture :src="$category->image ?: 'images/categories/parting.jpg'"
-                                                  :alt="$category->name"
-                                                  class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                                <div class="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent"></div>
-                                <span class="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-brand shadow-xs backdrop-blur-xs">
-                                    {{ $category->products_count }} SKU
-                                </span>
-                            </div>
+                            @if($category->image_url)
+                                <div class="relative aspect-[16/10] overflow-hidden bg-stone-band">
+                                    <x-public.picture :src="$category->image_url"
+                                                      :alt="$category->name"
+                                                      class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent"></div>
+                                    <span class="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-brand shadow-xs backdrop-blur-xs">
+                                        {{ $category->products_count }} SKU
+                                    </span>
+                                </div>
+                            @endif
                             <div class="p-5">
+                                @unless($category->image_url)
+                                    <span class="mb-2 inline-flex rounded-full bg-stone-band px-2.5 py-0.5 font-mono text-[10px] font-bold text-brand">
+                                        {{ $category->products_count }} SKU
+                                    </span>
+                                @endunless
                                 <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">{{ $category->subtitle }}</p>
                                 <h3 class="mt-1 text-lg font-extrabold text-ink transition group-hover:text-brand">{{ $category->name }}</h3>
                                 <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">{{ $category->description }}</p>

@@ -26,6 +26,8 @@ class ProductCategory extends Model
 {
     use LogsAdminActivity;
 
+    public const DEFAULT_IMAGE = 'images/facilities/potong.png';
+
     protected $fillable = [
         'name',
         'slug',
@@ -74,20 +76,43 @@ class ProductCategory extends Model
         return $query->where('is_active', true)->orderBy('sort_order');
     }
 
-    public function getImageUrlAttribute(): string
+    public static function defaultImageUrl(): string
     {
-        if (blank($this->image)) {
-            return asset('images/categories/karkas.jpg');
+        return asset(self::DEFAULT_IMAGE);
+    }
+
+    /**
+     * Resolve a stored image path to a browsable URL only when the file exists.
+     */
+    public static function existingImageUrl(?string $image): ?string
+    {
+        if (blank($image)) {
+            return null;
         }
 
-        if (Str::startsWith($this->image, ['http://', 'https://', '/'])) {
-            return $this->image;
+        if (Str::startsWith($image, ['http://', 'https://'])) {
+            return $image;
         }
 
-        if (Str::startsWith($this->image, 'images/')) {
-            return asset($this->image);
+        $normalized = ltrim($image, '/');
+
+        if (Str::startsWith($normalized, 'images/')) {
+            return file_exists(public_path($normalized))
+                ? asset($normalized)
+                : null;
         }
 
-        return asset('storage/'.$this->image);
+        if (Str::startsWith($normalized, 'storage/')) {
+            $normalized = Str::after($normalized, 'storage/');
+        }
+
+        return file_exists(public_path('storage/'.$normalized))
+            ? asset('storage/'.$normalized)
+            : null;
+    }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return self::existingImageUrl($this->image);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\SafeFilesystem;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
@@ -17,7 +18,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        if (PHP_OS_FAMILY === 'Windows') {
+            $this->app->singleton('files', fn () => new SafeFilesystem);
+        }
     }
 
     /**

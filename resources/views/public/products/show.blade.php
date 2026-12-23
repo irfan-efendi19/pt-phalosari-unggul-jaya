@@ -13,26 +13,36 @@
         'sku' => $product->sku,
         'category' => $product->category?->name,
         'description' => $product->short_description ?: strip_tags((string) $product->description),
-        'image' => $product->thumbnail_url,
         'brand' => [
             chr(64) . 'type' => 'Brand',
             'name' => 'PT. Phalosari Unggul Jaya',
         ],
     ];
+
+    if ($product->thumbnail_url) {
+        $productSchema['image'] = $product->thumbnail_url;
+    }
 @endphp
 <script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endpush
 
 @section('content')
     @php
-        $gallery = collect([
-            [
-                'src' => $product->thumbnail ?: ($product->category?->image ?? 'images/categories/karkas.jpg'),
+        $gallery = collect();
+
+        if ($product->thumbnail_url) {
+            $gallery->push([
+                'src' => $product->thumbnail_url,
                 'url' => $product->thumbnail_url,
                 'alt' => $product->name,
-            ],
-        ]);
+            ]);
+        }
+
         foreach ($product->images as $img) {
+            if (! $img->url) {
+                continue;
+            }
+
             $gallery->push([
                 'src' => $img->path,
                 'url' => $img->url,
@@ -60,8 +70,9 @@
                 <span class="font-bold text-ink">{{ $product->name }}</span>
             </nav>
 
-            <div class="grid gap-10 lg:grid-cols-12" x-data="{ activeImage: '{{ $gallery->first()['url'] }}' }">
+            <div class="grid gap-10 lg:grid-cols-12" @if($gallery->isNotEmpty()) x-data="{ activeImage: '{{ $gallery->first()['url'] }}' }" @endif>
                 {{-- Left Gallery --}}
+                @if($gallery->isNotEmpty())
                 <div class="lg:col-span-5" data-aos="fade-up">
                     <div class="overflow-hidden rounded-3xl border border-hairline bg-surface shadow-[0_12px_34px_rgba(16,78,124,0.10)]">
                         <div class="relative aspect-[4/3] overflow-hidden bg-stone-band">
@@ -95,9 +106,10 @@
                         </p>
                     </div>
                 </div>
+                @endif
 
                 {{-- Right Product Specs --}}
-                <div class="lg:col-span-7" data-aos="fade-up" data-aos-delay="90">
+                <div class="{{ $gallery->isNotEmpty() ? 'lg:col-span-7' : 'lg:col-span-12' }}" data-aos="fade-up" data-aos-delay="90">
                     <div class="flex flex-wrap items-center gap-2">
                         @if($product->category)
                             <a href="{{ route('products.category', $product->category) }}" class="rounded-full bg-brand px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-brand-dark">

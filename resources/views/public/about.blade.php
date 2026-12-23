@@ -27,7 +27,7 @@
         <div class="grid gap-10 lg:grid-cols-12">
             <div class="space-y-5 lg:col-span-6" data-aos="fade-up">
                 <span class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-brand">Profil Perusahaan</span>
-                <h2 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Profil &amp; Komitmen Pasokan</h2>
+                <h2 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Profile</h2>
                 <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
                     Berdiri sejak 2008, PT Phalosari Unggul Jaya merupakan perusahaan perunggasan di Jombang, Jawa Timur, yang mengoperasikan rumah potong ayam (RPA) untuk memenuhi kebutuhan industri kuliner dan manufaktur pangan.
                 </p>

@@ -30,21 +30,23 @@
 @endphp
 <article data-aos="fade-up" data-aos-delay="{{ $delay }}" class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_6px_24px_rgba(16,78,124,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand-bright hover:shadow-[0_18px_38px_rgba(16,78,124,0.14)]">
     <div>
-        <a href="{{ route('products.show', $product) }}" class="relative block aspect-[4/3] overflow-hidden bg-stone-band">
-            <x-public.picture :src="$product->thumbnail ?: ($product->category?->image ?? 'images/categories/karkas.jpg')"
-                              :alt="$product->name"
-                              class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-            <div class="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5">
-                <span class="rounded-full bg-white/95 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-brand shadow-xs backdrop-blur-xs">
-                    {{ $product->category?->name }}
-                </span>
-                @if($product->is_featured)
-                    <span class="rounded-full bg-highlight px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-ink shadow-xs">
-                        <i class="fa-solid fa-star mr-1 text-amber-deep"></i>Unggulan
+        @if($product->thumbnail_url)
+            <a href="{{ route('products.show', $product) }}" class="relative block aspect-[4/3] overflow-hidden bg-stone-band">
+                <x-public.picture :src="$product->thumbnail_url"
+                                  :alt="$product->name"
+                                  class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <div class="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5">
+                    <span class="rounded-full bg-white/95 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-brand shadow-xs backdrop-blur-xs">
+                        {{ $product->category?->name }}
                     </span>
-                @endif
-            </div>
-        </a>
+                    @if($product->is_featured)
+                        <span class="rounded-full bg-highlight px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-ink shadow-xs">
+                            <i class="fa-solid fa-star mr-1 text-amber-deep"></i>Unggulan
+                        </span>
+                    @endif
+                </div>
+            </a>
+        @endif
 
         <div class="p-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
