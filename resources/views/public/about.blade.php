@@ -17,7 +17,7 @@
                 Mitra Rumah Potong Ayam Terintegrasi dengan Disiplin Rantai Dingin &amp; Jaminan Halal
             </h1>
             <p class="mt-4 max-w-3xl text-pretty text-base leading-relaxed text-ink-muted">
-                PT. Phalosari Unggul Jaya berfokus pada penyediaan protein ayam broiler berkualitas industri untuk segmen B2B—mulai dari jaringan restoran cepat saji, katering korporasi, hotel, UMKM kuliner, distributor daerah, hingga pabrik pengolahan sosis dan nugget.
+                PT. Phalosari Unggul Jaya berfokus pada penyediaan protein ayam broiler berkualitas industri untuk segmen bisnis—mulai dari jaringan restoran cepat saji, katering korporasi, hotel, UMKM kuliner, distributor daerah, hingga pabrik pengolahan sosis dan nugget.
             </p>
         </div>
     </section>

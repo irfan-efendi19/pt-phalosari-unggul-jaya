@@ -193,7 +193,7 @@ class PublicSiteController extends Controller
             '- ABF (Air Blast Freezer): fasilitas pembekuan cepat',
             '- Gudang Cold Storage: penyimpanan beku kapasitas +-1.000 ton',
             '---',
-            '## Kontak Sales & Pemesanan B2B',
+            '## Kontak Sales & Pemesanan',
             'Alamat : '.str_replace(["\r\n", "\r", "\n"], ' | ', $settings['contact_address'] ?? 'Jawa Timur, Indonesia'),
             'Telepon: '.($settings['contact_phone'] ?? '(0321) 884-2100'),
             'WhatsApp: +'.($settings['contact_whatsapp'] ?? '628588888888'),
@@ -210,7 +210,7 @@ class PublicSiteController extends Controller
         }
 
         $pages[] = [
-            'title' => 'KATALOG PRODUK B2B - PT. PHALOSARI UNGGUL JAYA',
+            'title' => 'KATALOG PRODUK - PT. PHALOSARI UNGGUL JAYA',
             'subtitle' => 'Rumah Potong Ayam Modern Bersertifikat Halal Indonesia, NKV & ISO 9001:2015 | Edisi '.now()->format('Y'),
             'lines' => $coverLines,
         ];

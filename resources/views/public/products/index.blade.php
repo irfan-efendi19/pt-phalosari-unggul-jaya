@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('meta_title', $selectedCategory ? ($selectedCategory->meta_title ?: $selectedCategory->name . ' — Katalog Produk | PT. Phalosari Unggul Jaya') : 'Katalog Produk Daging Ayam B2B — PT. Phalosari Unggul Jaya')
+@section('meta_title', $selectedCategory ? ($selectedCategory->meta_title ?: $selectedCategory->name . ' — Katalog Produk | PT. Phalosari Unggul Jaya') : 'Katalog Produk Daging Ayam — PT. Phalosari Unggul Jaya')
 @section('meta_description', $selectedCategory ? ($selectedCategory->meta_description ?: $selectedCategory->description) : 'Daftar produk PT. Phalosari Unggul Jaya: Karkas Broiler, Ayam Utuh, Boneless Dada, Boneless Paha, Boneless Ceker Premium, Produk Parting, MDM, dan Produk Sampingan.')
 
 @section('content')
@@ -13,7 +13,7 @@
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-aos="fade-up">
                 <div>
                     <div class="flex items-center gap-2.5">
-                        <span class="puj-highlight-block text-xs uppercase tracking-wider">Katalog Produk B2B</span>
+                        <span class="puj-highlight-block text-xs uppercase tracking-wider">Katalog Produk</span>
                     </div>
                     <h1 class="mt-3 text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
                         {{ $selectedCategory ? $selectedCategory->name : 'Semua Produk Rumah Potong Ayam' }}

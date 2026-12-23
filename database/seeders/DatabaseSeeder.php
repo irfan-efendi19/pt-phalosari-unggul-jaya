@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
         User::query()->updateOrCreate(
             ['email' => 'sales@phalosari.co.id'],
             [
-                'name' => 'Tim Sales B2B',
+                'name' => 'Tim Sales',
                 'password' => Hash::make('Phalosari#2026!'),
                 'role' => 'sales',
                 'is_active' => true,
@@ -967,14 +967,14 @@ class DatabaseSeeder extends Seeder
                 'sort_order' => 2,
             ],
             [
-                'title' => 'Sales Executive B2B (Horeca & Industri Pengolahan)',
-                'slug' => 'sales-executive-b2b-horeca',
-                'department' => 'Sales & Kemitraan B2B',
+                'title' => 'Sales Executive (Horeca & Industri Pengolahan)',
+                'slug' => 'sales-executive-horeca',
+                'department' => 'Sales & Kemitraan',
                 'location' => 'Jawa Timur & Nasional',
                 'employment_type' => 'Penuh Waktu',
-                'experience_level' => 'Minimal 2 tahun di penjualan bahan pangan B2B',
-                'description' => 'Mengembangkan portofolio pelanggan B2B (restoran, hotel, katering, pabrik sosis/nugget, distributor), menyusun penawaran harga kontrak, berkoordinasi dengan tim produksi terkait ketersediaan SKU, dan menjaga retensi mitra.',
-                'requirements' => "- Pendidikan minimal D3/S1 semua jurusan\n- Memiliki pengalaman sales B2B di bidang protein/daging/FMCG/Horeca\n- Terbiasa bekerja dengan target volume tonase bulanan\n- Memiliki SIM A/C dan kendaraan pribadi untuk kunjungan klien",
+                'experience_level' => 'Minimal 2 tahun di penjualan bahan pangan',
+                'description' => 'Mengembangkan portofolio pelanggan bisnis (restoran, hotel, katering, pabrik sosis/nugget, distributor), menyusun penawaran harga kontrak, berkoordinasi dengan tim produksi terkait ketersediaan SKU, dan menjaga retensi mitra.',
+                'requirements' => "- Pendidikan minimal D3/S1 semua jurusan\n- Memiliki pengalaman sales di bidang protein/daging/FMCG/Horeca\n- Terbiasa bekerja dengan target volume tonase bulanan\n- Memiliki SIM A/C dan kendaraan pribadi untuk kunjungan klien",
                 'benefits' => 'Gaji pokok kompetitif, insentif penjualan progresif, tunjangan operasional, BPJS lengkap.',
                 'deadline' => now()->addMonths(2)->toDateString(),
                 'sort_order' => 3,
@@ -1009,11 +1009,11 @@ class DatabaseSeeder extends Seeder
             ['key' => 'company_tagline', 'group' => 'general', 'label' => 'Tagline Perusahaan', 'type' => 'text', 'value' => 'Rumah Potong Ayam Modern Bersertifikat Halal Indonesia, NKV & ISO 9001:2015'],
             ['key' => 'hero_title', 'group' => 'banner', 'label' => 'Judul Utama Hero Beranda', 'type' => 'textarea', 'value' => 'Pasokan Daging Ayam Higienis & Terkalibrasi untuk Industri Kuliner & Pengolahan'],
             ['key' => 'hero_subtitle', 'group' => 'banner', 'label' => 'Subjudul Hero Beranda', 'type' => 'textarea', 'value' => 'Dari karkas utuh, ayam parting presisi, boneless bersih, hingga MDM standar pabrik—diproses dalam rantai dingin terkendali dan diawasi QAQC ketat.'],
-            ['key' => 'announcement_banner', 'group' => 'banner', 'label' => 'Teks Pengumuman Atas (Opsional)', 'type' => 'text', 'value' => 'Kapasitas suplai B2B harian siap untuk kontrak restoran, katering, UMKM, dan pabrik olahan.'],
+            ['key' => 'announcement_banner', 'group' => 'banner', 'label' => 'Teks Pengumuman Atas (Opsional)', 'type' => 'text', 'value' => 'Kapasitas suplai harian siap untuk kontrak restoran, katering, UMKM, dan pabrik olahan.'],
             ['key' => 'stat_daily_capacity', 'group' => 'general', 'label' => 'Statistik Kapasitas Pemotongan', 'type' => 'text', 'value' => '±35.000 Ekor/Hari'],
             ['key' => 'stat_abf_rooms', 'group' => 'general', 'label' => 'Status Fasilitas ABF (Air Blast Freezer)', 'type' => 'text', 'value' => 'Tersedia'],
             ['key' => 'stat_cold_storage', 'group' => 'general', 'label' => 'Statistik Kapasitas Cold Storage', 'type' => 'text', 'value' => '±1.000 Ton'],
-            ['key' => 'stat_b2b_partners', 'group' => 'general', 'label' => 'Statistik Mitra B2B Aktif', 'type' => 'text', 'value' => '180+ Mitra B2B'],
+            ['key' => 'stat_business_partners', 'group' => 'general', 'label' => 'Statistik Mitra Bisnis Aktif', 'type' => 'text', 'value' => '180+ Mitra Bisnis'],
             ['key' => 'contact_address', 'group' => 'contact', 'label' => 'Alamat Pabrik & Kantor', 'type' => 'textarea', 'value' => "Unit 1: Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419"],
             ['key' => 'contact_phone', 'group' => 'contact', 'label' => 'Telepon Kantor', 'type' => 'text', 'value' => '(0321) 884-2100'],
             ['key' => 'contact_whatsapp', 'group' => 'contact', 'label' => 'Nomor WhatsApp Utama (format 628...)', 'type' => 'text', 'value' => '628588888888'],
@@ -1025,7 +1025,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'social_linkedin', 'group' => 'social', 'label' => 'URL LinkedIn', 'type' => 'text', 'value' => 'https://linkedin.com/company/pt-phalosari-unggul-jaya'],
             ['key' => 'social_facebook', 'group' => 'social', 'label' => 'URL Facebook', 'type' => 'text', 'value' => 'https://facebook.com/phalosariungguljaya'],
             ['key' => 'seo_default_title', 'group' => 'seo', 'label' => 'Meta Title Default', 'type' => 'text', 'value' => 'PT. Phalosari Unggul Jaya - Rumah Potong Ayam (RPA) Halal, NKV & ISO 9001:2015'],
-            ['key' => 'seo_default_description', 'group' => 'seo', 'label' => 'Meta Description Default', 'type' => 'textarea', 'value' => 'Supplier daging ayam B2B terpercaya: karkas utuh, ayam parting, boneless dada & paha, MDM, dan produk sampingan bersertifikat Halal Indonesia, NKV, dan ISO 9001:2015.'],
+            ['key' => 'seo_default_description', 'group' => 'seo', 'label' => 'Meta Description Default', 'type' => 'textarea', 'value' => 'Supplier daging ayam terpercaya: karkas utuh, ayam parting, boneless dada & paha, MDM, dan produk sampingan bersertifikat Halal Indonesia, NKV, dan ISO 9001:2015.'],
         ];
 
         foreach ($settings as $item) {

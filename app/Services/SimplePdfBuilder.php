@@ -125,7 +125,7 @@ class SimplePdfBuilder
 
         // Footer
         $commands[] = '0.45 0.45 0.42 rg';
-        $commands[] = 'BT /F1 8 Tf 42 28 Td ('.$this->escapePdfText('PT. Phalosari Unggul Jaya - Dokumen Resmi B2B | Halal Indonesia, NKV, ISO 9001:2015').') Tj ET';
+        $commands[] = 'BT /F1 8 Tf 42 28 Td ('.$this->escapePdfText('PT. Phalosari Unggul Jaya - Dokumen Resmi | Halal Indonesia, NKV, ISO 9001:2015').') Tj ET';
 
         return implode("\n", $commands);
     }

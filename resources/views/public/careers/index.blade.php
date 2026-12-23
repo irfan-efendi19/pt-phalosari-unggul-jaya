@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('meta_title', 'Karir & Lowongan Kerja — PT. Phalosari Unggul Jaya')
-@section('meta_description', 'Bergabung bersama tim profesional Rumah Potong Ayam modern PT. Phalosari Unggul Jaya di bidang QAQC, Cold Chain, Teknik Refrigerasi, dan Sales B2B.')
+@section('meta_description', 'Bergabung bersama tim profesional Rumah Potong Ayam modern PT. Phalosari Unggul Jaya di bidang QAQC, Cold Chain, Teknik Refrigerasi, dan Sales.')
 
 @section('content')
     <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-b from-[#DFF1FC] via-[#D9F0FC] to-canvas">

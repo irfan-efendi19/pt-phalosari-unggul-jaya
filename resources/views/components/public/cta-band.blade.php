@@ -7,13 +7,13 @@
     <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-16">
         <div class="max-w-2xl" data-aos="fade-up">
             <div class="flex flex-wrap items-center gap-2.5">
-                <span class="puj-highlight-block text-xs uppercase tracking-wider">Kemitraan Pasokan B2B</span>
+                <span class="puj-highlight-block text-xs uppercase tracking-wider">Kemitraan Pasokan</span>
             </div>
             <h2 class="mt-4 text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">
                 Butuh Jadwal Pengiriman Rutin atau Spesifikasi Potongan Kustom?
             </h2>
             <p class="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-sky-100 sm:text-base">
-                Diskusikan kebutuhan tonase bulanan, gramasi per potong, dan sistem kemasan dapur atau pabrik Anda bersama tim Sales B2B kami.
+                Diskusikan kebutuhan tonase bulanan, gramasi per potong, dan sistem kemasan dapur atau pabrik Anda bersama tim Sales kami.
             </p>
             <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-100/90">
                 <span class="inline-flex items-center gap-2"><i class="fa-solid fa-bolt text-highlight"></i>Respons 1×24 jam</span>

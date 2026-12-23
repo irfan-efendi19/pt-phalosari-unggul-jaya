@@ -2,7 +2,7 @@
     $siteSettings = $settings ?? \App\Models\Setting::allCached();
     $companyName = $siteSettings['company_name'] ?? 'PT. Phalosari Unggul Jaya';
     $defaultTitle = $siteSettings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya — Supplier Daging Ayam Halal Berkualitas';
-    $defaultDesc = $siteSettings['seo_default_description'] ?? 'Supplier daging ayam B2B terpercaya: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.';
+    $defaultDesc = $siteSettings['seo_default_description'] ?? 'Supplier daging ayam terpercaya: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.';
     $waNumber = preg_replace('/\D+/', '', $siteSettings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
     $footerContacts = \App\Models\Setting::contactLines($siteSettings['contact_whatsapp_contacts'] ?? null);
     if ($footerContacts === []) {
@@ -10,7 +10,7 @@
     }
     $navCategories = \App\Models\ProductCategory::query()->active()->get();
     $footerLocations = \App\Models\Setting::addressLines($siteSettings['contact_address'] ?? "Unit 1: Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
-    $waDefaultText = trim($__env->yieldContent('wa_message', 'Halo Tim Customer Service PT. Phalosari Unggul Jaya, kami ingin berkonsultasi mengenai pasokan produk daging ayam B2B.'));
+    $waDefaultText = trim($__env->yieldContent('wa_message', 'Halo Tim Customer Service PT. Phalosari Unggul Jaya, kami ingin berkonsultasi mengenai pasokan produk daging ayam.'));
     $jakartaNow = now('Asia/Jakarta');
     $isSalesOnline = $jakartaNow->dayOfWeekIso >= 1
         && $jakartaNow->dayOfWeekIso <= 6
@@ -418,7 +418,7 @@
                             <i class="fa-regular fa-file-pdf"></i>
                         </span>
                         <div>
-                            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-brand-sky">Dokumen Spesifikasi B2B</span>
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-brand-sky">Dokumen Spesifikasi</span>
                             <h2 id="catalog-modal-title" class="text-lg font-extrabold leading-tight">Unduh Katalog Produk PDF</h2>
                         </div>
                     </div>
@@ -457,7 +457,7 @@
                     </div>
                     <p class="flex items-start gap-1.5 border-t border-hairline pt-3 text-[11px] leading-relaxed text-ink-muted">
                         <i class="fa-solid fa-lock mt-0.5 text-brand"></i>
-                        <span>Data hanya digunakan untuk keperluan penawaran B2B sesuai <a href="{{ route('privacy') }}" class="font-bold text-brand underline underline-offset-2">Kebijakan Privasi</a>.</span>
+                        <span>Data hanya digunakan untuk keperluan penawaran sesuai <a href="{{ route('privacy') }}" class="font-bold text-brand underline underline-offset-2">Kebijakan Privasi</a>.</span>
                     </p>
                 </form>
             </div>

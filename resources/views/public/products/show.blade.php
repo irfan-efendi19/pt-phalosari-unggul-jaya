@@ -228,7 +228,7 @@
                                 <i class="fa-solid fa-truck-fast text-amber-brand"></i>Kirim armada dingin
                             </span>
                             <span class="inline-flex items-center gap-2 rounded-xl bg-surface px-3 py-2 ring-1 ring-hairline">
-                                <i class="fa-solid fa-headset text-verified"></i>Sales B2B responsif
+                                <i class="fa-solid fa-headset text-verified"></i>Sales responsif
                             </span>
                         </div>
                     </div>

@@ -18,7 +18,7 @@ class QuoteRequestSalesNotificationMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '[Lead B2B Baru] '.$this->quoteRequest->company.' ('.$this->quoteRequest->reference_code.')',
+            subject: '[Permintaan Penawaran Baru] '.$this->quoteRequest->company.' ('.$this->quoteRequest->reference_code.')',
         );
     }
 

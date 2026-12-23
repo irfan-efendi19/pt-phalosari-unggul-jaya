@@ -1,14 +1,14 @@
 @extends('layouts.public')
 
-@section('meta_title', 'Kontak & Permintaan Penawaran B2B — PT. Phalosari Unggul Jaya')
-@section('meta_description', 'Hubungi tim Sales B2B PT. Phalosari Unggul Jaya atau ajukan permintaan penawaran harga karkas, ayam parting, boneless, dan MDM untuk usaha Anda.')
+@section('meta_title', 'Kontak & Permintaan Penawaran — PT. Phalosari Unggul Jaya')
+@section('meta_description', 'Hubungi tim Sales PT. Phalosari Unggul Jaya atau ajukan permintaan penawaran harga karkas, ayam parting, boneless, dan MDM untuk usaha Anda.')
 
 @section('content')
     @php
         $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
         $waContacts = \App\Models\Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null);
         if ($waContacts === []) {
-            $waContacts = [['label' => 'WhatsApp Customer Service B2B', 'phone' => $waNumber, 'digits' => $waNumber]];
+            $waContacts = [['label' => 'WhatsApp Customer Service', 'phone' => $waNumber, 'digits' => $waNumber]];
         }
         $selectedProducts = old('interested_products', $preselectedProduct !== '' ? [$preselectedProduct] : []);
         $locations = \App\Models\Setting::addressLines($settings['contact_address'] ?? "Unit 1: Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
@@ -27,7 +27,7 @@
                 Ajukan Permintaan Penawaran &amp; Konsultasi Pasokan
             </h1>
             <p class="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink-muted">
-                Isi formulir spesifikasi kebutuhan di bawah ini. Tim Sales B2B kami akan mengirimkan penawaran harga kontrak dan informasi jadwal pengiriman rantai dingin dalam 1×24 jam hari kerja.
+                Isi formulir spesifikasi kebutuhan di bawah ini. Tim Sales kami akan mengirimkan penawaran harga kontrak dan informasi jadwal pengiriman rantai dingin dalam 1×24 jam hari kerja.
             </p>
             <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                 <span class="inline-flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-verified-soft text-[9px] text-verified"><i class="fa-solid fa-check"></i></span>Tanpa biaya konsultasi</span>
@@ -191,7 +191,7 @@
                             </button>
                             <p class="mt-3 text-center text-[11px] text-ink-muted">
                                 <i class="fa-solid fa-lock mr-1 text-brand"></i>
-                                Data Anda hanya digunakan untuk keperluan penawaran B2B resmi.
+                                Data Anda hanya digunakan untuk keperluan penawaran resmi.
                             </p>
                         </div>
                     </form>

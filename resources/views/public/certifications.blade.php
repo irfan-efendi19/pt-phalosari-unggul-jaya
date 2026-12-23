@@ -15,7 +15,7 @@
                 <span class="puj-highlight-block text-xl sm:text-2xl">Jaminan Mutu</span>
             </div>
             <h1 class="mt-4 max-w-3xl text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                Kepatuhan Pangan Terverifikasi untuk Audit Vendor B2B Anda
+                Kepatuhan Pangan Terverifikasi untuk Audit Vendor Anda
             </h1>
             <p class="mt-4 max-w-3xl text-pretty text-base leading-relaxed text-ink-muted">
                 Setiap produk kami diproses sesuai standar halal, mutu, dan keamanan pangan—diaudit secara berkala untuk memenuhi regulasi Halal Indonesia, NKV Kementerian Pertanian RI, serta ISO 9001:2015.

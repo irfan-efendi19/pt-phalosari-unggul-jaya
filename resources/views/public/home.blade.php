@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('meta_title', $settings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya — Supplier Daging Ayam Halal Berkualitas')
-@section('meta_description', $settings['seo_default_description'] ?? 'Pemasok daging ayam B2B terstandarisasi: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.')
+@section('meta_description', $settings['seo_default_description'] ?? 'Pemasok daging ayam terstandarisasi: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.')
 
 @section('content')
     @php
@@ -21,7 +21,7 @@
 
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
             <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-                {{-- Left Column: Brand Headline, B2B CTA & Trust Strip --}}
+                {{-- Left Column: Brand Headline, CTA & Trust Strip --}}
                 <div class="lg:col-span-7">
                     <h1 class="text-balance text-3xl font-extrabold uppercase leading-[1.06] tracking-tight text-brand-dark sm:text-4xl lg:text-[3.1rem]" data-aos="fade-up" data-aos-delay="80">
                         Supplier Daging Ayam<br>
@@ -39,7 +39,7 @@
                         <a href="{{ route('contact') }}#form-penawaran"
                            class="puj-action-pill puj-action-pill-solid !px-5 !py-3 !text-sm">
                             <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                            <span>Minta Penawaran B2B</span>
+                            <span>Minta Penawaran</span>
                         </a>
                         <a href="{{ route('products.index') }}"
                            class="puj-action-pill !px-5 !py-3 !text-sm">
@@ -402,13 +402,13 @@
         </div>
     </section>
 
-    {{-- Produk Unggulan B2B --}}
+    {{-- Produk Unggulan --}}
     @if($featuredProducts->isNotEmpty())
         <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
             <div class="flex flex-col items-start justify-between gap-4 pb-6 md:flex-row md:items-end" data-aos="fade-up">
                 <div>
                     <span class="puj-highlight-block text-xs uppercase tracking-wider">SKU Paling Banyak Dipesan</span>
-                    <h2 class="mt-3 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Produk Unggulan B2B</h2>
+                    <h2 class="mt-3 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Produk Unggulan</h2>
                 </div>
                 <a href="{{ route('products.index') }}" class="puj-action-pill">
                     <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>

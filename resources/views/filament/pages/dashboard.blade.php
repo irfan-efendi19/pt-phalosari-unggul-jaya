@@ -23,7 +23,7 @@
     $actions = [
         [
             'label' => 'Permintaan Penawaran',
-            'description' => 'Tinjau lead B2B & follow-up',
+            'description' => 'Tinjau lead & follow-up',
             'url' => QuoteRequestResource::getUrl('index'),
             'icon' => Heroicon::OutlinedInboxArrowDown,
             'tone' => 'orange',
@@ -71,7 +71,7 @@
             </h2>
 
             <p class="puj-dash-subtitle">
-                Kelola katalog produk RPA, lead penawaran B2B, sertifikasi, dan konten situs publik
+                Kelola katalog produk RPA, lead penawaran, sertifikasi, dan konten situs publik
                 PT. Phalosari Unggul Jaya dari satu panel terintegrasi.
             </p>
 

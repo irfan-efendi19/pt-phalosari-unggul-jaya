@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('meta_title', 'Kebijakan Privasi (UU PDP) — PT. Phalosari Unggul Jaya')
-@section('meta_description', 'Kebijakan Privasi dan perlindungan data pribadi pelanggan B2B serta pelamar kerja di PT. Phalosari Unggul Jaya sesuai UU PDP.')
+@section('meta_description', 'Kebijakan Privasi dan perlindungan data pribadi pelanggan serta pelamar kerja di PT. Phalosari Unggul Jaya sesuai UU PDP.')
 
 @section('content')
     <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-b from-[#DFF1FC] via-[#D9F0FC] to-canvas">
@@ -30,7 +30,7 @@
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-soft font-mono text-xs font-bold text-amber-deep">02</span>
                 <div>
                     <h2 class="text-base font-extrabold text-ink">Tujuan Pemrosesan Data</h2>
-                    <p class="mt-1.5">Data digunakan secara terbatas untuk menindaklanjuti permintaan penawaran harga B2B, pengiriman dokumen spesifikasi produk, komunikasi kemitraan, serta proses seleksi rekrutmen karyawan internal PT. Phalosari Unggul Jaya.</p>
+                    <p class="mt-1.5">Data digunakan secara terbatas untuk menindaklanjuti permintaan penawaran harga, pengiriman dokumen spesifikasi produk, komunikasi kemitraan, serta proses seleksi rekrutmen karyawan internal PT. Phalosari Unggul Jaya.</p>
                 </div>
             </div>
             <div class="flex gap-4 border-t border-hairline pt-8">

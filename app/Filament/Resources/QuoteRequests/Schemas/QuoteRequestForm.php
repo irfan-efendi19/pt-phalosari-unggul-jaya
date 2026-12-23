@@ -15,7 +15,7 @@ class QuoteRequestForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Data Calon Pembeli B2B')
+            Section::make('Data Calon Pembeli')
                 ->columns(2)
                 ->schema([
                     TextInput::make('reference_code')->label('Kode Referensi')->disabled(),

@@ -38,7 +38,7 @@ class Login extends BaseLogin
             return parent::getSubheading();
         }
 
-        return 'Masuk untuk mengelola katalog produk, konten, dan permintaan penawaran B2B.';
+        return 'Masuk untuk mengelola katalog produk, konten, dan permintaan penawaran.';
     }
 
     protected function getEmailFormComponent(): Component

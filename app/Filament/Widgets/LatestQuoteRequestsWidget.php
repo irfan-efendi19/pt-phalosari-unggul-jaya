@@ -12,7 +12,7 @@ use Filament\Widgets\TableWidget;
 
 class LatestQuoteRequestsWidget extends TableWidget
 {
-    protected static ?string $heading = 'Permintaan Penawaran Terbaru (Lead B2B)';
+    protected static ?string $heading = 'Permintaan Penawaran Terbaru';
 
     protected int|string|array $columnSpan = 'full';
 
@@ -57,7 +57,7 @@ class LatestQuoteRequestsWidget extends TableWidget
                     ->color('gray'),
             ])
             ->emptyStateHeading('Belum ada permintaan penawaran')
-            ->emptyStateDescription('Lead B2B dari situs publik akan muncul di sini.')
+            ->emptyStateDescription('Permintaan penawaran dari situs publik akan muncul di sini.')
             ->emptyStateIcon(Heroicon::OutlinedInboxArrowDown)
             ->paginated(false);
     }

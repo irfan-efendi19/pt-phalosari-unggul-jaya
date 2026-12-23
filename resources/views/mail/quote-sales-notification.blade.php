@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <body style="font-family: Arial, sans-serif; color: #141B19; line-height: 1.6; max-width: 600px; margin: 0 auto; padding: 24px;">
-    <h2 style="color: #1B72AC;">Lead Permintaan Penawaran B2B Baru</h2>
+    <h2 style="color: #1B72AC;">Permintaan Penawaran Baru</h2>
     <p>Kode Referensi: <strong>{{ $quoteRequest->reference_code }}</strong></p>
     <ul>
         <li><strong>PIC:</strong> {{ $quoteRequest->name }}</li>

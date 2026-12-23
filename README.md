@@ -13,7 +13,7 @@ Aplikasi web profil perusahaan, katalog produk, sistem permintaan penawaran (quo
 
 ## Fitur Utama
 
-- **Halaman Publik:** Beranda, Tentang Kami, Katalog & Detail Produk per Kategori, Sertifikasi, Unduh Katalog PDF (`/katalog-pdf`), Karir & Formulir Lamaran, Kontak & Permintaan Penawaran B2B, Kebijakan Privasi, Sitemap (`/sitemap.xml`), dan `robots.txt`.
+- **Halaman Publik:** Beranda, Tentang Kami, Katalog & Detail Produk per Kategori, Sertifikasi, Unduh Katalog PDF (`/katalog-pdf`), Karir & Formulir Lamaran, Kontak & Permintaan Penawaran, Kebijakan Privasi, Sitemap (`/sitemap.xml`), dan `robots.txt`.
 - **Panel Admin (`/admin`):** Manajemen Produk, Kategori Produk, Sertifikasi, Lowongan Karir, Lamaran Kerja, Permintaan Penawaran, Pengguna, Pengaturan Situs, serta Activity Log.
 - **Optimasi Gambar Otomatis:** Setiap gambar yang diunggah melalui panel admin otomatis dikonversi ke format `.webp`, dikompresi, dan dibatasi dimensinya (`config/image.php`).
 - **Health Check:** Endpoint bawaan `/up` untuk monitoring uptime server.
@@ -25,8 +25,8 @@ Aplikasi web profil perusahaan, katalog produk, sistem permintaan penawaran (quo
 ### Beranda
 ![Halaman Beranda PT. Phalosari Unggul Jaya](feature/Screenshot%202026-12-19%20115811.png)
 
-### Katalog Produk B2B
-![Halaman Katalog Produk B2B](feature/Screenshot%202026-12-19%20115834.png)
+### Katalog Produk
+![Halaman Katalog Produk](feature/Screenshot%202026-12-19%20115834.png)
 
 ### Karir & Talenta
 ![Halaman Karir dan Lowongan Kerja](feature/Screenshot%202026-12-19%20115855.png)

@@ -523,11 +523,11 @@
             <div class="puj-login-brand-copy">
                 <span class="puj-login-brand-eyebrow">Portal Admin</span>
                 <h2>Kelola operasional RPA dalam <em>satu tempat.</em></h2>
-                <p>Pantau katalog produk, permintaan penawaran B2B, sertifikasi, dan konten situs dari panel administrasi yang terintegrasi.</p>
+                <p>Pantau katalog produk, permintaan penawaran, sertifikasi, dan konten situs dari panel administrasi yang terintegrasi.</p>
 
                 <ul class="puj-login-brand-list">
                     <li><i aria-hidden="true">✓</i> Katalog produk &amp; kategori</li>
-                    <li><i aria-hidden="true">✓</i> Permintaan penawaran &amp; lead B2B</li>
+                    <li><i aria-hidden="true">✓</i> Permintaan penawaran &amp; lead</li>
                     <li><i aria-hidden="true">✓</i> Sertifikasi, konten &amp; pengaturan situs</li>
                 </ul>
 
