@@ -2,7 +2,6 @@
 
 @section('meta_title', $product->meta_title ?: $product->name . ' — Spesifikasi Produk | PT. Phalosari Unggul Jaya')
 @section('meta_description', $product->meta_description ?: $product->short_description)
-@section('og_image', $product->thumbnail_url)
 @section('wa_message', 'Halo Tim Sales PT. Phalosari Unggul Jaya, saya tertarik dengan produk ' . $product->name . ($product->sku ? ' (' . $product->sku . ')' : '') . '. Mohon info harga & ketersediaannya.')
 
 @push('schema')

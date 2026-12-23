@@ -28,6 +28,18 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="@yield('message', 'Terjadi kesalahan saat memproses permintaan Anda.')">
 
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="{{ $companyName }}">
+    <meta property="og:title" content="@yield('title', 'Terjadi Kesalahan') — {{ $companyName }}">
+    <meta property="og:description" content="@yield('message', 'Terjadi kesalahan saat memproses permintaan Anda.')">
+    <meta property="og:image" content="{{ asset('images/thumnail.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ asset('images/thumnail.jpg') }}">
+
     <link rel="icon" href="{{ asset('images/logo/puj-sm.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
     <link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|plus-jakarta-sans:400,500,600,700,800|poppins:400,500,600,700&display=swap" rel="stylesheet">

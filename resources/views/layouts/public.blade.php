@@ -46,7 +46,15 @@
     <meta property="og:title" content="@yield('meta_title', $defaultTitle)">
     <meta property="og:description" content="@yield('meta_description', $defaultDesc)">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="@yield('og_image', asset('images/facilities/hero-rpa.jpg'))">
+    <meta property="og:image" content="@yield('og_image', asset('images/thumnail.jpg'))">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('meta_title', $defaultTitle)">
+    <meta name="twitter:description" content="@yield('meta_description', $defaultDesc)">
+    <meta name="twitter:image" content="@yield('og_image', asset('images/thumnail.jpg'))">
 
     <link rel="icon" href="{{ asset('images/logo/puj-sm.png') }}" type="image/png">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
