@@ -23,7 +23,6 @@ class SettingForm
     public const SIMPLE_KEYS = [
         'contact_email',
         'contact_whatsapp',
-        'contact_phone',
         'contact_hours',
         'maps_embed_url',
         'social_facebook',
@@ -101,7 +100,7 @@ class SettingForm
                         ->type(fn ($record): string => match ($record?->key) {
                             'contact_email' => 'email',
                             'maps_embed_url', 'social_facebook', 'social_instagram', 'social_linkedin' => 'url',
-                            'contact_phone', 'contact_whatsapp' => 'tel',
+                            'contact_whatsapp' => 'tel',
                             default => 'text',
                         })
                         ->helperText(fn ($record): ?string => match ($record?->key) {

@@ -1015,7 +1015,6 @@ class DatabaseSeeder extends Seeder
             ['key' => 'stat_cold_storage', 'group' => 'general', 'label' => 'Statistik Kapasitas Cold Storage', 'type' => 'text', 'value' => '±1.000 Ton'],
             ['key' => 'stat_business_partners', 'group' => 'general', 'label' => 'Statistik Mitra Bisnis Aktif', 'type' => 'text', 'value' => '180+ Mitra Bisnis'],
             ['key' => 'contact_address', 'group' => 'contact', 'label' => 'Alamat Pabrik & Kantor', 'type' => 'textarea', 'value' => "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419"],
-            ['key' => 'contact_phone', 'group' => 'contact', 'label' => 'Telepon Kantor', 'type' => 'text', 'value' => '(0321) 884-2100'],
             ['key' => 'contact_whatsapp', 'group' => 'contact', 'label' => 'Nomor WhatsApp Utama (format 628...)', 'type' => 'text', 'value' => '628588888888'],
             ['key' => 'contact_whatsapp_contacts', 'group' => 'contact', 'label' => 'Daftar Kontak WhatsApp Resmi', 'type' => 'textarea', 'value' => 'CS PT. Phalosari Unggul Jaya: 6285-8888-8888'],
             ['key' => 'contact_email', 'group' => 'contact', 'label' => 'Email Resmi Sales', 'type' => 'text', 'value' => 'sales@phalosari.co.id'],

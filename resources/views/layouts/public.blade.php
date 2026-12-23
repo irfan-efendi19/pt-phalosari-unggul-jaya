@@ -23,7 +23,6 @@
         'url' => url('/'),
         'logo' => asset('images/logo/puj.png'),
         'email' => $siteSettings['contact_email'] ?? 'sales@phalosari.co.id',
-        'telephone' => $siteSettings['contact_phone'] ?? '(0321) 884-2100',
         'address' => [
             chr(64) . 'type' => 'PostalAddress',
             'streetAddress' => str_replace(["\r\n", "\r", "\n"], ', ', $siteSettings['contact_address'] ?? 'Jawa Timur, Indonesia'),
@@ -85,9 +84,6 @@
                 <a href="mailto:{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}" class="transition hover:text-highlight">
                     <i class="fa-regular fa-envelope mr-1.5"></i>{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}
                 </a>
-                <span>
-                    <i class="fa-solid fa-phone mr-1.5 text-highlight"></i>{{ $siteSettings['contact_phone'] ?? '(0321) 884-2100' }}
-                </span>
             </div>
         </div>
     </div>
