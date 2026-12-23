@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Fasilitas RPA PT. Phalosari Unggul Jaya',
-    'subtitle' => 'Fasilitas lengkap dari pemotongan hingga penyimpanan beku, dalam satu lokasi.',
+    'subtitle' => 'Fasilitas lengkap dari pemotongan hingga penyimpanan beku.',
     'items' => [
         [
             'number' => '01',

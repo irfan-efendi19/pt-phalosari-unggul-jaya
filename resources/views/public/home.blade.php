@@ -148,7 +148,7 @@
                             <div class="absolute left-4 right-4 top-4 flex flex-wrap items-center justify-between gap-2">
                                 <span class="inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-extrabold text-ink shadow-sm backdrop-blur-xs">
                                     <span class="puj-status-dot h-2 w-2 rounded-full bg-verified"></span>
-                                    <span>{{ count(config('facilities.items', [])) ?: 8 }} Fasilitas dalam 1 Lokasi</span>
+                                    <span>{{ count(config('facilities.items', [])) ?: 8 }} Fasilitas</span>
                                 </span>
                                 <span class="rounded-full bg-brand/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
                                     Cold-Chain RPA
@@ -214,7 +214,7 @@
                 <p class="puj-stat-value mt-3 text-amber-deep">
                     {{ $settings['stat_cold_storage'] ?? '±1.000 Ton' }}
                 </p>
-                <p class="mt-1 text-[11px] text-ink-muted sm:text-xs">Penyimpanan beku dalam satu lokasi</p>
+                <p class="mt-1 text-[11px] text-ink-muted sm:text-xs">Penyimpanan beku</p>
             </div>
             <div data-aos="fade-up" data-aos-delay="180" class="group px-4 py-5 transition duration-200 hover:bg-verified-soft/60 sm:px-7 sm:py-6">
                 <div class="flex items-center gap-2">
@@ -355,7 +355,7 @@
                         {{ $facilities['title'] ?? 'Fasilitas RPA PT. Phalosari Unggul Jaya' }}
                     </h2>
                     <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
-                        {{ $facilities['subtitle'] ?? 'Fasilitas lengkap dari pemotongan hingga penyimpanan beku, dalam satu lokasi.' }}
+                        {{ $facilities['subtitle'] ?? 'Fasilitas lengkap dari pemotongan hingga penyimpanan beku.' }}
                     </p>
                 </div>
                 <a href="{{ route('about') }}#fasilitas-produksi" class="puj-action-pill shrink-0">

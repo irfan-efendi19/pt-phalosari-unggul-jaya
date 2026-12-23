@@ -90,7 +90,7 @@
                     {{ $facilities['title'] ?? 'Fasilitas RPA PT. Phalosari Unggul Jaya' }}
                 </h2>
                 <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
-                    {{ $facilities['subtitle'] ?? 'Fasilitas lengkap dari pemotongan hingga penyimpanan beku, dalam satu lokasi.' }}
+                    {{ $facilities['subtitle'] ?? 'Fasilitas lengkap dari pemotongan hingga penyimpanan beku.' }}
                 </p>
             </div>
 
@@ -110,7 +110,7 @@
         <div data-aos="fade-up" class="mt-10 overflow-hidden rounded-2xl border border-hairline bg-surface shadow-xs">
             <div class="border-b border-hairline bg-stone-band px-6 py-4">
                 <h3 class="font-mono text-xs font-extrabold uppercase tracking-[0.14em] text-ink">
-                    Ringkasan Kapasitas &amp; Alur Fasilitas Dalam Satu Lokasi
+                    Ringkasan Kapasitas &amp; Alur Fasilitas
                 </h3>
             </div>
             <div class="overflow-x-auto">

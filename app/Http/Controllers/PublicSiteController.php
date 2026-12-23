@@ -188,7 +188,7 @@ class PublicSiteController extends Controller
             '- ISO 9001:2015 Sistem Manajemen Mutu',
             '- Rantai Dingin Terkendali: Air Chilling (0-4 C) & Deep Frozen (-18 s.d. -20 C)',
             '---',
-            '## Fasilitas Produksi RPA (Satu Lokasi Terintegrasi)',
+            '## Fasilitas Produksi RPA Terintegrasi',
             '- Pemotongan higienis kapasitas +-35.000 ekor/hari, Eviscerasi, Parting, Boneless, Marinasi, Packing',
             '- ABF (Air Blast Freezer): fasilitas pembekuan cepat',
             '- Gudang Cold Storage: penyimpanan beku kapasitas +-1.000 ton',
