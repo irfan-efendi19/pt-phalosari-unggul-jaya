@@ -11,7 +11,7 @@
             $waContacts = [['label' => 'WhatsApp Customer Service', 'phone' => $waNumber, 'digits' => $waNumber]];
         }
         $selectedProducts = old('interested_products', $preselectedProduct !== '' ? [$preselectedProduct] : []);
-        $locations = \App\Models\Setting::addressLines($settings['contact_address'] ?? "Unit 1: Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
+        $locations = \App\Models\Setting::addressLines($settings['contact_address'] ?? "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
     @endphp
 
     <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-b from-[#DFF1FC] via-[#D9F0FC] to-canvas">
@@ -249,16 +249,6 @@
                             </div>
                         </div>
 
-                        <div class="puj-glass-pill flex items-start gap-3.5 p-3.5">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-crimson text-lg text-white">
-                                <i class="fa-regular fa-clock"></i>
-                            </div>
-                            <div>
-                                <p class="text-[11px] font-semibold text-ink-muted">Telepon &amp; Jam Operasional</p>
-                                <p class="font-mono text-xs font-bold text-ink">{{ $settings['contact_phone'] ?? '(0321) 884-2100' }}</p>
-                                <p class="mt-0.5 text-xs text-ink-muted">{{ $settings['contact_hours'] ?? 'Senin - Sabtu, 07.00 - 16.00 WIB' }}</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
 

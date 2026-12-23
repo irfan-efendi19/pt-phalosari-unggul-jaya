@@ -33,6 +33,7 @@ class SettingsTable
                     ->limit(60)
                     ->wrap(),
             ])
+            ->defaultPaginationPageOption(25)
             ->filters([
                 SelectFilter::make('group')
                     ->label('Kelompok')

@@ -9,7 +9,7 @@
         $footerContacts = [['label' => 'WhatsApp Sales', 'phone' => $waNumber, 'digits' => $waNumber]];
     }
     $navCategories = \App\Models\ProductCategory::query()->active()->get();
-    $footerLocations = \App\Models\Setting::addressLines($siteSettings['contact_address'] ?? "Unit 1: Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
+    $footerLocations = \App\Models\Setting::addressLines($siteSettings['contact_address'] ?? "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
     $waDefaultText = trim($__env->yieldContent('wa_message', 'Halo Tim Customer Service PT. Phalosari Unggul Jaya, kami ingin berkonsultasi mengenai pasokan produk daging ayam.'));
     $jakartaNow = now('Asia/Jakarta');
     $isSalesOnline = $jakartaNow->dayOfWeekIso >= 1
