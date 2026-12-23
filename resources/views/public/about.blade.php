@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('meta_title', 'Tentang Kami — Profil & Fasilitas RPA | PT. Phalosari Unggul Jaya')
-@section('meta_description', 'Mengenal PT. Phalosari Unggul Jaya: profil perusahaan, visi misi, fasilitas Rumah Potong Ayam modern, dan alur proses rantai dingin berstandar ISO 9001:2015 & NKV.')
+@section('meta_description', 'Mengenal PT. Phalosari Unggul Jaya: profil perusahaan, fasilitas Rumah Potong Ayam modern, dan alur proses rantai dingin berstandar ISO 9001:2015 & NKV.')
 
 @section('content')
     <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-b from-[#DFF1FC] via-[#D9F0FC] to-canvas">
@@ -29,10 +29,7 @@
                 <span class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-brand">Profil Perusahaan</span>
                 <h2 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Profil &amp; Komitmen Pasokan</h2>
                 <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
-                    Dalam industri kuliner dan manufaktur pangan, fluktuasi ukuran potongan, kontaminasi silang, dan rantai dingin yang terputus langsung berdampak pada rendemen dan biaya produksi mitra. Karena itu kami merancang fasilitas RPA berbasis alur satu arah (<em>one-way flow</em>) yang memisahkan zona kotor (penerimaan dan pencabutan bulu) dari zona bersih (eviserasi, pendinginan, pemotongan, dan pengemasan).
-                </p>
-                <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
-                    Didukung oleh tim juru sembelih halal tersertifikasi dan sertifikasi NKV, setiap pengiriman dilengkapi kejelasan batch produksi dan standar suhu terverifikasi.
+                    Berdiri sejak 2008, PT Phalosari Unggul Jaya merupakan perusahaan perunggasan di Jombang, Jawa Timur, yang mengoperasikan rumah potong ayam (RPA) untuk memenuhi kebutuhan industri kuliner dan manufaktur pangan.
                 </p>
 
                 <div class="grid grid-cols-3 gap-3 rounded-2xl border border-hairline bg-surface p-4 shadow-xs sm:gap-4 sm:p-5">
@@ -78,41 +75,6 @@
                         <p class="mt-1 leading-relaxed text-ink-muted">Pembekuan cepat ABF &amp; penyimpanan beku berkapasitas ±1.000 ton.</p>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- Visi & Misi --}}
-    <section class="border-y border-hairline bg-stone-band">
-        <div class="mx-auto grid max-w-7xl gap-6 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
-            <div data-aos="fade-up" class="relative overflow-hidden rounded-2xl border border-hairline bg-surface p-7 shadow-xs sm:p-8">
-                <i aria-hidden="true" class="fa-solid fa-quote-left pointer-events-none absolute right-6 top-6 text-4xl text-brand-soft"></i>
-                <span class="puj-highlight-block text-xs uppercase tracking-wider">Visi Perusahaan</span>
-                <h2 class="relative mt-4 font-serif text-2xl italic leading-snug text-ink sm:text-3xl">
-                    “Menjadi perusahaan terdepan dalam penyediaan bahan makanan yang ASUH (Aman, Sehat, Utuh, dan Halal) dan bermutu tinggi.”
-                </h2>
-            </div>
-
-            <div data-aos="fade-up" data-aos-delay="100" class="rounded-2xl border border-hairline bg-surface p-7 shadow-xs sm:p-8">
-                <span class="puj-highlight-block text-xs uppercase tracking-wider">Misi Operasional</span>
-                <ul class="mt-5 space-y-3.5 text-sm leading-relaxed text-ink-muted">
-                    <li class="flex items-start gap-3">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand font-mono text-[11px] font-bold text-white">01</span>
-                        <span>Mengelola peternakan closed house sendiri untuk menjaga mutu ayam dari hulu.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-brand font-mono text-[11px] font-bold text-white">02</span>
-                        <span>Memproses ayam secara higienis di RPA bersertifikat Halal dan ber-NKV.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-verified font-mono text-[11px] font-bold text-white">03</span>
-                        <span>Menjaga pasokan dan rantai dingin melalui cold storage dan ABF.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-crimson font-mono text-[11px] font-bold text-white">04</span>
-                        <span>Melayani pelanggan dengan produk yang konsisten dan tepat waktu.</span>
-                    </li>
-                </ul>
             </div>
         </div>
     </section>
