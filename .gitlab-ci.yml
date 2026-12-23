@@ -36,7 +36,8 @@ verify:
         - '[ -f .env ] || cp .env.example .env'
         - composer install --no-interaction --prefer-dist
         - php artisan key:generate --no-interaction
-        - npm ci --cache .npm --prefer-offline
+        - npm ci --cache .npm --prefer-offline --include=optional
+        - test -d node_modules/@voidzero-dev/vite-plus-linux-x64-gnu || npm install --no-save --cache .npm @voidzero-dev/vite-plus-linux-x64-gnu@1.8.0
 
         - echo "=== 2. Generate route Wayfinder ==="
         - php artisan wayfinder:generate --with-form
@@ -64,7 +65,8 @@ deploy-production:
         - echo "=== 2. Build vendor & asset di runner ==="
         - mkdir -p storage/framework/{sessions,views,cache/data} storage/logs bootstrap/cache
         - composer install --no-dev --optimize-autoloader --no-interaction
-        - npm ci --cache .npm --prefer-offline
+        - npm ci --cache .npm --prefer-offline --include=optional
+        - test -d node_modules/@voidzero-dev/vite-plus-linux-x64-gnu || npm install --no-save --cache .npm @voidzero-dev/vite-plus-linux-x64-gnu@1.8.0
         - npm run build
 
         - echo "=== 3. Sinkronisasi file ke server produksi ==="
