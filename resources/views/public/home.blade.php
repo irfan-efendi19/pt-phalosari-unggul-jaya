@@ -275,14 +275,10 @@
                         <h3 class="mt-1.5 text-2xl font-extrabold text-ink transition group-hover:text-brand">{{ $leadCategory->name }}</h3>
                         <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{{ $leadCategory->description }}</p>
 
-                        <div class="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-hairline/70 bg-canvas p-3.5 text-xs">
+                        <div class="mt-5 grid grid-cols-1 gap-3 rounded-2xl border border-hairline/70 bg-canvas p-3.5 text-xs">
                             <div>
                                 <span class="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">Rentang Gramasi</span>
                                 <span class="mt-0.5 block font-bold text-ink">{{ $leadCategory->weight_range_summary }}</span>
-                            </div>
-                            <div>
-                                <span class="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">Penyimpanan</span>
-                                <span class="mt-0.5 block font-bold text-ink">{{ $leadCategory->storage_summary }}</span>
                             </div>
                         </div>
 
