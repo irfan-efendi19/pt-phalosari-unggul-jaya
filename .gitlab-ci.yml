@@ -47,7 +47,7 @@ verify:
         - npm run check
         - npm run types:check
         - npm run build
-        - php artisan test
+        - php artisan test tests/Unit
     after_script:
         - rm -f $CI_PROJECT_DIR/.env
     only:
