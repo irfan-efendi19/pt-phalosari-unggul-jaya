@@ -1,109 +1,111 @@
 stages:
-    - verify
-    - deploy-production
+  - verify
+  - deploy-production
 
 variables:
-    PROD_HOST: '192.168.102.171'
-    PROD_USER: 'rpa-puj'
-    PROD_PATH: '/home/rpa-puj/htdocs/rpa.phalosari.co.id'
+  PROD_HOST: "192.168.102.171"
+  PROD_USER: "rpa-puj"
+  PROD_PATH: "/home/rpa-puj/htdocs/rpa.phalosari.co.id"
 
 default:
-    cache:
-        - key:
-              files:
-                  - package-lock.json
-          paths:
-              - .npm/
-        - key:
-              files:
-                  - composer.lock
-          paths:
-              - .composer-cache/
+  cache:
+    - key:
+        files:
+          - package-lock.json
+      paths:
+        - .npm/
+    - key:
+        files:
+          - composer.lock
+      paths:
+        - .composer-cache/
 
 before_script:
-    - export NVM_DIR="/home/gitlab-runner/.nvm"
-    - '[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"'
-    - nvm use 22
-    - export COMPOSER_CACHE_DIR="$CI_PROJECT_DIR/.composer-cache"
+  - export NVM_DIR="/home/gitlab-runner/.nvm"
+  - '[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"'
+  - nvm use 22
+  - export COMPOSER_CACHE_DIR="$CI_PROJECT_DIR/.composer-cache"
 
 verify:
-    stage: verify
-    tags:
-        - afco-runner
-    script:
-        - echo "=== 1. Siapkan .env sementara & install dependency ==="
-        - mkdir -p storage/framework/{sessions,views,cache/data} storage/logs bootstrap/cache
-        - '[ -f .env ] || cp .env.example .env'
-        - composer install --no-interaction --prefer-dist
-        - php artisan key:generate --no-interaction
-        - npm ci --cache .npm --prefer-offline --include=optional
-        - test -d node_modules/@voidzero-dev/vite-plus-linux-x64-gnu || npm install --no-save --cache .npm @voidzero-dev/vite-plus-linux-x64-gnu@1.8.0
+  stage: verify
+  tags:
+    - afco-runner
+  script:
+    - php -v
+    - composer -V
+    - echo "=== 1. Siapkan .env sementara & install dependency ==="
+    - mkdir -p storage/framework/{sessions,views,cache/data} storage/logs bootstrap/cache
+    - "[ -f .env ] || cp .env.example .env"
+    - composer install --no-interaction --prefer-dist
+    - php artisan key:generate --no-interaction
+    - npm ci --cache .npm --prefer-offline --include=optional
+    - test -d node_modules/@voidzero-dev/vite-plus-linux-x64-gnu || npm install --no-save --cache .npm @voidzero-dev/vite-plus-linux-x64-gnu@1.8.0
 
-        - echo "=== 2. Generate route Wayfinder ==="
-        - php artisan wayfinder:generate --with-form
+    - echo "=== 2. Generate route Wayfinder ==="
+    - php artisan wayfinder:generate --with-form
 
-        - echo "=== 3. Verifikasi lint, format, type check, build & test ==="
-        - ./vendor/bin/pint --test
-        - ./vendor/bin/phpstan analyse
-        - npm run check
-        - npm run types:check
-        - npm run build
-        - php artisan test tests/Unit
-    after_script:
-        - rm -f $CI_PROJECT_DIR/.env
-    only:
-        - main
+    - echo "=== 3. Verifikasi lint, format, type check, build & test ==="
+    - ./vendor/bin/pint --test
+    - ./vendor/bin/phpstan analyse
+    - npm run check
+    - npm run types:check
+    - npm run build
+    - php artisan test tests/Unit
+  after_script:
+    - rm -f $CI_PROJECT_DIR/.env
+  only:
+    - main
 
 deploy-production:
-    stage: deploy-production
-    tags:
-        - afco-runner
-    script:
-        - echo "=== 1. Ambil variabel frontend publik dari server produksi ==="
-        - ssh $PROD_USER@$PROD_HOST "grep -E '^(VITE_|MIX_|APP_NAME|APP_URL)' $PROD_PATH/.env" > $CI_PROJECT_DIR/.env
+  stage: deploy-production
+  tags:
+    - afco-runner
+  script:
+    - echo "=== 1. Ambil variabel frontend publik dari server produksi ==="
+    - ssh $PROD_USER@$PROD_HOST "grep -E '^(VITE_|MIX_|APP_NAME|APP_URL)' $PROD_PATH/.env" > $CI_PROJECT_DIR/.env
 
-        - echo "=== 2. Build vendor & asset di runner ==="
-        - mkdir -p storage/framework/{sessions,views,cache/data} storage/logs bootstrap/cache
-        - composer install --no-dev --optimize-autoloader --no-interaction
-        - npm ci --cache .npm --prefer-offline --include=optional
-        - test -d node_modules/@voidzero-dev/vite-plus-linux-x64-gnu || npm install --no-save --cache .npm @voidzero-dev/vite-plus-linux-x64-gnu@1.8.0
-        - npm run build
+    - echo "=== 2. Build vendor & asset di runner ==="
+    - mkdir -p storage/framework/{sessions,views,cache/data} storage/logs bootstrap/cache
+    - composer install --no-dev --optimize-autoloader --no-interaction
+    - npm ci --cache .npm --prefer-offline --include=optional
+    - test -d node_modules/@voidzero-dev/vite-plus-linux-x64-gnu || npm install --no-save --cache .npm @voidzero-dev/vite-plus-linux-x64-gnu@1.8.0
+    - npm run build
 
-        - echo "=== 3. Sinkronisasi file ke server produksi ==="
-        - |
-            rsync -rlpt --delete --no-owner --no-group --omit-dir-times --stats \
-              --exclude='.git' \
-              --exclude='.superpowers' \
-              --exclude='node_modules' \
-              --exclude='.env' \
-              --exclude='.npm' \
-              --exclude='.composer-cache' \
-              --exclude='storage/logs' \
-              --exclude='storage/backups' \
-              --exclude='storage/framework/cache' \
-              $CI_PROJECT_DIR/ $PROD_USER@$PROD_HOST:$PROD_PATH/
+    - echo "=== 3. Sinkronisasi file ke server produksi ==="
+    - |
+      rsync -rlpt --delete --no-owner --no-group --omit-dir-times --stats \
+        --exclude='.git' \
+        --exclude='.superpowers' \
+        --exclude='node_modules' \
+        --exclude='.env' \
+        --exclude='.npm' \
+        --exclude='.composer-cache' \
+        --exclude='storage/logs' \
+        --exclude='storage/backups' \
+        --exclude='storage/framework/cache' \
+        $CI_PROJECT_DIR/ $PROD_USER@$PROD_HOST:$PROD_PATH/
 
-        - echo "=== 4. Post-deploy via SSH ==="
-        - |
-            ssh $PROD_USER@$PROD_HOST "
-              set -e
-              cd $PROD_PATH
-              mkdir -p storage/framework/{sessions,views,cache/data} storage/logs storage/app/public storage/app/private bootstrap/cache
-              chmod -R 775 storage bootstrap/cache
-              php8.3 artisan filament:assets
-              php8.3 artisan migrate --force
-              php8.3 artisan config:cache
-              php8.3 artisan route:cache
-              php8.3 artisan view:cache
-              php8.3 artisan wayfinder:generate --with-form
-              find bootstrap/cache -type f -exec chmod 664 {} \;
-              find bootstrap/cache -type d -exec chmod 775 {} \;
-            "
-    after_script:
-        - rm -f $CI_PROJECT_DIR/.env
-    environment:
-        name: production
-        url: https://rpa.phalosari.co.id
-    when: manual
-    only:
-        - main
+    - echo "=== 4. Post-deploy via SSH ==="
+    - |
+      ssh $PROD_USER@$PROD_HOST "
+        set -e
+        cd $PROD_PATH
+        mkdir -p storage/framework/{sessions,views,cache/data} storage/logs storage/app/public storage/app/private bootstrap/cache
+        chmod -R 775 storage bootstrap/cache
+        php8.3 artisan filament:assets
+        php8.3 artisan migrate --force
+        php8.3 artisan config:cache
+        php8.3 artisan route:cache
+        php8.3 artisan view:cache
+        php8.3 artisan wayfinder:generate --with-form
+        find bootstrap/cache -type f -exec chmod 664 {} \;
+        find bootstrap/cache -type d -exec chmod 775 {} \;
+      "
+  after_script:
+    - rm -f $CI_PROJECT_DIR/.env
+  environment:
+    name: production
+    url: https://rpa.phalosari.co.id
+  when: manual
+  only:
+    - main
