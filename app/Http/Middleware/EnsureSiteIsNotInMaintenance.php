@@ -19,7 +19,13 @@ class EnsureSiteIsNotInMaintenance
             return $next($request);
         }
 
-        abort(503, 'Situs sedang dalam pemeliharaan.');
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Situs sedang dalam pemeliharaan.',
+            ], 503);
+        }
+
+        return response()->view('errors.503', [], 503);
     }
 
     private function shouldBypass(Request $request): bool

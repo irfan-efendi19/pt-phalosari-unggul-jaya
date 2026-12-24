@@ -30,7 +30,8 @@ test('maintenance mode locks all public pages and form submissions', function ()
 
     $this->get(route('home'))
         ->assertStatus(503)
-        ->assertSee('pemeliharaan');
+        ->assertSee('Situs sedang dalam pemeliharaan')
+        ->assertDontSee('Symfony\\Component');
 
     $this->get(route('products.index'))->assertStatus(503);
     $this->get(route('about'))->assertStatus(503);
