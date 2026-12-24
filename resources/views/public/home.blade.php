@@ -16,33 +16,38 @@
             <div class="grid items-center gap-7 lg:grid-cols-12 lg:gap-10">
                 {{-- Left Column: Brand Headline & CTA --}}
                 <div class="lg:col-span-7">
-                    <h1 class="text-balance text-3xl font-extrabold uppercase leading-[1.06] tracking-tight text-brand-dark sm:text-4xl lg:text-[3.1rem]" data-aos="fade-up" data-aos-delay="80">
-                        Supplier Daging Ayam<br>
-                        <span class="puj-hero-highlight mt-1.5 inline-block rounded-xl bg-highlight px-3 py-0.5 text-ink">
-                            Halal Berkualitas
+                    <h1 class="text-balance text-[clamp(1.75rem,8.2vw,2rem)] font-extrabold uppercase leading-[1.08] tracking-tight text-brand-dark sm:text-4xl lg:text-[3.1rem]" data-aos="fade-up" data-aos-delay="80">
+                        <span class="block">Supplier Daging</span>
+                        <span class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-2">
+                            <span>Ayam</span>
+                            <span class="puj-flip-stage inline-grid place-items-center rounded-xl bg-highlight px-3.5 py-0.5 text-ink" role="text" aria-label="Sehat, Higienis, Halal">
+                                <span class="puj-flip-word" aria-hidden="true">Sehat</span>
+                                <span class="puj-flip-word" aria-hidden="true">Higienis</span>
+                                <span class="puj-flip-word" aria-hidden="true">Halal</span>
+                            </span>
                         </span>
                     </h1>
 
-                    <p class="mt-5 max-w-2xl text-pretty text-sm font-medium leading-relaxed text-ink-muted sm:text-base" data-aos="fade-up" data-aos-delay="160">
+                    <p class="mt-4 max-w-2xl text-pretty text-sm font-medium leading-relaxed text-ink-muted sm:mt-5 sm:text-base" data-aos="fade-up" data-aos-delay="160">
                         {{ $settings['hero_subtitle'] ?? 'Dari karkas utuh, ayam parting presisi, boneless bersih, hingga MDM standar pabrik—diproses dalam rantai dingin terkendali dan diawasi QAQC ketat.' }}
                     </p>
 
                     {{-- Primary Action Row --}}
-                    <div class="mt-6 flex flex-wrap items-center gap-3" data-aos="fade-up" data-aos-delay="240">
+                    <div class="mt-6 grid gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3" data-aos="fade-up" data-aos-delay="240">
                         <a href="{{ route('contact') }}#form-penawaran"
-                           class="puj-action-pill puj-action-pill-solid !px-5 !py-3 !text-sm">
+                           class="puj-action-pill puj-action-pill-solid w-full justify-center !px-5 !py-3.5 !text-sm sm:w-auto sm:!py-3">
                             <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
                             <span>Minta Penawaran</span>
                         </a>
                         <a href="{{ route('products.index') }}"
-                           class="puj-action-pill !px-5 !py-3 !text-sm">
+                           class="puj-action-pill w-full justify-center !px-5 !py-3.5 !text-sm sm:w-auto sm:!py-3">
                             <span class="puj-action-pill-icon"><i class="fa-solid fa-box-open"></i></span>
                             <span>Jelajahi {{ $categories->sum('products_count') }} SKU Produk</span>
                         </a>
                         @if(\App\Models\Setting::hasCatalogPdf($settings))
                             <button type="button"
                                     @click="catalogModal = true"
-                                    class="inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2.5 text-xs font-extrabold text-brand underline decoration-brand/35 underline-offset-4 transition hover:text-brand-dark hover:decoration-brand sm:text-sm">
+                                    class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-3.5 py-2.5 text-xs font-extrabold text-brand underline decoration-brand/35 underline-offset-4 transition hover:text-brand-dark hover:decoration-brand sm:w-auto sm:text-sm">
                                 <i class="fa-regular fa-file-pdf text-crimson"></i>
                                 <span>Unduh Katalog PDF</span>
                             </button>
