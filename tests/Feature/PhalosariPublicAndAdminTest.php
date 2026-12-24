@@ -25,7 +25,15 @@ beforeEach(function (): void {
 test('all public pages render successfully', function (): void {
     $category = ProductCategory::query()->firstOrFail();
     $product = Product::query()->firstOrFail();
-    $job = JobOpening::query()->firstOrFail();
+    $job = JobOpening::query()->create([
+        'title' => 'Staff QAQC (Posisi Uji)',
+        'slug' => 'staff-qaqc-posisi-uji',
+        'department' => 'QAQC',
+        'location' => 'Jawa Timur',
+        'description' => 'Deskripsi pekerjaan untuk pengujian.',
+        'requirements' => 'Persyaratan untuk pengujian.',
+        'is_published' => true,
+    ]);
 
     $this->get(route('home'))
         ->assertOk()
@@ -137,7 +145,15 @@ test('quote request form validates, blocks spam, saves lead, and queues emails',
 test('career application uploads cv and records application', function (): void {
     Storage::fake('local');
 
-    $job = JobOpening::query()->firstOrFail();
+    $job = JobOpening::query()->create([
+        'title' => 'Staff QAQC (Posisi Uji)',
+        'slug' => 'staff-qaqc-posisi-uji-lamaran',
+        'department' => 'QAQC',
+        'location' => 'Jawa Timur',
+        'description' => 'Deskripsi pekerjaan untuk pengujian.',
+        'requirements' => 'Persyaratan untuk pengujian.',
+        'is_published' => true,
+    ]);
     $file = UploadedFile::fake()->create('cv-pelamar.pdf', 250, 'application/pdf');
 
     $response = $this->post(route('careers.apply', $job), [
@@ -167,9 +183,22 @@ test('filament admin access and role permissions work as specified', function ()
     $sales = User::query()->where('role', 'sales')->firstOrFail();
 
     $this->actingAs($superAdmin)->get('/admin')->assertOk();
+
+    $quote = QuoteRequest::query()->create([
+        'name' => 'Lead Uji',
+        'company' => 'PT Uji Coba',
+        'business_type' => 'Lainnya',
+        'email' => 'lead.uji@example.com',
+        'whatsapp' => '081200000000',
+        'interested_products' => ['SP (Karkas Reguler)'],
+        'monthly_volume' => '100 – 500 kg / bulan',
+        'destination_city' => 'Surabaya',
+        'status' => 'baru',
+    ]);
+
     expect(UserResource::canViewAny())->toBeTrue()
         ->and(ProductResource::canCreate())->toBeTrue()
-        ->and(QuoteRequestResource::canEdit(QuoteRequest::query()->firstOrFail()))->toBeTrue();
+        ->and(QuoteRequestResource::canEdit($quote))->toBeTrue();
 
     // Activity logging when admin creates a category
     $category = ProductCategory::query()->create([
@@ -184,5 +213,5 @@ test('filament admin access and role permissions work as specified', function ()
     $this->actingAs($sales)->get('/admin')->assertOk();
     expect(UserResource::canViewAny())->toBeFalse()
         ->and(ProductResource::canCreate())->toBeFalse()
-        ->and(QuoteRequestResource::canEdit(QuoteRequest::query()->firstOrFail()))->toBeTrue();
+        ->and(QuoteRequestResource::canEdit($quote))->toBeTrue();
 });

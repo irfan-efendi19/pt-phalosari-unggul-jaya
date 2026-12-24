@@ -3,10 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Certification;
-use App\Models\JobOpening;
 use App\Models\Product;
 use App\Models\ProductCategory;
-use App\Models\QuoteRequest;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -20,9 +18,7 @@ class DatabaseSeeder extends Seeder
         $categories = $this->seedCategories();
         $this->seedProducts($categories);
         $this->seedCertifications();
-        $this->seedJobOpenings();
         $this->seedSettings();
-        $this->seedQuoteRequests();
     }
 
     private function seedUsers(): void
@@ -937,70 +933,6 @@ class DatabaseSeeder extends Seeder
         }
     }
 
-    private function seedJobOpenings(): void
-    {
-        $jobs = [
-            [
-                'title' => 'Staff QAQC & Pengawas Halal (Inspector)',
-                'slug' => 'staff-qaqc-pengawas-halal',
-                'department' => 'QAQC & Keamanan Pangan',
-                'location' => 'Plant Produksi — Jawa Timur',
-                'employment_type' => 'Penuh Waktu',
-                'experience_level' => 'Minimal 1 tahun di industri pangan / RPA',
-                'description' => 'Bertanggung jawab melakukan inspeksi harian mutu bahan baku, suhu ruang proses, sanitasi peralatan, pemantauan CCP (Critical Control Point), serta dokumentasi audit Halal SJPH dan ISO 9001:2015.',
-                'requirements' => "- Pendidikan minimal D3/S1 Teknologi Pangan, Peternakan, Kedokteran Hewan, atau bidang terkait\n- Memahami standar NKV, GMP, SSOP, dan HACCP/ISO 9001:2015\n- Bersedia bekerja sistem shift di area berpendingin (8–12°C)\n- Teliti, tegas, dan komunikatif dalam pencatatan laporan QC",
-                'benefits' => 'BPJS Kesehatan & Ketenagakerjaan, tunjangan shift dingin, makan, pelatihan sertifikasi kompetensi pangan.',
-                'deadline' => now()->addMonths(2)->toDateString(),
-                'sort_order' => 1,
-            ],
-            [
-                'title' => 'Operator Cold Storage & Logistik Rantai Dingin',
-                'slug' => 'operator-cold-storage-logistik',
-                'department' => 'Cold Chain & Logistik',
-                'location' => 'Plant Produksi — Jawa Timur',
-                'employment_type' => 'Penuh Waktu',
-                'experience_level' => 'Fresh graduate atau pengalaman gudang beku',
-                'description' => 'Mengelola keluar-masuk barang jadi di ruang cold storage (-20°C), memastikan sistem FIFO/FEFO berjalan akurat, memverifikasi suhu pre-cooling truk thermo-king sebelum muat, serta sinkronisasi surat jalan.',
-                'requirements' => "- Pendidikan minimal SMA/SMK sederajat\n- Diutamakan memiliki pengalaman mengoperasikan hand pallet / forklift\n- Sehat jasmani dan siap bekerja di lingkungan suhu dingin\n- Jujur dan memahami pencatatan stok FIFO",
-                'benefits' => 'APD termal lengkap, BPJS lengkap, lembur sesuai regulasi, jenjang karier operator senior.',
-                'deadline' => now()->addMonths(2)->toDateString(),
-                'sort_order' => 2,
-            ],
-            [
-                'title' => 'Sales Executive (Horeca & Industri Pengolahan)',
-                'slug' => 'sales-executive-horeca',
-                'department' => 'Sales & Kemitraan',
-                'location' => 'Jawa Timur & Nasional',
-                'employment_type' => 'Penuh Waktu',
-                'experience_level' => 'Minimal 2 tahun di penjualan bahan pangan',
-                'description' => 'Mengembangkan portofolio pelanggan bisnis (restoran, hotel, katering, pabrik sosis/nugget, distributor), menyusun penawaran harga kontrak, berkoordinasi dengan tim produksi terkait ketersediaan SKU, dan menjaga retensi mitra.',
-                'requirements' => "- Pendidikan minimal D3/S1 semua jurusan\n- Memiliki pengalaman sales di bidang protein/daging/FMCG/Horeca\n- Terbiasa bekerja dengan target volume tonase bulanan\n- Memiliki SIM A/C dan kendaraan pribadi untuk kunjungan klien",
-                'benefits' => 'Gaji pokok kompetitif, insentif penjualan progresif, tunjangan operasional, BPJS lengkap.',
-                'deadline' => now()->addMonths(2)->toDateString(),
-                'sort_order' => 3,
-            ],
-            [
-                'title' => 'Teknisi Mesin Pendingin (Refrigerasi & Blast Freezer)',
-                'slug' => 'teknisi-mesin-pendingin-refrigerasi',
-                'department' => 'Teknik & Maintenance',
-                'location' => 'Plant Produksi — Jawa Timur',
-                'employment_type' => 'Penuh Waktu',
-                'experience_level' => 'Minimal 2 tahun di sistem refrigerasi industri',
-                'description' => 'Melakukan preventive maintenance dan troubleshooting pada sistem kompresor amonia/freon, air blast freezer (ABF), chiller water cooling, serta panel kontrol suhu ruang proses.',
-                'requirements' => "- Pendidikan minimal SMK Teknik Pendingin / Elektro / Mesin\n- Menguasai pembacaan wiring diagram dan sistem refrigerasi industri\n- Siap melakukan siaga teknis apabila terjadi alarm suhu cold storage",
-                'benefits' => 'Gaji kompetitif, BPJS lengkap, tunjangan keahlian dan siaga teknis.',
-                'deadline' => now()->addMonths(2)->toDateString(),
-                'sort_order' => 4,
-            ],
-        ];
-
-        foreach ($jobs as $job) {
-            JobOpening::query()->updateOrCreate(
-                ['slug' => $job['slug']],
-                $job + ['is_published' => true],
-            );
-        }
-    }
 
     private function seedSettings(): void
     {
@@ -1034,58 +966,4 @@ class DatabaseSeeder extends Seeder
         }
     }
 
-    private function seedQuoteRequests(): void
-    {
-        $quotes = [
-            [
-                'reference_code' => 'RFQ-20261215-A101',
-                'name' => 'Budi Santoso',
-                'company' => 'CV Boga Nusantara Katering',
-                'business_type' => 'Katering / Jasa Boga',
-                'email' => 'procurement@boganusantara.id',
-                'whatsapp' => '081234567890',
-                'interested_products' => ['SP (Karkas Reguler)', 'AP 4'],
-                'monthly_volume' => '1 – 3 Ton / bulan',
-                'destination_city' => 'Surabaya',
-                'notes' => 'Butuh jadwal pengiriman rutin 3 kali seminggu pagi hari kondisi fresh.',
-                'status' => 'dihubungi',
-                'privacy_agreed_at' => now()->subDays(3),
-            ],
-            [
-                'reference_code' => 'RFQ-20261217-B204',
-                'name' => 'Rina Kusuma',
-                'company' => 'PT Sentosa Olahan Pangan',
-                'business_type' => 'Pabrik Pengolahan (Nugget, Sosis, Bakso)',
-                'email' => 'purchasing@sentosapangan.co.id',
-                'whatsapp' => '081398765432',
-                'interested_products' => ['MDM Diva', 'Skinless Boneless Breast (SBB SB)'],
-                'monthly_volume' => '5 – 10 Ton / bulan',
-                'destination_city' => 'Sidoarjo',
-                'notes' => 'Mohon lampirkan CoA lab terbaru dan jadwal audit pabrik untuk vendor baru.',
-                'status' => 'negosiasi',
-                'privacy_agreed_at' => now()->subDay(),
-            ],
-            [
-                'reference_code' => 'RFQ-20261218-C309',
-                'name' => 'Hendra Wijaya',
-                'company' => 'Ayam Krispi Rakyat (12 Gerai)',
-                'business_type' => 'Restoran / Rumah Makan',
-                'email' => 'hendra@krispirakyat.com',
-                'whatsapp' => '085612349876',
-                'interested_products' => ['AP 10', 'Skinless Boneless Leg (SBL SB)'],
-                'monthly_volume' => '500 kg – 1 Ton / bulan',
-                'destination_city' => 'Malang',
-                'notes' => 'Meminta sampel trial 50 kg untuk uji kerenyahan marinasi.',
-                'status' => 'baru',
-                'privacy_agreed_at' => now(),
-            ],
-        ];
-
-        foreach ($quotes as $quote) {
-            QuoteRequest::query()->updateOrCreate(
-                ['reference_code' => $quote['reference_code']],
-                $quote,
-            );
-        }
-    }
 }
