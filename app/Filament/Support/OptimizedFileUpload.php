@@ -4,6 +4,7 @@ namespace App\Filament\Support;
 
 use App\Exceptions\ImageOptimizationException;
 use App\Services\ImageOptimizer;
+use App\Services\MediaDiskResolver;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Notifications\Notification;
@@ -25,7 +26,7 @@ class OptimizedFileUpload
         ?int $maxWidth = null,
         ?int $quality = null,
     ): FileUpload {
-        $targetDisk = $disk ?? (string) config('image.disk', 'public');
+        $targetDisk = MediaDiskResolver::publicDisk($disk);
         /** @var array<int, string> $allowedMimes */
         $allowedMimes = config('image.allowed_mimes', [
             'image/jpeg',
@@ -40,6 +41,7 @@ class OptimizedFileUpload
         return $upload
             ->disk($targetDisk)
             ->directory($directory)
+            ->visibility('public')
             ->acceptedFileTypes($allowedMimes)
             ->maxSize($maxUploadKb)
             ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality): string {
@@ -71,7 +73,7 @@ class OptimizedFileUpload
         ?int $maxWidth = null,
         ?int $quality = null,
     ): FileUpload {
-        $targetDisk = $disk ?? (string) config('image.disk', 'public');
+        $targetDisk = MediaDiskResolver::publicDisk($disk);
         /** @var array<int, string> $imageMimes */
         $imageMimes = config('image.allowed_mimes', []);
         $maxUploadKb = (int) config('image.max_upload_kb', 10240);
@@ -79,6 +81,7 @@ class OptimizedFileUpload
         return $upload
             ->disk($targetDisk)
             ->directory($directory)
+            ->visibility('public')
             ->acceptedFileTypes(array_values(array_unique([...$documentMimes, ...$imageMimes])))
             ->maxSize($maxUploadKb)
             ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file) use ($directory, $documentMimes, $targetDisk, $maxWidth, $quality): string {
@@ -99,7 +102,7 @@ class OptimizedFileUpload
                 }
 
                 $realPath = $file->getRealPath();
-                $detectedMime = $realPath !== false ? $optimizer->detectMimeType($realPath) : '';
+                $detectedMime = $realPath !== '' && is_file($realPath) ? $optimizer->detectMimeType($realPath) : '';
 
                 if (! in_array($detectedMime, $documentMimes, true)) {
                     static::notifyAndFail(
@@ -113,9 +116,13 @@ class OptimizedFileUpload
                 $trimmedDirectory = trim($directory, '/');
                 $path = $trimmedDirectory !== '' ? $trimmedDirectory.'/'.$filename : $filename;
 
-                $contents = $realPath !== false ? file_get_contents($realPath) : false;
+                $contents = $realPath !== '' && is_file($realPath) ? file_get_contents($realPath) : false;
 
-                if ($contents === false || ! Storage::disk($targetDisk)->put($path, $contents, ['visibility' => 'public'])) {
+                $putOptions = MediaDiskResolver::isS3($targetDisk)
+                    ? ['ContentType' => $detectedMime]
+                    : ['visibility' => 'public'];
+
+                if ($contents === false || ! Storage::disk($targetDisk)->put($path, $contents, $putOptions)) {
                     static::notifyAndFail(
                         $component->getStatePath(),
                         'Gagal menyimpan dokumen yang diunggah.'
@@ -137,7 +144,7 @@ class OptimizedFileUpload
         ?int $maxWidth = null,
         ?int $quality = null,
     ): RichEditor {
-        $targetDisk = $disk ?? (string) config('image.disk', 'public');
+        $targetDisk = MediaDiskResolver::publicDisk($disk);
         /** @var array<int, string> $allowedMimes */
         $allowedMimes = config('image.allowed_mimes', []);
         $maxUploadKb = (int) config('image.max_upload_kb', 10240);

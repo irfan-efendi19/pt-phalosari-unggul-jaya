@@ -127,7 +127,11 @@
 
 .fi-sidebar {
     background:
-        radial-gradient(circle at 0% 0%, rgba(43, 139, 203, 0.24), transparent 42%),
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(43, 139, 203, 0.24),
+            transparent 42%
+        ),
         linear-gradient(180deg, #0b2c49 0%, #081f36 55%, #061829 100%) !important;
     border-inline-end: 1px solid rgba(255, 255, 255, 0.06) !important;
     box-shadow: 14px 0 42px -34px rgba(2, 20, 35, 0.75);
@@ -169,7 +173,10 @@
     padding: 9px 11px !important;
     font-size: 12.5px !important;
     font-weight: 600;
-    transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    transition:
+        background-color 0.16s ease,
+        color 0.16s ease,
+        box-shadow 0.16s ease;
 }
 
 .fi-sidebar-item-icon,
@@ -327,7 +334,9 @@
     position: relative;
     overflow: hidden;
     padding: 18px 20px !important;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
 }
 
 .fi-wi-stats-overview-stat:hover {
@@ -340,23 +349,47 @@
     position: absolute;
     inset: 0 0 auto 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--puj-blue-500), rgba(43, 139, 203, 0.15));
+    background: linear-gradient(
+        90deg,
+        var(--puj-blue-500),
+        rgba(43, 139, 203, 0.15)
+    );
     opacity: 0.9;
 }
 
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(1) .fi-wi-stats-overview-stat::before {
-    background: linear-gradient(90deg, var(--puj-orange-500), rgba(227, 119, 22, 0.15));
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(1)
+    .fi-wi-stats-overview-stat::before {
+    background: linear-gradient(
+        90deg,
+        var(--puj-orange-500),
+        rgba(227, 119, 22, 0.15)
+    );
 }
 
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(2) .fi-wi-stats-overview-stat::before {
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(2)
+    .fi-wi-stats-overview-stat::before {
     background: linear-gradient(90deg, #16a34a, rgba(22, 163, 74, 0.15));
 }
 
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(3) .fi-wi-stats-overview-stat::before {
-    background: linear-gradient(90deg, var(--puj-blue-500), rgba(43, 139, 203, 0.15));
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(3)
+    .fi-wi-stats-overview-stat::before {
+    background: linear-gradient(
+        90deg,
+        var(--puj-blue-500),
+        rgba(43, 139, 203, 0.15)
+    );
 }
 
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(4) .fi-wi-stats-overview-stat::before {
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(4)
+    .fi-wi-stats-overview-stat::before {
     background: linear-gradient(90deg, #0284c7, rgba(2, 132, 199, 0.15));
 }
 
@@ -371,19 +404,35 @@
     color: var(--puj-muted);
 }
 
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(1) .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(1)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon {
     color: var(--puj-orange-500);
 }
 
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(2) .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(2)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon {
     color: #16a34a;
 }
 
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(3) .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(3)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon {
     color: var(--puj-blue-500);
 }
 
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(4) .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(4)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon {
     color: #0284c7;
 }
 
@@ -404,7 +453,9 @@
 .fi-input-wrp {
     border-radius: 10px !important;
     border-color: var(--puj-border) !important;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    transition:
+        border-color 0.16s ease,
+        box-shadow 0.16s ease;
 }
 
 .fi-input-wrp:focus-within {
@@ -433,7 +484,10 @@
     border: 0 !important;
     color: #ffffff !important;
     box-shadow: 0 12px 24px -15px rgba(8, 42, 70, 0.55);
-    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        filter 0.16s ease;
 }
 
 .fi-btn.fi-bg-color-400:hover {
@@ -524,7 +578,12 @@
     border-radius: 24px;
     color: #ffffff;
     background:
-        linear-gradient(135deg, rgba(7, 32, 55, 0.97) 0%, rgba(9, 43, 72, 0.94) 48%, rgba(5, 26, 46, 0.98) 100%),
+        linear-gradient(
+            135deg,
+            rgba(7, 32, 55, 0.97) 0%,
+            rgba(9, 43, 72, 0.94) 48%,
+            rgba(5, 26, 46, 0.98) 100%
+        ),
         url('../images/hero.png') center / cover no-repeat;
     box-shadow: 0 28px 54px -32px rgba(7, 34, 58, 0.8);
 }
@@ -534,7 +593,10 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.16) 1px,
+        transparent 1px
+    );
     background-size: 18px 18px;
     opacity: 0.22;
 }
@@ -713,7 +775,10 @@
     background: var(--puj-surface);
     box-shadow: var(--puj-shadow);
     text-decoration: none;
-    transition: transform 0.17s ease, box-shadow 0.17s ease, border-color 0.17s ease;
+    transition:
+        transform 0.17s ease,
+        box-shadow 0.17s ease,
+        border-color 0.17s ease;
 }
 
 .puj-dash-action:hover {

@@ -4,6 +4,8 @@ use App\Exceptions\ImageOptimizationException;
 use App\Filament\Resources\Certifications\Pages\CreateCertification;
 use App\Filament\Resources\ProductCategories\Pages\CreateProductCategory;
 use App\Filament\Resources\Products\Pages\CreateProduct;
+use App\Models\Certification;
+use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\User;
 use App\Services\ImageOptimizer;
@@ -11,6 +13,7 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Gif\Builder;
 use Intervention\Image\ImageManager;
 use Livewire\Livewire;
 
@@ -145,7 +148,7 @@ function makeAnimatedGifFile(): UploadedFile
     imagegif($frame2, $f2);
     imagedestroy($frame2);
 
-    $builder = \Intervention\Gif\Builder::canvas(10, 10, 0)
+    $builder = Builder::canvas(10, 10, 0)
         ->addFrame($f1, 0.2)
         ->addFrame($f2, 0.2);
 
@@ -410,7 +413,7 @@ test('filament admin forms optimize uploaded images to webp and keep pdf documen
         ->call('create')
         ->assertHasNoFormErrors();
 
-    $savedProduct = \App\Models\Product::query()->with('images')->where('slug', 'produk-webp-test')->firstOrFail();
+    $savedProduct = Product::query()->with('images')->where('slug', 'produk-webp-test')->firstOrFail();
     expect($savedProduct->thumbnail)->toEndWith('.webp')
         ->and($savedProduct->images)->toHaveCount(1)
         ->and($savedProduct->images->first()->path)->toEndWith('.webp');
@@ -419,7 +422,7 @@ test('filament admin forms optimize uploaded images to webp and keep pdf documen
 
     // Certification logo (image -> WebP) and document (PDF -> stays PDF)
     $certLogo = UploadedFile::fake()->image('lembaga.png', 800, 800);
-    $certPdf = UploadedFile::fake()->create('sertifikat.pdf', 120, 'application/pdf');
+    $certPdf = UploadedFile::fake()->createWithContent('sertifikat.pdf', "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
     Livewire::test(CreateCertification::class)
         ->fillForm([
             'title' => 'Sertifikasi WebP Test',
@@ -434,7 +437,7 @@ test('filament admin forms optimize uploaded images to webp and keep pdf documen
         ->call('create')
         ->assertHasNoFormErrors();
 
-    $savedCert = \App\Models\Certification::query()->where('certificate_number', 'CERT-WEBP-001')->firstOrFail();
+    $savedCert = Certification::query()->where('certificate_number', 'CERT-WEBP-001')->firstOrFail();
     expect($savedCert->logo_path)->toEndWith('.webp')
         ->and($savedCert->document_path)->toEndWith('.pdf');
     Storage::disk('public')->assertExists($savedCert->logo_path);
@@ -455,7 +458,7 @@ test('filament admin forms optimize uploaded images to webp and keep pdf documen
         ->call('create')
         ->assertHasNoFormErrors();
 
-    $savedCertImage = \App\Models\Certification::query()->where('certificate_number', 'CERT-WEBP-002')->firstOrFail();
+    $savedCertImage = Certification::query()->where('certificate_number', 'CERT-WEBP-002')->firstOrFail();
     expect($savedCertImage->document_path)->toEndWith('.webp');
     Storage::disk('public')->assertExists($savedCertImage->document_path);
 });

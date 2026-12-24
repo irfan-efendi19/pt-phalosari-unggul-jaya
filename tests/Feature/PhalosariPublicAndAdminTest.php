@@ -43,16 +43,16 @@ test('all public pages render successfully', function (): void {
         ->assertSee('Gudang Cold Storage');
     $this->get(route('about'))
         ->assertOk()
-        ->assertSee('Visi Perusahaan')
-        ->assertSee('±8.000 ekor per jam')
+        ->assertSee('Profil Perusahaan')
+        ->assertSee('±35.000 ekor per hari')
         ->assertSee('Eviscerasi')
         ->assertSee('Marinasi')
-        ->assertSee('16 ruang pembekuan cepat')
+        ->assertSee('ABF (Air Blast Freezer)')
         ->assertSee('±1.000 ton');
     $this->get(route('products.index'))->assertOk()->assertSee($product->name);
     $this->get(route('products.category', $category))->assertOk()->assertSee($category->name);
     $this->get(route('products.show', $product))->assertOk()->assertSee('Spesifikasi Standar QAQC');
-    $this->get(route('certifications'))->assertOk()->assertSee('ID35410000184210824');
+    $this->get(route('certifications'))->assertOk()->assertSee('ID35320000001170220');
     $this->get(route('careers.index'))->assertOk()->assertSee($job->title);
     $this->get(route('careers.show', $job))->assertOk()->assertSee('Kirim Lamaran');
     $this->get(route('contact'))->assertOk()->assertSee('Formulir Permintaan Penawaran');

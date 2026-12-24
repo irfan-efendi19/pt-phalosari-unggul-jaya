@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Settings\Schemas;
 
+use App\Models\Setting;
+use App\Services\MediaDiskResolver;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -98,16 +100,16 @@ class SettingForm
                         ->visible(fn ($record): bool => $record?->key === self::WHATSAPP_CONTACTS_KEY),
 
                     Textarea::make('setting_textarea')
-                        ->label(fn ($record): string => $record?->label ?? 'Nilai Pengaturan')
+                        ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'Nilai Pengaturan')
                         ->helperText('Satu alamat per baris. Gunakan format "Label: Alamat" agar label tampil tebal.')
                         ->rows(4)
                         ->columnSpanFull()
                         ->visible(fn ($record): bool => $record?->key === self::ADDRESS_KEY),
 
                     FileUpload::make('catalog_file')
-                        ->label(fn ($record): string => $record?->label ?? 'File Katalog PDF')
+                        ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'File Katalog PDF')
                         ->helperText('Unggah file PDF katalog produk. Kosongkan untuk memakai katalog PDF otomatis dari data produk.')
-                        ->disk('public')
+                        ->disk(fn (): string => MediaDiskResolver::publicDisk())
                         ->directory('catalogs')
                         ->visibility('public')
                         ->acceptedFileTypes(['application/pdf'])
@@ -116,13 +118,13 @@ class SettingForm
                         ->visible(fn ($record): bool => $record?->key === self::CATALOG_PDF_KEY),
 
                     Toggle::make('maintenance_mode')
-                        ->label(fn ($record): string => $record?->label ?? 'Mode Pemeliharaan (Maintenance)')
+                        ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'Mode Pemeliharaan (Maintenance)')
                         ->helperText('Jika diaktifkan, seluruh halaman publik dikunci dan menampilkan halaman pemeliharaan (503). Panel admin tetap dapat diakses untuk menonaktifkan kembali.')
                         ->columnSpanFull()
                         ->visible(fn ($record): bool => $record?->key === self::MAINTENANCE_MODE_KEY),
 
                     TextInput::make('setting_value')
-                        ->label(fn ($record): string => $record?->label ?? 'Nilai Pengaturan')
+                        ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'Nilai Pengaturan')
                         ->type(fn ($record): string => match ($record?->key) {
                             'contact_email' => 'email',
                             'maps_embed_url', 'social_facebook', 'social_instagram', 'social_linkedin', 'social_tiktok' => 'url',

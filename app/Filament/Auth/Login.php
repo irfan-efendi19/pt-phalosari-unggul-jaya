@@ -16,14 +16,14 @@ class Login extends BaseLogin
 
     protected static string $layout = 'filament.auth.layout';
 
-    protected Width | string | null $maxContentWidth = Width::Full;
+    protected Width|string|null $maxContentWidth = Width::Full;
 
-    public function getTitle(): string | Htmlable
+    public function getTitle(): string|Htmlable
     {
         return 'Masuk Portal Admin';
     }
 
-    public function getHeading(): string | Htmlable | null
+    public function getHeading(): string|Htmlable|null
     {
         if (filled($this->userUndertakingMultiFactorAuthentication)) {
             return parent::getHeading();
@@ -32,7 +32,7 @@ class Login extends BaseLogin
         return 'Selamat datang kembali';
     }
 
-    public function getSubheading(): string | Htmlable | null
+    public function getSubheading(): string|Htmlable|null
     {
         if (filled($this->userUndertakingMultiFactorAuthentication)) {
             return parent::getSubheading();
@@ -43,22 +43,35 @@ class Login extends BaseLogin
 
     protected function getEmailFormComponent(): Component
     {
-        return parent::getEmailFormComponent()
-            ->label('Email')
-            ->placeholder('nama@perusahaan.co.id');
+        $component = parent::getEmailFormComponent();
+
+        if ($component instanceof TextInput) {
+            $component->label('Email')->placeholder('nama@perusahaan.co.id');
+        }
+
+        return $component;
     }
 
     protected function getPasswordFormComponent(): Component
     {
-        return parent::getPasswordFormComponent()
-            ->label('Kata sandi')
-            ->placeholder('Masukkan kata sandi');
+        $component = parent::getPasswordFormComponent();
+
+        if ($component instanceof TextInput) {
+            $component->label('Kata sandi')->placeholder('Masukkan kata sandi');
+        }
+
+        return $component;
     }
 
     protected function getRememberFormComponent(): Component
     {
-        return parent::getRememberFormComponent()
-            ->label('Ingat saya di perangkat ini');
+        $component = parent::getRememberFormComponent();
+
+        if ($component instanceof Checkbox) {
+            $component->label('Ingat saya di perangkat ini');
+        }
+
+        return $component;
     }
 
     protected function getAuthenticateFormAction(): Action

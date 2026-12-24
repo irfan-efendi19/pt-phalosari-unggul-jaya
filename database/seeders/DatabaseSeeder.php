@@ -933,7 +933,6 @@ class DatabaseSeeder extends Seeder
         }
     }
 
-
     private function seedSettings(): void
     {
         $settings = [
@@ -966,5 +965,4 @@ class DatabaseSeeder extends Seeder
             Setting::query()->updateOrCreate(['key' => $item['key']], $item);
         }
     }
-
 }

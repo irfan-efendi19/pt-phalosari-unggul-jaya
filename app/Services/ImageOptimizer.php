@@ -29,7 +29,7 @@ class ImageOptimizer
         ?int $maxWidth = null,
         ?int $quality = null,
     ): string {
-        $targetDisk = $disk ?? (string) config('image.disk', 'public');
+        $targetDisk = MediaDiskResolver::publicDisk($disk);
         $targetMaxWidth = max(1, $maxWidth ?? (int) config('image.max_width', 1920));
         $targetQuality = max(1, min(100, $quality ?? (int) config('image.webp_quality', 80)));
 
@@ -61,10 +61,14 @@ class ImageOptimizer
             $trimmedDirectory = trim($directory, '/');
             $path = $trimmedDirectory !== '' ? $trimmedDirectory.'/'.$filename : $filename;
 
-            $stored = Storage::disk($targetDisk)->put($path, (string) $encoded, [
-                'visibility' => 'public',
-                'mimetype' => 'image/webp',
-            ]);
+            $putOptions = MediaDiskResolver::isS3($targetDisk)
+                ? ['ContentType' => 'image/webp']
+                : [
+                    'visibility' => 'public',
+                    'mimetype' => 'image/webp',
+                ];
+
+            $stored = Storage::disk($targetDisk)->put($path, (string) $encoded, $putOptions);
 
             if (! $stored) {
                 throw new ImageOptimizationException('Gagal menyimpan gambar WebP ke storage.');

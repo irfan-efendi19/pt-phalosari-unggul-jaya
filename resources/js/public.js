@@ -13,7 +13,8 @@ AOS.init({
     easing: 'ease-out-cubic',
     once: true,
     offset: 48,
-    disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    disable: () =>
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 });
 
 window.addEventListener('load', () => {

@@ -14,6 +14,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\QuoteRequest;
 use App\Models\Setting;
+use App\Services\MediaDiskResolver;
 use App\Services\SimplePdfBuilder;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -24,6 +25,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PublicSiteController extends Controller
 {
@@ -97,9 +99,9 @@ class PublicSiteController extends Controller
 
         if ($search !== '') {
             $query->where(function ($q) use ($search): void {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('sku', 'like', "%{$search}%")
-                    ->orWhere('short_description', 'like', "%{$search}%");
+                $q->whereLike('name', "%{$search}%", caseSensitive: false)
+                    ->orWhereLike('sku', "%{$search}%", caseSensitive: false)
+                    ->orWhereLike('short_description', "%{$search}%", caseSensitive: false);
             });
         }
 
@@ -156,7 +158,7 @@ class PublicSiteController extends Controller
         ]);
     }
 
-    public function downloadCatalog(Request $request, SimplePdfBuilder $pdfBuilder): Response|BinaryFileResponse
+    public function downloadCatalog(Request $request, SimplePdfBuilder $pdfBuilder): Response|BinaryFileResponse|StreamedResponse
     {
         $validated = $request->validate([
             'name' => ['nullable', 'string', 'max:120'],
@@ -179,13 +181,20 @@ class PublicSiteController extends Controller
                 $catalogFile = substr($catalogFile, strlen('storage/'));
             }
 
-            $disk = Storage::disk('public');
+            $publicDisk = MediaDiskResolver::publicDisk();
+            $disk = Storage::disk($publicDisk);
 
             if ($disk->exists($catalogFile)) {
-                return response()->download($disk->path($catalogFile), 'Katalog-Produk-PT-Phalosari-Unggul-Jaya.pdf', [
+                $headers = [
                     'Content-Type' => 'application/pdf',
                     'Cache-Control' => 'no-store, no-cache, must-revalidate',
-                ]);
+                ];
+
+                if (! MediaDiskResolver::isS3($publicDisk)) {
+                    return response()->download($disk->path($catalogFile), 'Katalog-Produk-PT-Phalosari-Unggul-Jaya.pdf', $headers);
+                }
+
+                return $disk->download($catalogFile, 'Katalog-Produk-PT-Phalosari-Unggul-Jaya.pdf', $headers);
             }
         }
 
@@ -314,7 +323,18 @@ class PublicSiteController extends Controller
         }
         RateLimiter::hit($limiterKey, 600);
 
-        $cvPath = $request->file('cv')->store('cvs', 'local');
+        $cvFile = $request->file('cv');
+        $cvDisk = MediaDiskResolver::cvDisk();
+        $putOptions = MediaDiskResolver::isS3($cvDisk)
+            ? ['ContentType' => $cvFile->getMimeType() ?: 'application/octet-stream']
+            : ['visibility' => 'private'];
+
+        $cvPath = Storage::disk($cvDisk)->putFile('cvs', $cvFile, $putOptions);
+        if ($cvPath === false) {
+            return back()
+                ->withInput()
+                ->withErrors(['cv' => 'Gagal menyimpan berkas CV. Silakan coba beberapa saat lagi.']);
+        }
 
         $validated = $request->validated();
 

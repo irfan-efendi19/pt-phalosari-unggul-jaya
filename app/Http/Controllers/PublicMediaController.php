@@ -19,6 +19,7 @@ class PublicMediaController extends Controller
         'categories',
         'products',
         'certifications',
+        'catalogs',
     ];
 
     public function __invoke(Request $request, string $path): Response

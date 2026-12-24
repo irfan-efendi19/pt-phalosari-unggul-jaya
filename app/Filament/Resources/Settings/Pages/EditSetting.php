@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Settings\Pages;
 use App\Filament\Resources\Settings\Schemas\SettingForm;
 use App\Filament\Resources\Settings\SettingResource;
 use App\Models\Setting;
+use App\Services\MediaDiskResolver;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Support\Facades\Cache;
@@ -25,7 +26,12 @@ class EditSetting extends EditRecord
 
     protected function mutateFormDataBeforeFill(array $data): array
     {
-        $key = $this->getRecord()->key;
+        $record = $this->getRecord();
+        if (! $record instanceof Setting) {
+            return $data;
+        }
+
+        $key = $record->key;
         $value = (string) ($data['value'] ?? '');
 
         if ($key === SettingForm::WHATSAPP_CONTACTS_KEY) {
@@ -50,7 +56,12 @@ class EditSetting extends EditRecord
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        $key = $this->getRecord()->key;
+        $record = $this->getRecord();
+        if (! $record instanceof Setting) {
+            return $data;
+        }
+
+        $key = $record->key;
 
         if ($key === SettingForm::WHATSAPP_CONTACTS_KEY) {
             $rows = $data['whatsapp_contacts'] ?? [];
@@ -65,7 +76,7 @@ class EditSetting extends EditRecord
             $data['value'] = $data['setting_textarea'] ?? $data['value'] ?? '';
             unset($data['setting_textarea']);
         } elseif ($key === SettingForm::CATALOG_PDF_KEY) {
-            $this->previousCatalogFile = $this->getRecord()->value;
+            $this->previousCatalogFile = $record->value;
             $data['value'] = $data['catalog_file'] ?? null;
             unset($data['catalog_file']);
         } elseif ($key === SettingForm::MAINTENANCE_MODE_KEY) {
@@ -81,8 +92,13 @@ class EditSetting extends EditRecord
 
     protected function afterSave(): void
     {
-        if ($this->getRecord()->key === SettingForm::WHATSAPP_CONTACTS_KEY) {
-            $firstContact = Setting::contactLines($this->getRecord()->value)[0] ?? null;
+        $record = $this->getRecord();
+        if (! $record instanceof Setting) {
+            return;
+        }
+
+        if ($record->key === SettingForm::WHATSAPP_CONTACTS_KEY) {
+            $firstContact = Setting::contactLines($record->value)[0] ?? null;
 
             if ($firstContact) {
                 Setting::query()
@@ -93,12 +109,12 @@ class EditSetting extends EditRecord
             Cache::forget('site_settings_map');
         }
 
-        if ($this->getRecord()->key === SettingForm::CATALOG_PDF_KEY) {
+        if ($record->key === SettingForm::CATALOG_PDF_KEY) {
             $previous = ltrim((string) $this->previousCatalogFile, '/');
-            $current = ltrim((string) $this->getRecord()->value, '/');
+            $current = ltrim((string) $record->value, '/');
 
             if ($previous !== '' && $previous !== $current) {
-                Storage::disk('public')->delete($previous);
+                Storage::disk(MediaDiskResolver::publicDisk())->delete($previous);
             }
 
             Cache::forget('site_settings_map');

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PublicMediaController;
 use App\Http\Controllers\PublicSiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,27 +25,10 @@ Route::get('/kebijakan-privasi', [PublicSiteController::class, 'privacy'])->name
 Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [PublicSiteController::class, 'robots'])->name('robots');
 
-// Fallback for shared hosting (e.g. InfinityFree) where storage:link symlinks are unavailable.
-// Apache serves real files under public/storage directly; this only runs when no symlink/file exists.
-Route::get('/storage/{path}', function (string $path) {
-    $basePath = realpath(storage_path('app/public'));
-    if ($basePath === false) {
-        abort(404);
-    }
-
-    $targetPath = realpath($basePath.DIRECTORY_SEPARATOR.ltrim($path, '/\\'));
-    if (
-        $targetPath === false
-        || ! str_starts_with($targetPath, $basePath.DIRECTORY_SEPARATOR)
-        || ! is_file($targetPath)
-    ) {
-        abort(404);
-    }
-
-    return response()->file($targetPath, [
-        'Cache-Control' => 'public, max-age=604800',
-    ]);
-})->where('path', '.*')->name('storage.fallback');
+// Proxy media publik dari RustFS (S3) atau disk lokal 'public' dengan whitelist prefix publik.
+Route::get('/storage/{path}', PublicMediaController::class)
+    ->where('path', '.*')
+    ->name('storage.fallback');
 
 // Keep starter kit dashboard/auth routes for compatibility with existing Fortify tests
 Route::middleware(['auth', 'verified'])->group(function () {

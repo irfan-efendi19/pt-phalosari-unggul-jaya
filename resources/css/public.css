@@ -8,35 +8,35 @@
     --font-mono: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
     /* Hygienic Sky-Porcelain Studio Canvas */
-    --color-canvas: #F3F8FC;
-    --color-surface: #FFFFFF;
-    --color-stone-band: #E7F2FA;
-    --color-ink: #0D1E2D;
-    --color-ink-muted: #475D70;
-    --color-hairline: #D4E4F1;
+    --color-canvas: #f3f8fc;
+    --color-surface: #ffffff;
+    --color-stone-band: #e7f2fa;
+    --color-ink: #0d1e2d;
+    --color-ink-muted: #475d70;
+    --color-hairline: #d4e4f1;
 
     /* Phalosari Brand Cerulean & Cobalt Blue (puj.png + PIN POST) */
-    --color-brand: #1A71AD;
-    --color-brand-dark: #104E7C;
-    --color-brand-bright: #2B8BCB;
-    --color-brand-sky: #8ACBF3;
-    --color-brand-soft: #E5F3FC;
+    --color-brand: #1a71ad;
+    --color-brand-dark: #104e7c;
+    --color-brand-bright: #2b8bcb;
+    --color-brand-sky: #8acbf3;
+    --color-brand-soft: #e5f3fc;
 
     /* PIN POST Signature Highlight Yellow & Verified Green */
-    --color-highlight: #FFE11B;
-    --color-verified: #22A83A;
-    --color-verified-soft: #E8F8EC;
+    --color-highlight: #ffe11b;
+    --color-verified: #22a83a;
+    --color-verified-soft: #e8f8ec;
 
     /* PUJ Logo Secondary Orange (#E37716) & Crimson Arrow (#D71F23) */
-    --color-amber-brand: #E37716;
-    --color-amber-deep: #B85B08;
-    --color-amber-soft: #FEF4EA;
-    --color-crimson: #D71F23;
-    --color-crimson-soft: #FDECEC;
+    --color-amber-brand: #e37716;
+    --color-amber-deep: #b85b08;
+    --color-amber-soft: #fef4ea;
+    --color-crimson: #d71f23;
+    --color-crimson-soft: #fdecec;
 
     /* Cold-Chain Spec Accent */
-    --color-cold: #156A9E;
-    --color-cold-soft: #E5F3FC;
+    --color-cold: #156a9e;
+    --color-cold-soft: #e5f3fc;
 }
 
 /* Hero ambient & entrance motion */
@@ -118,8 +118,8 @@
 @layer base {
     html {
         scroll-behavior: smooth;
-        background-color: #F3F8FC;
-        color: #0D1E2D;
+        background-color: #f3f8fc;
+        color: #0d1e2d;
     }
 
     body {
@@ -175,8 +175,20 @@
 @layer components {
     /* Mobile announcement ticker in the top compliance strip */
     .puj-marquee {
-        mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 14px), transparent);
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 14px), transparent);
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 10px,
+            #000 calc(100% - 14px),
+            transparent
+        );
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 10px,
+            #000 calc(100% - 14px),
+            transparent
+        );
     }
 
     .puj-marquee-track {
@@ -226,7 +238,7 @@
 
     /* PIN POST Signature Highlight Heading Block (e.g., "Jaminan Mutu", "Kontak Resmi") */
     .puj-highlight-block {
-        @apply inline-block rounded-lg bg-highlight px-3.5 py-1 font-extrabold tracking-tight text-ink shadow-[0_3px_10px_rgba(255,225,27,0.28)];
+        @apply bg-highlight text-ink inline-block rounded-lg px-3.5 py-1 font-extrabold tracking-tight shadow-[0_3px_10px_rgba(255,225,27,0.28)];
     }
 
     /* PIN POST Translucent Frosted Glass Pill Card */
@@ -236,11 +248,11 @@
 
     /* PIN POST White Action Pill with Circular Crimson-Orange Arrow Badge */
     .puj-action-pill {
-        @apply inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-ink shadow-[0_6px_18px_rgba(13,30,45,0.12)] ring-1 ring-hairline transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(26,113,173,0.18)];
+        @apply text-ink ring-hairline inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-white px-4 py-2 text-xs font-bold shadow-[0_6px_18px_rgba(13,30,45,0.12)] ring-1 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(26,113,173,0.18)];
     }
 
     .puj-action-pill-icon {
-        @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-crimson to-amber-brand text-[10px] text-white transition-transform duration-200;
+        @apply from-crimson to-amber-brand flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[10px] text-white transition-transform duration-200;
     }
 
     .puj-action-pill:hover .puj-action-pill-icon {
@@ -249,14 +261,22 @@
 
     /* Solid brand variant of the action pill */
     .puj-action-pill.puj-action-pill-solid {
-        background-image: linear-gradient(135deg, var(--color-brand-bright), var(--color-brand));
+        background-image: linear-gradient(
+            135deg,
+            var(--color-brand-bright),
+            var(--color-brand)
+        );
         color: #ffffff;
         box-shadow: 0 10px 24px rgba(26, 113, 173, 0.28);
         --tw-ring-color: transparent;
     }
 
     .puj-action-pill.puj-action-pill-solid:hover {
-        background-image: linear-gradient(135deg, var(--color-brand), var(--color-brand-dark));
+        background-image: linear-gradient(
+            135deg,
+            var(--color-brand),
+            var(--color-brand-dark)
+        );
         box-shadow: 0 14px 30px rgba(16, 78, 124, 0.34);
     }
 
@@ -272,7 +292,7 @@
     }
 
     .puj-btn-primary {
-        @apply bg-brand text-white shadow-[0_8px_20px_rgba(26,113,173,0.24)] hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_12px_26px_rgba(16,78,124,0.30)];
+        @apply bg-brand hover:bg-brand-dark text-white shadow-[0_8px_20px_rgba(26,113,173,0.24)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(16,78,124,0.30)];
     }
 
     .puj-btn-wa {
@@ -280,7 +300,7 @@
     }
 
     .puj-btn-outline {
-        @apply border border-hairline bg-surface text-ink hover:-translate-y-0.5 hover:border-brand-bright hover:text-brand;
+        @apply border-hairline bg-surface text-ink hover:border-brand-bright hover:text-brand border hover:-translate-y-0.5;
     }
 
     /* Hero animated helpers */
@@ -313,27 +333,43 @@
 
     /* Decorative background helpers */
     .puj-dot-grid {
-        background-image: radial-gradient(circle, rgba(16, 78, 124, 0.18) 1px, transparent 1px);
+        background-image: radial-gradient(
+            circle,
+            rgba(16, 78, 124, 0.18) 1px,
+            transparent 1px
+        );
         background-size: 22px 22px;
     }
 
     .puj-mask-fade-center {
-        -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
-        mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+        -webkit-mask-image: radial-gradient(
+            ellipse at center,
+            #000 25%,
+            transparent 72%
+        );
+        mask-image: radial-gradient(
+            ellipse at center,
+            #000 25%,
+            transparent 72%
+        );
     }
 
     .puj-mask-fade-bottom {
-        -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            #000 20%,
+            transparent 100%
+        );
         mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
     }
 
     /* Form controls */
     .puj-label {
-        @apply block text-xs font-bold tracking-wide text-ink;
+        @apply text-ink block text-xs font-bold tracking-wide;
     }
 
     .puj-input {
-        @apply block w-full rounded-xl border border-hairline bg-canvas px-4 py-2.5 text-sm text-ink shadow-[inset_0_1px_2px_rgba(13,30,45,0.03)] transition duration-200 placeholder:text-ink-muted/55 hover:border-brand-sky/80 focus:border-brand focus:bg-surface focus:outline-none focus:ring-4 focus:ring-brand/15;
+        @apply border-hairline bg-canvas text-ink placeholder:text-ink-muted/55 hover:border-brand-sky/80 focus:border-brand focus:bg-surface focus:ring-brand/15 block w-full rounded-xl border px-4 py-2.5 text-sm shadow-[inset_0_1px_2px_rgba(13,30,45,0.03)] transition duration-200 focus:ring-4 focus:outline-none;
     }
 
     .puj-textarea {
@@ -341,12 +377,12 @@
     }
 
     .puj-checkbox {
-        @apply mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-hairline accent-[var(--color-brand)];
+        @apply border-hairline mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-[var(--color-brand)];
     }
 
     /* Selectable product option card on the RFQ form */
     .puj-check-card {
-        @apply relative flex cursor-pointer items-start gap-3 rounded-xl border border-transparent p-2.5 text-xs transition duration-200 hover:border-hairline hover:bg-surface;
+        @apply hover:border-hairline hover:bg-surface relative flex cursor-pointer items-start gap-3 rounded-xl border border-transparent p-2.5 text-xs transition duration-200;
     }
 
     .puj-check-card:has(input:checked) {
@@ -357,22 +393,25 @@
 
     /* Statistics band value */
     .puj-stat-value {
-        @apply font-mono text-xl font-extrabold leading-tight tracking-tight tabular-nums sm:text-2xl;
+        @apply font-mono text-xl leading-tight font-extrabold tracking-tight tabular-nums sm:text-2xl;
     }
 
     /* Softer alert treatments */
     .puj-alert-success {
-        @apply rounded-2xl border border-verified/30 bg-verified-soft p-5 text-sm text-ink;
+        @apply border-verified/30 bg-verified-soft text-ink rounded-2xl border p-5 text-sm;
     }
 
     .puj-alert-error {
-        @apply rounded-2xl border border-crimson/25 bg-crimson-soft p-4 text-xs text-crimson;
+        @apply border-crimson/25 bg-crimson-soft text-crimson rounded-2xl border p-4 text-xs;
     }
 }
 
 /* Floating chat widget steps aside while the footer navigation is in view */
 .puj-chat-widget {
-    transition: opacity 250ms ease, transform 250ms ease, visibility 250ms;
+    transition:
+        opacity 250ms ease,
+        transform 250ms ease,
+        visibility 250ms;
 }
 
 .puj-chat-widget.is-hidden {
