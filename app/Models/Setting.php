@@ -123,6 +123,16 @@ class Setting extends Model
     }
 
     /**
+     * Determine whether the public site is locked in maintenance mode.
+     */
+    public static function isMaintenanceMode(): bool
+    {
+        $value = static::getValue('maintenance_mode', '0');
+
+        return in_array(strtolower(trim((string) $value)), ['1', 'true', 'on', 'yes'], true);
+    }
+
+    /**
      * Determine whether an uploaded catalog PDF is available for public download.
      *
      * @param  array<string, string|null>|null  $settings

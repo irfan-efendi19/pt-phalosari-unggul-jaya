@@ -39,6 +39,8 @@ class EditSetting extends EditRecord
             $data['setting_textarea'] = $value;
         } elseif ($key === SettingForm::CATALOG_PDF_KEY) {
             $data['catalog_file'] = filled($value) ? $value : null;
+        } elseif ($key === SettingForm::MAINTENANCE_MODE_KEY) {
+            $data['maintenance_mode'] = in_array(strtolower(trim($value)), ['1', 'true', 'on', 'yes'], true);
         } elseif (in_array($key, SettingForm::SIMPLE_KEYS, true)) {
             $data['setting_value'] = $value;
         }
@@ -66,6 +68,9 @@ class EditSetting extends EditRecord
             $this->previousCatalogFile = $this->getRecord()->value;
             $data['value'] = $data['catalog_file'] ?? null;
             unset($data['catalog_file']);
+        } elseif ($key === SettingForm::MAINTENANCE_MODE_KEY) {
+            $data['value'] = ! empty($data['maintenance_mode']) ? '1' : '0';
+            unset($data['maintenance_mode']);
         } elseif (in_array($key, SettingForm::SIMPLE_KEYS, true)) {
             $data['value'] = $data['setting_value'] ?? $data['value'] ?? '';
             unset($data['setting_value']);

@@ -940,6 +940,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'company_name', 'group' => 'general', 'label' => 'Nama Perusahaan', 'type' => 'text', 'value' => 'PT. Phalosari Unggul Jaya'],
             ['key' => 'company_tagline', 'group' => 'general', 'label' => 'Tagline Perusahaan', 'type' => 'text', 'value' => 'Rumah Potong Ayam Modern Bersertifikat Halal Indonesia, NKV & ISO 9001:2015'],
             ['key' => 'catalog_pdf', 'group' => 'general', 'label' => 'File Katalog PDF', 'type' => 'file', 'value' => null],
+            ['key' => 'maintenance_mode', 'group' => 'general', 'label' => 'Mode Pemeliharaan (Maintenance)', 'type' => 'boolean', 'value' => '0'],
             ['key' => 'hero_title', 'group' => 'banner', 'label' => 'Judul Utama Hero Beranda', 'type' => 'textarea', 'value' => 'Pasokan Daging Ayam Higienis & Terkalibrasi untuk Industri Kuliner & Pengolahan'],
             ['key' => 'hero_subtitle', 'group' => 'banner', 'label' => 'Subjudul Hero Beranda', 'type' => 'textarea', 'value' => 'Dari karkas utuh, ayam parting presisi, boneless bersih, hingga MDM standar pabrik—diproses dalam rantai dingin terkendali dan diawasi QAQC ketat.'],
             ['key' => 'announcement_banner', 'group' => 'banner', 'label' => 'Teks Pengumuman Atas (Opsional)', 'type' => 'text', 'value' => 'Kapasitas suplai harian siap untuk kontrak restoran, katering, UMKM, dan pabrik olahan.'],

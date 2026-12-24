@@ -1,6 +1,7 @@
 @php
     $siteSettings = $settings ?? \App\Models\Setting::allCached();
     $companyName = $siteSettings['company_name'] ?? 'PT. Phalosari Unggul Jaya';
+    $contactEmail = filled($siteSettings['contact_email'] ?? null) ? trim((string) $siteSettings['contact_email']) : null;
     $defaultTitle = $siteSettings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya — Supplier Daging Ayam Halal Berkualitas';
     $defaultDesc = $siteSettings['seo_default_description'] ?? 'Supplier daging ayam terpercaya: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.';
     $waNumber = preg_replace('/\D+/', '', $siteSettings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
@@ -23,13 +24,15 @@
         'name' => $companyName,
         'url' => url('/'),
         'logo' => asset('images/logo/puj.png'),
-        'email' => $siteSettings['contact_email'] ?? 'sales@phalosari.co.id',
         'address' => [
             chr(64) . 'type' => 'PostalAddress',
             'streetAddress' => str_replace(["\r\n", "\r", "\n"], ', ', $siteSettings['contact_address'] ?? 'Jawa Timur, Indonesia'),
             'addressCountry' => 'ID',
         ],
     ];
+    if ($contactEmail !== null) {
+        $orgSchema['email'] = $contactEmail;
+    }
 @endphp
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
@@ -81,11 +84,13 @@
                     <span class="hidden truncate text-sky-50 lg:inline">{{ $siteSettings['announcement_banner'] }}</span>
                 @endif
             </div>
-            <div class="hidden shrink-0 items-center gap-5 font-mono text-[11px] text-sky-50 sm:flex">
-                <a href="mailto:{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}" class="transition hover:text-highlight">
-                    <i class="fa-regular fa-envelope mr-1.5"></i>{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}
-                </a>
-            </div>
+            @if($contactEmail !== null)
+                <div class="hidden shrink-0 items-center gap-5 font-mono text-[11px] text-sky-50 sm:flex">
+                    <a href="mailto:{{ $contactEmail }}" class="transition hover:text-highlight">
+                        <i class="fa-regular fa-envelope mr-1.5"></i>{{ $contactEmail }}
+                    </a>
+                </div>
+            @endif
         </div>
     </div>
 
@@ -231,17 +236,19 @@
                         <span>Unduh Katalog Produk PDF</span>
                     </button>
                 @endif
-                <div class="grid grid-cols-2 gap-2.5">
+                <div class="grid {{ $contactEmail !== null ? 'grid-cols-2' : 'grid-cols-1' }} gap-2.5">
                     <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener"
                        class="inline-flex items-center justify-center gap-2 rounded-full bg-verified-soft px-3 py-2 text-xs font-bold text-verified transition hover:bg-verified hover:text-white">
                         <i class="fa-brands fa-whatsapp"></i>
                         <span>WhatsApp</span>
                     </a>
-                    <a href="mailto:{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}"
-                       class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-soft px-3 py-2 text-xs font-bold text-brand transition hover:bg-brand hover:text-white">
-                        <i class="fa-regular fa-envelope"></i>
-                        <span>Email Sales</span>
-                    </a>
+                    @if($contactEmail !== null)
+                        <a href="mailto:{{ $contactEmail }}"
+                           class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-soft px-3 py-2 text-xs font-bold text-brand transition hover:bg-brand hover:text-white">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>Email Sales</span>
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -357,10 +364,12 @@
                                 </div>
                             </li>
                         @endforeach
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-regular fa-envelope text-brand-sky"></i>
-                            <a href="mailto:{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}" class="transition hover:text-white">{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}</a>
-                        </li>
+                        @if($contactEmail !== null)
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-regular fa-envelope text-brand-sky"></i>
+                                <a href="mailto:{{ $contactEmail }}" class="transition hover:text-white">{{ $contactEmail }}</a>
+                            </li>
+                        @endif
                         <li class="flex items-start gap-2.5">
                             <i class="fa-regular fa-clock mt-1 text-sky-300"></i>
                             <span class="text-xs leading-relaxed text-sky-200/80">{{ $siteSettings['contact_hours'] ?? 'Senin - Sabtu, 07.00 - 16.00 WIB' }}</span>

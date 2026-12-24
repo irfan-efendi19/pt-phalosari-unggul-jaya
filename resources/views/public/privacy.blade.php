@@ -37,7 +37,7 @@
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-verified-soft font-mono text-xs font-bold text-verified">03</span>
                 <div>
                     <h2 class="text-base font-extrabold text-ink">Kerahasiaan &amp; Retensi</h2>
-                    <p class="mt-1.5">Kami tidak memperjualbelikan atau membagikan data Anda kepada pihak ketiga di luar kebutuhan operasional komunikasi resmi. Anda berhak meminta pembaruan atau penghapusan data pribadi dengan menghubungi kami di <a href="mailto:{{ $settings['contact_email'] ?? 'sales@phalosari.co.id' }}" class="font-bold text-brand underline underline-offset-2">{{ $settings['contact_email'] ?? 'sales@phalosari.co.id' }}</a>.</p>
+                    <p class="mt-1.5">Kami tidak memperjualbelikan atau membagikan data Anda kepada pihak ketiga di luar kebutuhan operasional komunikasi resmi. Anda berhak meminta pembaruan atau penghapusan data pribadi.@if(filled($settings['contact_email'] ?? null)) Hubungi kami di <a href="mailto:{{ $settings['contact_email'] }}" class="font-bold text-brand underline underline-offset-2">{{ $settings['contact_email'] }}</a>.@endif</p>
                 </div>
             </div>
         </div>

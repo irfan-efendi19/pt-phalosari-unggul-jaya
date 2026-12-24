@@ -32,9 +32,13 @@ class SettingsTable
                     ->weight('bold'),
                 TextColumn::make('value')
                     ->label('Nilai')
-                    ->state(fn (Setting $record): string => $record->key === SettingForm::CATALOG_PDF_KEY
-                        ? (filled($record->value) ? 'File PDF terunggah' : 'Belum diunggah (katalog otomatis)')
-                        : (string) $record->value)
+                    ->state(fn (Setting $record): string => match ($record->key) {
+                        SettingForm::CATALOG_PDF_KEY => filled($record->value) ? 'File PDF terunggah' : 'Belum diunggah (katalog otomatis)',
+                        SettingForm::MAINTENANCE_MODE_KEY => in_array(strtolower(trim((string) $record->value)), ['1', 'true', 'on', 'yes'], true)
+                            ? 'Aktif — seluruh halaman publik terkunci'
+                            : 'Nonaktif',
+                        default => (string) $record->value,
+                    })
                     ->limit(60)
                     ->wrap(),
             ])

@@ -9,6 +9,7 @@
         $primaryWaContact = \App\Models\Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null)[0] ?? null;
         $primaryWaPhone = $primaryWaContact['phone'] ?? $waNumber;
         $primaryWaLabel = $primaryWaContact['label'] ?? 'WhatsApp Sales';
+        $contactEmail = filled($settings['contact_email'] ?? null) ? trim((string) $settings['contact_email']) : null;
     @endphp
 
     {{-- Asymmetric Editorial Studio Hero (PUJ Logo + PIN POST Visual Language) --}}
@@ -121,16 +122,18 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-verified/60 transition group-hover:text-verified"></i>
                                 </a>
 
-                                <a href="mailto:{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}"
-                                   class="group flex items-center gap-2.5 rounded-xl border border-hairline/80 bg-white/75 px-2.5 py-2 transition duration-200 hover:border-brand-bright/60 hover:bg-white">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm text-brand">
-                                        <i class="fa-regular fa-envelope"></i>
-                                    </span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-[10px] font-semibold uppercase tracking-wide text-ink-muted">Email Penawaran</span>
-                                        <span class="block truncate text-[11px] font-bold text-ink group-hover:text-brand">{{ $siteSettings['contact_email'] ?? 'sales@phalosari.co.id' }}</span>
-                                    </span>
-                                </a>
+                                @if($contactEmail !== null)
+                                    <a href="mailto:{{ $contactEmail }}"
+                                       class="group flex items-center gap-2.5 rounded-xl border border-hairline/80 bg-white/75 px-2.5 py-2 transition duration-200 hover:border-brand-bright/60 hover:bg-white">
+                                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm text-brand">
+                                            <i class="fa-regular fa-envelope"></i>
+                                        </span>
+                                        <span class="min-w-0 flex-1">
+                                            <span class="block text-[10px] font-semibold uppercase tracking-wide text-ink-muted">Email Penawaran</span>
+                                            <span class="block truncate text-[11px] font-bold text-ink group-hover:text-brand">{{ $contactEmail }}</span>
+                                        </span>
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </div>

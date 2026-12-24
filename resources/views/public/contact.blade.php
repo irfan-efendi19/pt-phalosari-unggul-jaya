@@ -218,15 +218,17 @@
                             </a>
                         @endforeach
 
-                        <a href="mailto:{{ $settings['contact_email'] ?? 'sales@phalosari.co.id' }}" class="puj-glass-pill flex items-center gap-3.5 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-bright">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-lg text-white">
-                                <i class="fa-regular fa-envelope"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-[11px] font-semibold text-ink-muted">Email Penawaran Resmi</p>
-                                <p class="truncate text-sm font-extrabold text-ink">{{ $settings['contact_email'] ?? 'sales@phalosari.co.id' }}</p>
-                            </div>
-                        </a>
+                        @if(filled($settings['contact_email'] ?? null))
+                            <a href="mailto:{{ $settings['contact_email'] }}" class="puj-glass-pill flex items-center gap-3.5 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-bright">
+                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-lg text-white">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-semibold text-ink-muted">Email Penawaran Resmi</p>
+                                    <p class="truncate text-sm font-extrabold text-ink">{{ $settings['contact_email'] }}</p>
+                                </div>
+                            </a>
+                        @endif
 
                         <div class="puj-glass-pill p-4">
                             <div class="flex items-start gap-3.5">

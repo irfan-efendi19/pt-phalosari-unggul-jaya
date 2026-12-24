@@ -8,7 +8,7 @@
     }
 
     $companyName = $siteSettings['company_name'] ?? 'PT. Phalosari Unggul Jaya';
-    $contactEmail = $siteSettings['contact_email'] ?? 'sales@phalosari.co.id';
+    $contactEmail = filled($siteSettings['contact_email'] ?? null) ? trim((string) $siteSettings['contact_email']) : null;
     $waNumber = preg_replace('/\D+/', '', $siteSettings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
     $waLink = 'https://wa.me/'.$waNumber.'?text='.rawurlencode('Halo Tim Sales '.$companyName.', saya butuh bantuan terkait situs web Anda.');
     $quickLinks = [
@@ -123,8 +123,10 @@
                         <p class="mt-6 text-xs leading-relaxed text-ink-muted">
                             Butuh bantuan lain?
                             <a href="{{ $waLink }}" target="_blank" rel="noopener" class="font-bold text-verified underline underline-offset-2">WhatsApp Sales</a>
-                            ·
-                            <a href="mailto:{{ $contactEmail }}" class="font-bold text-brand underline underline-offset-2">{{ $contactEmail }}</a>
+                            @if($contactEmail !== null)
+                                ·
+                                <a href="mailto:{{ $contactEmail }}" class="font-bold text-brand underline underline-offset-2">{{ $contactEmail }}</a>
+                            @endif
                         </p>
                     </div>
                 </div>

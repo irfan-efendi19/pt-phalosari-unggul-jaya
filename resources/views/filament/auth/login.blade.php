@@ -565,10 +565,16 @@
                     {{ $this->content }}
                 </div>
 
-                <div class="puj-login-help">
-                    <span>Butuh bantuan akses?</span>
-                    <a href="mailto:sales@phalosari.co.id">sales@phalosari.co.id</a>
-                </div>
+                @php
+                    $contactEmailValue = \App\Models\Setting::getValue('contact_email');
+                    $contactEmail = filled($contactEmailValue) ? trim($contactEmailValue) : null;
+                @endphp
+                @if($contactEmail !== null)
+                    <div class="puj-login-help">
+                        <span>Butuh bantuan akses?</span>
+                        <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
+                    </div>
+                @endif
 
                 <p class="puj-login-legal">
                     © {{ date('Y') }} {{ $companyName }} · Akses terbatas untuk staf berwenang.

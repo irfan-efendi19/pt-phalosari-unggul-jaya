@@ -7,6 +7,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -17,6 +18,8 @@ class SettingForm
     public const ADDRESS_KEY = 'contact_address';
 
     public const CATALOG_PDF_KEY = 'catalog_pdf';
+
+    public const MAINTENANCE_MODE_KEY = 'maintenance_mode';
 
     /**
      * Setting keys that are edited with a simple single-line input.
@@ -39,6 +42,7 @@ class SettingForm
         return $key === self::WHATSAPP_CONTACTS_KEY
             || $key === self::ADDRESS_KEY
             || $key === self::CATALOG_PDF_KEY
+            || $key === self::MAINTENANCE_MODE_KEY
             || in_array($key, self::SIMPLE_KEYS, true);
     }
 
@@ -111,6 +115,12 @@ class SettingForm
                         ->columnSpanFull()
                         ->visible(fn ($record): bool => $record?->key === self::CATALOG_PDF_KEY),
 
+                    Toggle::make('maintenance_mode')
+                        ->label(fn ($record): string => $record?->label ?? 'Mode Pemeliharaan (Maintenance)')
+                        ->helperText('Jika diaktifkan, seluruh halaman publik dikunci dan menampilkan halaman pemeliharaan (503). Panel admin tetap dapat diakses untuk menonaktifkan kembali.')
+                        ->columnSpanFull()
+                        ->visible(fn ($record): bool => $record?->key === self::MAINTENANCE_MODE_KEY),
+
                     TextInput::make('setting_value')
                         ->label(fn ($record): string => $record?->label ?? 'Nilai Pengaturan')
                         ->type(fn ($record): string => match ($record?->key) {
@@ -123,7 +133,7 @@ class SettingForm
                             'contact_whatsapp' => 'Gunakan format 628... tanpa spasi. Nomor ini dipakai untuk tombol chat WhatsApp.',
                             default => null,
                         })
-                        ->required(fn ($record): bool => in_array($record?->key, ['contact_email', 'contact_whatsapp'], true))
+                        ->required(fn ($record): bool => $record?->key === 'contact_whatsapp')
                         ->columnSpanFull()
                         ->visible(fn ($record): bool => in_array($record?->key, self::SIMPLE_KEYS, true)),
                 ]),

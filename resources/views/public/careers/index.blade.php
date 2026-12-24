@@ -101,20 +101,22 @@
             </div>
         @endif
 
-        <div data-aos="fade-up" class="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-hairline bg-stone-band p-6 sm:flex-row sm:items-center">
-            <div class="flex items-start gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-brand ring-1 ring-hairline">
-                    <i class="fa-regular fa-envelope"></i>
-                </span>
-                <div>
-                    <p class="text-sm font-extrabold text-ink">Tidak menemukan posisi yang sesuai?</p>
-                    <p class="mt-1 text-xs leading-relaxed text-ink-muted">Kirimkan CV dan profil Anda ke tim HR kami untuk peluang di masa mendatang.</p>
+        @if(filled($settings['contact_email'] ?? null))
+            <div data-aos="fade-up" class="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-hairline bg-stone-band p-6 sm:flex-row sm:items-center">
+                <div class="flex items-start gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-brand ring-1 ring-hairline">
+                        <i class="fa-regular fa-envelope"></i>
+                    </span>
+                    <div>
+                        <p class="text-sm font-extrabold text-ink">Tidak menemukan posisi yang sesuai?</p>
+                        <p class="mt-1 text-xs leading-relaxed text-ink-muted">Kirimkan CV dan profil Anda ke tim HR kami untuk peluang di masa mendatang.</p>
+                    </div>
                 </div>
+                <a href="mailto:{{ $settings['contact_email'] }}?subject=Lamaran%20Kerja%20PT.%20Phalosari%20Unggul%20Jaya" class="puj-action-pill shrink-0">
+                    <span class="puj-action-pill-icon"><i class="fa-regular fa-paper-plane"></i></span>
+                    <span>Kirim Profil Anda</span>
+                </a>
             </div>
-            <a href="mailto:{{ $settings['contact_email'] ?? 'sales@phalosari.co.id' }}?subject=Lamaran%20Kerja%20PT.%20Phalosari%20Unggul%20Jaya" class="puj-action-pill shrink-0">
-                <span class="puj-action-pill-icon"><i class="fa-regular fa-paper-plane"></i></span>
-                <span>Kirim Profil Anda</span>
-            </a>
-        </div>
+        @endif
     </section>
 @endsection

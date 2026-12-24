@@ -218,7 +218,7 @@ class PublicSiteController extends Controller
             ...collect(Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null))
                 ->map(fn (array $contact): string => '  - '.$contact['label'].': +'.$contact['phone'])
                 ->all(),
-            'Email  : '.($settings['contact_email'] ?? 'sales@phalosari.co.id'),
+            ...(filled($settings['contact_email'] ?? null) ? ['Email  : '.$settings['contact_email']] : []),
             '---',
             '## Ringkasan Kategori Produk',
         ];
