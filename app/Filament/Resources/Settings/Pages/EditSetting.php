@@ -64,11 +64,15 @@ class EditSetting extends EditRecord
         $key = $record->key;
 
         if ($key === SettingForm::WHATSAPP_CONTACTS_KEY) {
-            $rows = $data['whatsapp_contacts'] ?? [];
+            $rows = is_array($data['whatsapp_contacts'] ?? null) ? $data['whatsapp_contacts'] : [];
 
-            $data['value'] = collect(is_array($rows) ? $rows : [])
+            $contacts = collect($rows)
                 ->filter(fn ($row): bool => is_array($row) && filled($row['label'] ?? null) && filled($row['phone'] ?? null))
                 ->map(fn (array $row): string => trim((string) $row['label']).': '.trim((string) $row['phone']))
+                ->implode("\n");
+
+            $data['value'] = collect(Setting::contactLines($contacts))
+                ->map(fn (array $contact): string => $contact['label'].': '.$contact['phone'])
                 ->implode("\n");
 
             unset($data['whatsapp_contacts']);
@@ -82,6 +86,17 @@ class EditSetting extends EditRecord
         } elseif ($key === SettingForm::MAINTENANCE_MODE_KEY) {
             $data['value'] = ! empty($data['maintenance_mode']) ? '1' : '0';
             unset($data['maintenance_mode']);
+        } elseif ($key === 'contact_whatsapp') {
+            $digits = preg_replace('/\D+/', '', (string) ($data['setting_value'] ?? $data['value'] ?? '')) ?? '';
+
+            if (str_starts_with($digits, '0')) {
+                $digits = '62'.substr($digits, 1);
+            } elseif (str_starts_with($digits, '8')) {
+                $digits = '62'.$digits;
+            }
+
+            $data['value'] = $digits;
+            unset($data['setting_value']);
         } elseif (in_array($key, SettingForm::SIMPLE_KEYS, true)) {
             $data['value'] = $data['setting_value'] ?? $data['value'] ?? '';
             unset($data['setting_value']);
@@ -100,10 +115,46 @@ class EditSetting extends EditRecord
         if ($record->key === SettingForm::WHATSAPP_CONTACTS_KEY) {
             $firstContact = Setting::contactLines($record->value)[0] ?? null;
 
-            if ($firstContact) {
-                Setting::query()
-                    ->where('key', 'contact_whatsapp')
-                    ->update(['value' => $firstContact['digits']]);
+            Setting::query()
+                ->where('key', 'contact_whatsapp')
+                ->update(['value' => $firstContact['digits'] ?? '']);
+
+            Cache::forget('site_settings_map');
+        }
+
+        if ($this->getRecord()->key === 'contact_whatsapp') {
+            $number = Setting::contactLines('WhatsApp: '.($this->getRecord()->value ?? ''))[0]['phone'] ?? '';
+
+            $contactsSetting = Setting::query()
+                ->where('key', SettingForm::WHATSAPP_CONTACTS_KEY)
+                ->first();
+
+            $contacts = Setting::contactLines($contactsSetting?->value);
+
+            if ($number === '') {
+                if ($contacts !== [] && $contactsSetting) {
+                    array_shift($contacts);
+
+                    $contactsSetting->update([
+                        'value' => collect($contacts)
+                            ->map(fn (array $contact): string => $contact['label'].': '.$contact['phone'])
+                            ->implode("\n"),
+                    ]);
+
+                    $this->getRecord()->update(['value' => $contacts[0]['digits'] ?? '']);
+                }
+            } else {
+                if ($contacts === []) {
+                    $contacts = [['label' => 'WhatsApp Sales', 'phone' => $number]];
+                } else {
+                    $contacts[0]['phone'] = $number;
+                }
+
+                $contactsSetting?->update([
+                    'value' => collect($contacts)
+                        ->map(fn (array $contact): string => $contact['label'].': '.$contact['phone'])
+                        ->implode("\n"),
+                ]);
             }
 
             Cache::forget('site_settings_map');

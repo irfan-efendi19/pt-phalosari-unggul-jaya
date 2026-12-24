@@ -9,8 +9,11 @@
 
     $companyName = $siteSettings['company_name'] ?? 'PT. Phalosari Unggul Jaya';
     $contactEmail = filled($siteSettings['contact_email'] ?? null) ? trim((string) $siteSettings['contact_email']) : null;
-    $waNumber = preg_replace('/\D+/', '', $siteSettings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
-    $waLink = 'https://wa.me/'.$waNumber.'?text='.rawurlencode('Halo Tim Sales '.$companyName.', saya butuh bantuan terkait situs web Anda.');
+    $primaryContact = \App\Models\Setting::primaryWhatsAppContact($siteSettings);
+    $waNumber = $primaryContact['digits'] ?? '';
+    $waLink = $waNumber !== ''
+        ? 'https://wa.me/'.$waNumber.'?text='.rawurlencode('Halo Tim Sales '.$companyName.', saya butuh bantuan terkait situs web Anda.')
+        : null;
     $quickLinks = [
         ['label' => 'Produk', 'route' => 'products.index'],
         ['label' => 'Sertifikasi', 'route' => 'certifications'],
@@ -122,9 +125,13 @@
 
                         <p class="mt-6 text-xs leading-relaxed text-ink-muted">
                             Butuh bantuan lain?
-                            <a href="{{ $waLink }}" target="_blank" rel="noopener" class="font-bold text-verified underline underline-offset-2">WhatsApp Sales</a>
-                            @if($contactEmail !== null)
+                            @if($waLink !== null)
+                                <a href="{{ $waLink }}" target="_blank" rel="noopener" class="font-bold text-verified underline underline-offset-2">WhatsApp Sales</a>
+                            @endif
+                            @if($waLink !== null && $contactEmail !== null)
                                 ·
+                            @endif
+                            @if($contactEmail !== null)
                                 <a href="mailto:{{ $contactEmail }}" class="font-bold text-brand underline underline-offset-2">{{ $contactEmail }}</a>
                             @endif
                         </p>

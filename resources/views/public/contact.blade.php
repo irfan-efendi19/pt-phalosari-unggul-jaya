@@ -5,11 +5,8 @@
 
 @section('content')
     @php
-        $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
         $waContacts = \App\Models\Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null);
-        if ($waContacts === []) {
-            $waContacts = [['label' => 'WhatsApp Customer Service', 'phone' => $waNumber, 'digits' => $waNumber]];
-        }
+        $waNumber = $waContacts[0]['digits'] ?? '';
         $selectedProducts = old('interested_products', $preselectedProduct !== '' ? [$preselectedProduct] : []);
         $locations = \App\Models\Setting::addressLines($settings['contact_address'] ?? "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
     @endphp
@@ -62,13 +59,15 @@
                             <p class="mt-2 text-xs text-ink-muted">
                                 Email konfirmasi telah dikirim ke alamat Anda. Untuk percepatan diskusi sampel atau jadwal kirim, Anda juga dapat meneruskan kode RFQ ke WhatsApp Sales kami:
                             </p>
-                            <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode("Halo Sales PT. Phalosari Unggul Jaya, saya baru mengirim permintaan penawaran {$qs['reference_code']} untuk {$qs['company']} ({$qs['products']}, estimasi {$qs['volume']}, tujuan {$qs['city']}).") }}"
-                               target="_blank"
-                               rel="noopener"
-                               class="mt-3 inline-flex items-center gap-2 rounded-full bg-verified px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-600">
-                                <i class="fa-brands fa-whatsapp"></i>
-                                <span>Teruskan ke WhatsApp Sales</span>
-                            </a>
+                            @if($waNumber !== '')
+                                <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode("Halo Sales PT. Phalosari Unggul Jaya, saya baru mengirim permintaan penawaran {$qs['reference_code']} untuk {$qs['company']} ({$qs['products']}, estimasi {$qs['volume']}, tujuan {$qs['city']}).") }}"
+                                   target="_blank"
+                                   rel="noopener"
+                                   class="mt-3 inline-flex items-center gap-2 rounded-full bg-verified px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-600">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                    <span>Teruskan ke WhatsApp Sales</span>
+                                </a>
+                            @endif
                         </div>
                     @endif
 

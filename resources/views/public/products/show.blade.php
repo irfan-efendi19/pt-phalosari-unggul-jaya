@@ -49,7 +49,8 @@
                 'alt' => $img->alt_text ?: $product->name,
             ]);
         }
-        $waNumber = preg_replace('/\D+/', '', $settings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
+        $primaryContact = \App\Models\Setting::primaryWhatsAppContact($settings);
+        $waNumber = $primaryContact['digits'] ?? '';
         $waText = 'Halo Tim Sales PT. Phalosari Unggul Jaya, saya ingin meminta penawaran untuk produk: ' . $product->name . ($product->sku ? ' [' . $product->sku . ']' : '');
     @endphp
 
@@ -224,13 +225,15 @@
                                 <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
                                 <span>Minta Penawaran Produk Ini</span>
                             </a>
-                            <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode($waText) }}"
-                               target="_blank"
-                               rel="noopener"
-                               class="puj-btn puj-btn-wa">
-                                <i class="fa-brands fa-whatsapp text-base"></i>
-                                <span>Tanya via WhatsApp</span>
-                            </a>
+                            @if($waNumber !== '')
+                                <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode($waText) }}"
+                                   target="_blank"
+                                   rel="noopener"
+                                   class="puj-btn puj-btn-wa">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>Tanya via WhatsApp</span>
+                                </a>
+                            @endif
                         </div>
                         <div class="mt-5 grid gap-2.5 text-[11px] font-semibold text-ink-muted sm:grid-cols-3">
                             <span class="inline-flex items-center gap-2 rounded-xl bg-surface px-3 py-2 ring-1 ring-hairline">

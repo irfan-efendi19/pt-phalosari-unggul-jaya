@@ -94,21 +94,47 @@ class Setting extends Model
                     $phone = $line;
                 }
 
-                $digits = preg_replace('/\D+/', '', $phone) ?? '';
+                $displayPhone = ltrim(trim($phone), '+');
+                $digits = preg_replace('/\D+/', '', $displayPhone) ?? '';
 
                 if ($digits === '') {
                     return null;
                 }
 
+                if (str_starts_with($digits, '0')) {
+                    $digits = '62'.substr($digits, 1);
+                    $displayPhone = preg_replace('/^0/', '62', $displayPhone) ?? $digits;
+                } elseif (str_starts_with($digits, '8')) {
+                    $digits = '62'.$digits;
+                    $displayPhone = '62'.$displayPhone;
+                }
+
                 return [
                     'label' => $label,
-                    'phone' => $phone,
+                    'phone' => $displayPhone,
                     'digits' => $digits,
                 ];
             })
             ->filter()
             ->values()
             ->all();
+    }
+
+    /**
+     * Get the primary WhatsApp contact from the admin-managed contact list.
+     *
+     * @param  array<string, string|null>|null  $settings
+     * @return array{label: string, phone: string, digits: string}|null
+     */
+    public static function primaryWhatsAppContact(?array $settings = null): ?array
+    {
+        try {
+            $settings ??= static::allCached();
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return static::contactLines($settings['contact_whatsapp_contacts'] ?? null)[0] ?? null;
     }
 
     public static function getValue(string $key, ?string $default = null): ?string

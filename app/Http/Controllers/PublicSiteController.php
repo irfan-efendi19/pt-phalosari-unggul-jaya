@@ -205,6 +205,9 @@ class PublicSiteController extends Controller
 
         $pages = [];
 
+        $primaryWhatsapp = Setting::primaryWhatsAppContact($settings);
+        $whatsappContacts = Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null);
+
         // Cover & summary page
         $coverLines = [
             '## Profil Singkat Perusahaan',
@@ -223,8 +226,10 @@ class PublicSiteController extends Controller
             '---',
             '## Kontak Sales & Pemesanan',
             'Alamat : '.str_replace(["\r\n", "\r", "\n"], ' | ', $settings['contact_address'] ?? 'Jawa Timur, Indonesia'),
-            'WhatsApp: +'.($settings['contact_whatsapp'] ?? '628588888888'),
-            ...collect(Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null))
+            ...($whatsappContacts === [] && $primaryWhatsapp
+                ? ['WhatsApp: +'.$primaryWhatsapp['phone']]
+                : []),
+            ...collect($whatsappContacts)
                 ->map(fn (array $contact): string => '  - '.$contact['label'].': +'.$contact['phone'])
                 ->all(),
             ...(filled($settings['contact_email'] ?? null) ? ['Email  : '.$settings['contact_email']] : []),
