@@ -6,6 +6,7 @@ use App\Concerns\LogsAdminActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -94,6 +95,33 @@ class Certification extends Model
         }
 
         return asset('storage/'.$this->document_path);
+    }
+
+    public function hasDocumentFile(): bool
+    {
+        if (blank($this->document_path)) {
+            return false;
+        }
+
+        if (Str::startsWith($this->document_path, ['http://', 'https://'])) {
+            return true;
+        }
+
+        $path = ltrim($this->document_path, '/');
+
+        if (Str::startsWith($path, 'storage/')) {
+            $path = substr($path, strlen('storage/'));
+        }
+
+        try {
+            if (Storage::disk('public')->exists($path)) {
+                return true;
+            }
+        } catch (\Throwable) {
+            // Fall through to check the public directory directly.
+        }
+
+        return file_exists(public_path($path));
     }
 
     public function validityLabel(): string

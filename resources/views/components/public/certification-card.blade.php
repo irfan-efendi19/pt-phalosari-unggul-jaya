@@ -54,4 +54,16 @@
             </p>
         @endif
     </div>
+
+    @if($certification->hasDocumentFile() && $certification->document_url)
+        <div class="mt-5 border-t border-hairline pt-4">
+            <a href="{{ $certification->document_url }}"
+               target="_blank"
+               rel="noopener"
+               class="puj-action-pill puj-action-pill-solid w-full justify-center sm:w-auto">
+                <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                <span>Unduh Dokumen Resmi (PDF)</span>
+            </a>
+        </div>
+    @endif
 </article>
