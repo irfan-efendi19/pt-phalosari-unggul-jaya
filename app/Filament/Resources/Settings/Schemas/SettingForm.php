@@ -58,7 +58,7 @@ class SettingForm
                         ->label('Kunci Pengaturan')
                         ->required()
                         ->unique(ignoreRecord: true)
-                        ->disabled(fn ($record): bool => $record !== null),
+                        ->disabled(fn($record): bool => $record !== null),
                     Select::make('group')
                         ->label('Kelompok')
                         ->options([
@@ -78,10 +78,10 @@ class SettingForm
                         ->label('Nilai Pengaturan')
                         ->rows(4)
                         ->columnSpanFull()
-                        ->visible(fn ($record): bool => ! self::isCustomKey($record?->key)),
+                        ->visible(fn($record): bool => !self::isCustomKey($record?->key)),
 
                     Repeater::make('whatsapp_contacts')
-                        ->label(fn ($record): string => $record?->label ?? 'Daftar Kontak WhatsApp Resmi')
+                        ->label(fn($record): string => $record?->label ?? 'Daftar Kontak WhatsApp Resmi')
                         ->helperText('Label dan nomor tampil di footer & halaman Kontak. Kontak pertama menjadi nomor utama WhatsApp untuk floating chat dan tombol chat. Jika daftar kosong, seluruh kontak WhatsApp disembunyikan.')
                         ->schema([
                             TextInput::make('label')
@@ -93,51 +93,51 @@ class SettingForm
                                 ->helperText('Boleh diawali 08 atau 62; otomatis dinormalisasi ke format 62. Kosongkan nomor untuk menghapus kontak saat disimpan.')
                                 ->tel(),
                         ])
-                        ->itemLabel(fn (array $state): ?string => filled($state['label'] ?? null) ? (string) $state['label'] : null)
+                        ->itemLabel(fn(array $state): ?string => filled($state['label'] ?? null) ? (string) $state['label'] : null)
                         ->columns(2)
                         ->addActionLabel('Tambah kontak WhatsApp')
                         ->defaultItems(0)
                         ->columnSpanFull()
-                        ->visible(fn ($record): bool => $record?->key === self::WHATSAPP_CONTACTS_KEY),
+                        ->visible(fn($record): bool => $record?->key === self::WHATSAPP_CONTACTS_KEY),
 
                     Textarea::make('setting_textarea')
-                        ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'Nilai Pengaturan')
+                        ->label(fn(?Setting $record): string => $record instanceof Setting ? $record->label : 'Nilai Pengaturan')
                         ->helperText('Satu alamat per baris. Gunakan format "Label: Alamat" agar label tampil tebal.')
                         ->rows(4)
                         ->columnSpanFull()
-                        ->visible(fn ($record): bool => $record?->key === self::ADDRESS_KEY),
+                        ->visible(fn($record): bool => $record?->key === self::ADDRESS_KEY),
 
                     FileUpload::make('catalog_file')
-                        ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'File Katalog PDF')
+                        ->label(fn(?Setting $record): string => $record instanceof Setting ? $record->label : 'File Katalog PDF')
                         ->helperText('Unggah file PDF katalog produk. Kosongkan untuk memakai katalog PDF otomatis dari data produk.')
-                        ->disk(fn (): string => MediaDiskResolver::publicDisk())
+                        ->disk(fn(): string => MediaDiskResolver::publicDisk())
                         ->directory('catalogs')
                         ->visibility('public')
                         ->acceptedFileTypes(['application/pdf'])
                         ->maxSize(20480)
                         ->columnSpanFull()
-                        ->visible(fn ($record): bool => $record?->key === self::CATALOG_PDF_KEY),
+                        ->visible(fn($record): bool => $record?->key === self::CATALOG_PDF_KEY),
 
                     Toggle::make('maintenance_mode')
-                        ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'Mode Pemeliharaan (Maintenance)')
+                        ->label(fn(?Setting $record): string => $record instanceof Setting ? $record->label : 'Mode Pemeliharaan (Maintenance)')
                         ->helperText('Jika diaktifkan, seluruh halaman publik dikunci dan menampilkan halaman pemeliharaan (503). Panel admin tetap dapat diakses untuk menonaktifkan kembali.')
                         ->columnSpanFull()
-                        ->visible(fn ($record): bool => $record?->key === self::MAINTENANCE_MODE_KEY),
+                        ->visible(fn($record): bool => $record?->key === self::MAINTENANCE_MODE_KEY),
 
                     TextInput::make('setting_value')
-                        ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'Nilai Pengaturan')
-                        ->type(fn ($record): string => match ($record?->key) {
+                        ->label(fn(?Setting $record): string => $record instanceof Setting ? $record->label : 'Nilai Pengaturan')
+                        ->type(fn($record): string => match ($record?->key) {
                             'contact_email' => 'email',
                             'maps_embed_url', 'social_facebook', 'social_instagram', 'social_linkedin', 'social_tiktok' => 'url',
                             'contact_whatsapp' => 'tel',
                             default => 'text',
                         })
-                        ->helperText(fn ($record): ?string => match ($record?->key) {
+                        ->helperText(fn($record): ?string => match ($record?->key) {
                             'contact_whatsapp' => 'Nomor utama untuk floating chat dan tombol WhatsApp. Otomatis disinkronkan dengan kontak pertama pada Daftar Kontak WhatsApp Resmi. Kosongkan untuk menghapus kontak utama.',
                             default => null,
                         })
                         ->columnSpanFull()
-                        ->visible(fn ($record): bool => in_array($record?->key, self::SIMPLE_KEYS, true)),
+                        ->visible(fn($record): bool => in_array($record?->key, self::SIMPLE_KEYS, true)),
                 ]),
         ]);
     }
