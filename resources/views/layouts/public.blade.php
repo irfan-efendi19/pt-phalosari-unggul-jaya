@@ -75,13 +75,19 @@
     {{-- Top Compliance & Brand Strip inspired by PIN POST header --}}
     <div class="border-b border-brand-bright/20 bg-gradient-to-r from-[#104E7C] via-[#1A71AD] to-[#2B8BCB] text-white">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6 lg:px-8">
-            <div class="flex items-center gap-2.5 overflow-hidden">
+            <div class="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden">
                 <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-highlight backdrop-blur-xs">
                     <i class="fa-solid fa-circle-check text-emerald-300"></i>
                     HALAL · ISO 9001 · NKV
                 </span>
                 @if(!empty($siteSettings['announcement_banner']))
-                    <span class="hidden truncate text-sky-50 lg:inline">{{ $siteSettings['announcement_banner'] }}</span>
+                    <span class="hidden min-w-0 truncate text-sky-50 lg:inline">{{ $siteSettings['announcement_banner'] }}</span>
+                    <div class="puj-marquee relative min-w-0 flex-1 overflow-hidden lg:hidden" aria-label="Pengumuman">
+                        <div class="puj-marquee-track flex w-max items-center whitespace-nowrap text-sky-50">
+                            <span class="pr-10">{{ $siteSettings['announcement_banner'] }}</span>
+                            <span class="pr-10" aria-hidden="true">{{ $siteSettings['announcement_banner'] }}</span>
+                        </div>
+                    </div>
                 @endif
             </div>
             @if($contactEmail !== null)

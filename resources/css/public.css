@@ -85,6 +85,15 @@
     }
 }
 
+@keyframes puj-marquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
 @layer base {
     html {
         scroll-behavior: smooth;
@@ -143,6 +152,21 @@
 }
 
 @layer components {
+    /* Mobile announcement ticker in the top compliance strip */
+    .puj-marquee {
+        mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 14px), transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 14px), transparent);
+    }
+
+    .puj-marquee-track {
+        animation: puj-marquee 20s linear infinite;
+        will-change: transform;
+    }
+
+    .puj-marquee:hover .puj-marquee-track {
+        animation-play-state: paused;
+    }
+
     /* PIN POST Signature Highlight Heading Block (e.g., "Jaminan Mutu", "Kontak Resmi") */
     .puj-highlight-block {
         @apply inline-block rounded-lg bg-highlight px-3.5 py-1 font-extrabold tracking-tight text-ink shadow-[0_3px_10px_rgba(255,225,27,0.28)];
