@@ -8,10 +8,13 @@ use App\Models\Setting;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 class EditSetting extends EditRecord
 {
     protected static string $resource = SettingResource::class;
+
+    protected ?string $previousCatalogFile = null;
 
     protected function getHeaderActions(): array
     {
@@ -34,6 +37,8 @@ class EditSetting extends EditRecord
                 ->all();
         } elseif ($key === SettingForm::ADDRESS_KEY) {
             $data['setting_textarea'] = $value;
+        } elseif ($key === SettingForm::CATALOG_PDF_KEY) {
+            $data['catalog_file'] = filled($value) ? $value : null;
         } elseif (in_array($key, SettingForm::SIMPLE_KEYS, true)) {
             $data['setting_value'] = $value;
         }
@@ -57,6 +62,10 @@ class EditSetting extends EditRecord
         } elseif ($key === SettingForm::ADDRESS_KEY) {
             $data['value'] = $data['setting_textarea'] ?? $data['value'] ?? '';
             unset($data['setting_textarea']);
+        } elseif ($key === SettingForm::CATALOG_PDF_KEY) {
+            $this->previousCatalogFile = $this->getRecord()->value;
+            $data['value'] = $data['catalog_file'] ?? null;
+            unset($data['catalog_file']);
         } elseif (in_array($key, SettingForm::SIMPLE_KEYS, true)) {
             $data['value'] = $data['setting_value'] ?? $data['value'] ?? '';
             unset($data['setting_value']);
@@ -74,6 +83,17 @@ class EditSetting extends EditRecord
                 Setting::query()
                     ->where('key', 'contact_whatsapp')
                     ->update(['value' => $firstContact['digits']]);
+            }
+
+            Cache::forget('site_settings_map');
+        }
+
+        if ($this->getRecord()->key === SettingForm::CATALOG_PDF_KEY) {
+            $previous = ltrim((string) $this->previousCatalogFile, '/');
+            $current = ltrim((string) $this->getRecord()->value, '/');
+
+            if ($previous !== '' && $previous !== $current) {
+                Storage::disk('public')->delete($previous);
             }
 
             Cache::forget('site_settings_map');

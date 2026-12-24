@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Settings\Tables;
 
+use App\Filament\Resources\Settings\Schemas\SettingForm;
+use App\Models\Setting;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -30,6 +32,9 @@ class SettingsTable
                     ->weight('bold'),
                 TextColumn::make('value')
                     ->label('Nilai')
+                    ->state(fn (Setting $record): string => $record->key === SettingForm::CATALOG_PDF_KEY
+                        ? (filled($record->value) ? 'File PDF terunggah' : 'Belum diunggah (katalog otomatis)')
+                        : (string) $record->value)
                     ->limit(60)
                     ->wrap(),
             ])

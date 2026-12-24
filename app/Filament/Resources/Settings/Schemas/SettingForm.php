@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Settings\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -14,6 +15,8 @@ class SettingForm
     public const WHATSAPP_CONTACTS_KEY = 'contact_whatsapp_contacts';
 
     public const ADDRESS_KEY = 'contact_address';
+
+    public const CATALOG_PDF_KEY = 'catalog_pdf';
 
     /**
      * Setting keys that are edited with a simple single-line input.
@@ -34,6 +37,7 @@ class SettingForm
     {
         return $key === self::WHATSAPP_CONTACTS_KEY
             || $key === self::ADDRESS_KEY
+            || $key === self::CATALOG_PDF_KEY
             || in_array($key, self::SIMPLE_KEYS, true);
     }
 
@@ -94,6 +98,17 @@ class SettingForm
                         ->rows(4)
                         ->columnSpanFull()
                         ->visible(fn ($record): bool => $record?->key === self::ADDRESS_KEY),
+
+                    FileUpload::make('catalog_file')
+                        ->label(fn ($record): string => $record?->label ?? 'File Katalog PDF')
+                        ->helperText('Unggah file PDF katalog produk. Kosongkan untuk memakai katalog PDF otomatis dari data produk.')
+                        ->disk('public')
+                        ->directory('catalogs')
+                        ->visibility('public')
+                        ->acceptedFileTypes(['application/pdf'])
+                        ->maxSize(20480)
+                        ->columnSpanFull()
+                        ->visible(fn ($record): bool => $record?->key === self::CATALOG_PDF_KEY),
 
                     TextInput::make('setting_value')
                         ->label(fn ($record): string => $record?->label ?? 'Nilai Pengaturan')

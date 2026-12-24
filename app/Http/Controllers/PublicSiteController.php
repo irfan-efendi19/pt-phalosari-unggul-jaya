@@ -21,6 +21,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class PublicSiteController extends Controller
@@ -154,7 +156,7 @@ class PublicSiteController extends Controller
         ]);
     }
 
-    public function downloadCatalog(Request $request, SimplePdfBuilder $pdfBuilder): Response
+    public function downloadCatalog(Request $request, SimplePdfBuilder $pdfBuilder): Response|BinaryFileResponse
     {
         $validated = $request->validate([
             'name' => ['nullable', 'string', 'max:120'],
@@ -169,12 +171,29 @@ class PublicSiteController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
+        $settings = Setting::allCached();
+        $catalogFile = ltrim((string) ($settings['catalog_pdf'] ?? ''), '/');
+
+        if ($catalogFile !== '') {
+            if (str_starts_with($catalogFile, 'storage/')) {
+                $catalogFile = substr($catalogFile, strlen('storage/'));
+            }
+
+            $disk = Storage::disk('public');
+
+            if ($disk->exists($catalogFile)) {
+                return response()->download($disk->path($catalogFile), 'Katalog-Produk-PT-Phalosari-Unggul-Jaya.pdf', [
+                    'Content-Type' => 'application/pdf',
+                    'Cache-Control' => 'no-store, no-cache, must-revalidate',
+                ]);
+            }
+        }
+
         $categories = ProductCategory::query()
             ->active()
             ->with(['products' => fn ($q) => $q->published()])
             ->get();
 
-        $settings = Setting::allCached();
         $pages = [];
 
         // Cover & summary page
