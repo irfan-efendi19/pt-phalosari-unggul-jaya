@@ -81,7 +81,7 @@ class SettingForm
                         ->visible(fn ($record): bool => ! self::isCustomKey($record?->key)),
 
                     Repeater::make('whatsapp_contacts')
-                        ->label(fn ($record): string => $record?->label ?? 'Daftar Kontak WhatsApp Resmi')
+                        ->label(fn ($record): string => $record->label ?? 'Daftar Kontak WhatsApp Resmi')
                         ->helperText('Label dan nomor tampil di footer & halaman Kontak. Kontak pertama menjadi nomor utama WhatsApp untuk floating chat dan tombol chat. Jika daftar kosong, seluruh kontak WhatsApp disembunyikan.')
                         ->schema([
                             TextInput::make('label')

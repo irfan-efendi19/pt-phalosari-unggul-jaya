@@ -122,8 +122,8 @@ class EditSetting extends EditRecord
             Cache::forget('site_settings_map');
         }
 
-        if ($this->getRecord()->key === 'contact_whatsapp') {
-            $number = Setting::contactLines('WhatsApp: '.($this->getRecord()->value ?? ''))[0]['phone'] ?? '';
+        if ($record->key === 'contact_whatsapp') {
+            $number = Setting::contactLines('WhatsApp: '.($record->value ?? ''))[0]['phone'] ?? '';
 
             $contactsSetting = Setting::query()
                 ->where('key', SettingForm::WHATSAPP_CONTACTS_KEY)
@@ -141,7 +141,7 @@ class EditSetting extends EditRecord
                             ->implode("\n"),
                     ]);
 
-                    $this->getRecord()->update(['value' => $contacts[0]['digits'] ?? '']);
+                    $record->update(['value' => $contacts[0]['digits'] ?? '']);
                 }
             } else {
                 if ($contacts === []) {
@@ -152,7 +152,7 @@ class EditSetting extends EditRecord
 
                 $contactsSetting?->update([
                     'value' => collect($contacts)
-                        ->map(fn (array $contact): string => $contact['label'].': '.$contact['phone'])
+                        ->map(fn (array $contact): string => ($contact['label'] ?? 'WhatsApp').': '.$contact['phone'])
                         ->implode("\n"),
                 ]);
             }
