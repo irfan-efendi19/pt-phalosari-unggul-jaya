@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Concerns\LogsAdminActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property int $id
@@ -118,6 +119,31 @@ class Setting extends Model
             return $all[$key] ?? $default;
         } catch (\Throwable) {
             return $default;
+        }
+    }
+
+    /**
+     * Determine whether an uploaded catalog PDF is available for public download.
+     *
+     * @param  array<string, string|null>|null  $settings
+     */
+    public static function hasCatalogPdf(?array $settings = null): bool
+    {
+        try {
+            $settings ??= static::allCached();
+            $file = ltrim((string) ($settings['catalog_pdf'] ?? ''), '/');
+
+            if ($file === '') {
+                return false;
+            }
+
+            if (str_starts_with($file, 'storage/')) {
+                $file = substr($file, strlen('storage/'));
+            }
+
+            return Storage::disk('public')->exists($file);
+        } catch (\Throwable) {
+            return false;
         }
     }
 }

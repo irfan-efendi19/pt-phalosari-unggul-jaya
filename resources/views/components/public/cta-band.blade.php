@@ -26,12 +26,14 @@
                 <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
                 <span>Minta Penawaran Harga</span>
             </a>
-            <button type="button"
-                    @click="catalogModal = true"
-                    class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition duration-200 hover:-translate-y-0.5 hover:bg-white/20">
-                <i class="fa-regular fa-file-pdf text-highlight"></i>
-                <span>Unduh Katalog PDF</span>
-            </button>
+            @if(\App\Models\Setting::hasCatalogPdf($settings ?? null))
+                <button type="button"
+                        @click="catalogModal = true"
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition duration-200 hover:-translate-y-0.5 hover:bg-white/20">
+                    <i class="fa-regular fa-file-pdf text-highlight"></i>
+                    <span>Unduh Katalog PDF</span>
+                </button>
+            @endif
         </div>
     </div>
 </section>

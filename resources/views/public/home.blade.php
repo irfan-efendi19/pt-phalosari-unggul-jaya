@@ -46,12 +46,14 @@
                             <span class="puj-action-pill-icon"><i class="fa-solid fa-box-open"></i></span>
                             <span>Jelajahi {{ $categories->sum('products_count') }} SKU Produk</span>
                         </a>
-                        <button type="button"
-                                @click="catalogModal = true"
-                                class="inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2.5 text-xs font-extrabold text-brand underline decoration-brand/35 underline-offset-4 transition hover:text-brand-dark hover:decoration-brand sm:text-sm">
-                            <i class="fa-regular fa-file-pdf text-crimson"></i>
-                            <span>Unduh Katalog PDF</span>
-                        </button>
+                        @if(\App\Models\Setting::hasCatalogPdf($settings))
+                            <button type="button"
+                                    @click="catalogModal = true"
+                                    class="inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2.5 text-xs font-extrabold text-brand underline decoration-brand/35 underline-offset-4 transition hover:text-brand-dark hover:decoration-brand sm:text-sm">
+                                <i class="fa-regular fa-file-pdf text-crimson"></i>
+                                <span>Unduh Katalog PDF</span>
+                            </button>
+                        @endif
                     </div>
 
                     {{-- Compact PIN POST Trust & Quick Contact Strip --}}

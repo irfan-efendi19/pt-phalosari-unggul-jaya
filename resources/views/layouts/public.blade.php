@@ -10,6 +10,7 @@
     }
     $navCategories = \App\Models\ProductCategory::query()->active()->get();
     $footerLocations = \App\Models\Setting::addressLines($siteSettings['contact_address'] ?? "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
+    $hasCatalogPdf = \App\Models\Setting::hasCatalogPdf($siteSettings);
     $waDefaultText = trim($__env->yieldContent('wa_message', 'Halo Tim Customer Service PT. Phalosari Unggul Jaya, kami ingin berkonsultasi mengenai pasokan produk daging ayam.'));
     $jakartaNow = now('Asia/Jakarta');
     $isSalesOnline = $jakartaNow->dayOfWeekIso >= 1
@@ -153,12 +154,14 @@
             </nav>
 
             <div class="flex shrink-0 items-center gap-2">
-                <button type="button"
-                        @click="catalogModal = true"
-                        class="hidden items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-2 text-xs font-bold text-ink transition hover:-translate-y-0.5 hover:border-brand-bright hover:text-brand xl:inline-flex">
-                    <i class="fa-regular fa-file-pdf text-crimson"></i>
-                    <span>Katalog PDF</span>
-                </button>
+                @if($hasCatalogPdf)
+                    <button type="button"
+                            @click="catalogModal = true"
+                            class="hidden items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-2 text-xs font-bold text-ink transition hover:-translate-y-0.5 hover:border-brand-bright hover:text-brand xl:inline-flex">
+                        <i class="fa-regular fa-file-pdf text-crimson"></i>
+                        <span>Katalog PDF</span>
+                    </button>
+                @endif
                 <a href="{{ route('contact') }}#form-penawaran"
                    class="puj-action-pill puj-action-pill-solid hidden !px-3.5 !py-2 sm:inline-flex">
                     <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
@@ -221,11 +224,13 @@
                     <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
                     <span>Minta Penawaran Harga</span>
                 </a>
-                <button type="button" @click="mobileMenu = false; catalogModal = true"
-                        class="flex w-full items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2.5 text-sm font-bold text-ink transition hover:border-brand-bright hover:text-brand">
-                    <i class="fa-regular fa-file-pdf text-crimson"></i>
-                    <span>Unduh Katalog Produk PDF</span>
-                </button>
+                @if($hasCatalogPdf)
+                    <button type="button" @click="mobileMenu = false; catalogModal = true"
+                            class="flex w-full items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2.5 text-sm font-bold text-ink transition hover:border-brand-bright hover:text-brand">
+                        <i class="fa-regular fa-file-pdf text-crimson"></i>
+                        <span>Unduh Katalog Produk PDF</span>
+                    </button>
+                @endif
                 <div class="grid grid-cols-2 gap-2.5">
                     <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener"
                        class="inline-flex items-center justify-center gap-2 rounded-full bg-verified-soft px-3 py-2 text-xs font-bold text-verified transition hover:bg-verified hover:text-white">
@@ -314,10 +319,12 @@
                             </li>
                         @endforeach
                     </ul>
-                    <button type="button" @click="catalogModal = true" class="mt-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/25">
-                        <i class="fa-regular fa-file-pdf text-highlight"></i>
-                        <span>Unduh Katalog PDF</span>
-                    </button>
+                    @if($hasCatalogPdf)
+                        <button type="button" @click="catalogModal = true" class="mt-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/25">
+                            <i class="fa-regular fa-file-pdf text-highlight"></i>
+                            <span>Unduh Katalog PDF</span>
+                        </button>
+                    @endif
                 </div>
 
                 <div class="lg:col-span-3">
@@ -392,6 +399,7 @@
     </a>
 
     {{-- Modal Unduh Katalog PDF (PRD F-06) --}}
+    @if($hasCatalogPdf)
     <div x-show="catalogModal"
          x-cloak
          x-transition.opacity.duration.200ms
@@ -459,5 +467,6 @@
             </div>
         </div>
     </div>
+    @endif
 </body>
 </html>

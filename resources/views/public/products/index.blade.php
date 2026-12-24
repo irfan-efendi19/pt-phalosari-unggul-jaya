@@ -22,10 +22,12 @@
                         {{ $selectedCategory ? $selectedCategory->description : 'Pilih kategori, kondisi penyimpanan, atau cari SKU untuk meninjau spesifikasi berat per unit, kemasan, dan standar rantai dingin kami.' }}
                     </p>
                 </div>
-                <button type="button" @click="catalogModal = true" class="puj-action-pill shrink-0 self-start md:self-auto">
-                    <span class="puj-action-pill-icon"><i class="fa-regular fa-file-pdf"></i></span>
-                    <span>Unduh Katalog PDF</span>
-                </button>
+                @if(\App\Models\Setting::hasCatalogPdf($settings))
+                    <button type="button" @click="catalogModal = true" class="puj-action-pill shrink-0 self-start md:self-auto">
+                        <span class="puj-action-pill-icon"><i class="fa-regular fa-file-pdf"></i></span>
+                        <span>Unduh Katalog PDF</span>
+                    </button>
+                @endif
             </div>
 
             {{-- Frosted Filter & Search Bar --}}
