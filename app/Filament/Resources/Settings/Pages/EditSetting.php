@@ -27,7 +27,7 @@ class EditSetting extends EditRecord
     protected function mutateFormDataBeforeFill(array $data): array
     {
         $record = $this->getRecord();
-        if (! $record instanceof Setting) {
+        if (!$record instanceof Setting) {
             return $data;
         }
 
@@ -36,7 +36,7 @@ class EditSetting extends EditRecord
 
         if ($key === SettingForm::WHATSAPP_CONTACTS_KEY) {
             $data['whatsapp_contacts'] = collect(Setting::contactLines($value))
-                ->map(fn (array $contact): array => [
+                ->map(fn(array $contact): array => [
                     'label' => $contact['label'],
                     'phone' => $contact['phone'],
                 ])
@@ -57,7 +57,7 @@ class EditSetting extends EditRecord
     protected function mutateFormDataBeforeSave(array $data): array
     {
         $record = $this->getRecord();
-        if (! $record instanceof Setting) {
+        if (!$record instanceof Setting) {
             return $data;
         }
 
@@ -67,12 +67,12 @@ class EditSetting extends EditRecord
             $rows = is_array($data['whatsapp_contacts'] ?? null) ? $data['whatsapp_contacts'] : [];
 
             $contacts = collect($rows)
-                ->filter(fn ($row): bool => is_array($row) && filled($row['label'] ?? null) && filled($row['phone'] ?? null))
-                ->map(fn (array $row): string => trim((string) $row['label']).': '.trim((string) $row['phone']))
+                ->filter(fn($row): bool => is_array($row) && filled($row['label'] ?? null) && filled($row['phone'] ?? null))
+                ->map(fn(array $row): string => trim((string) $row['label']) . ': ' . trim((string) $row['phone']))
                 ->implode("\n");
 
             $data['value'] = collect(Setting::contactLines($contacts))
-                ->map(fn (array $contact): string => $contact['label'].': '.$contact['phone'])
+                ->map(fn(array $contact): string => $contact['label'] . ': ' . $contact['phone'])
                 ->implode("\n");
 
             unset($data['whatsapp_contacts']);
@@ -84,15 +84,15 @@ class EditSetting extends EditRecord
             $data['value'] = $data['catalog_file'] ?? null;
             unset($data['catalog_file']);
         } elseif ($key === SettingForm::MAINTENANCE_MODE_KEY) {
-            $data['value'] = ! empty($data['maintenance_mode']) ? '1' : '0';
+            $data['value'] = !empty($data['maintenance_mode']) ? '1' : '0';
             unset($data['maintenance_mode']);
         } elseif ($key === 'contact_whatsapp') {
             $digits = preg_replace('/\D+/', '', (string) ($data['setting_value'] ?? $data['value'] ?? '')) ?? '';
 
             if (str_starts_with($digits, '0')) {
-                $digits = '62'.substr($digits, 1);
+                $digits = '62' . substr($digits, 1);
             } elseif (str_starts_with($digits, '8')) {
-                $digits = '62'.$digits;
+                $digits = '62' . $digits;
             }
 
             $data['value'] = $digits;
@@ -108,7 +108,7 @@ class EditSetting extends EditRecord
     protected function afterSave(): void
     {
         $record = $this->getRecord();
-        if (! $record instanceof Setting) {
+        if (!$record instanceof Setting) {
             return;
         }
 
@@ -123,7 +123,7 @@ class EditSetting extends EditRecord
         }
 
         if ($this->getRecord()->key === 'contact_whatsapp') {
-            $number = Setting::contactLines('WhatsApp: '.($this->getRecord()->value ?? ''))[0]['phone'] ?? '';
+            $number = Setting::contactLines('WhatsApp: ' . ($this->getRecord()->value ?? ''))[0]['phone'] ?? '';
 
             $contactsSetting = Setting::query()
                 ->where('key', SettingForm::WHATSAPP_CONTACTS_KEY)
@@ -137,7 +137,7 @@ class EditSetting extends EditRecord
 
                     $contactsSetting->update([
                         'value' => collect($contacts)
-                            ->map(fn (array $contact): string => $contact['label'].': '.$contact['phone'])
+                            ->map(fn(array $contact): string => $contact['label'] . ': ' . $contact['phone'])
                             ->implode("\n"),
                     ]);
 
@@ -152,7 +152,7 @@ class EditSetting extends EditRecord
 
                 $contactsSetting?->update([
                     'value' => collect($contacts)
-                        ->map(fn (array $contact): string => $contact['label'].': '.$contact['phone'])
+                        ->map(fn(array $contact): string => $contact['label'] . ': ' . $contact['phone'])
                         ->implode("\n"),
                 ]);
             }
