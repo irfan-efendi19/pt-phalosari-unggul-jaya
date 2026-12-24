@@ -4,11 +4,9 @@
     $contactEmail = filled($siteSettings['contact_email'] ?? null) ? trim((string) $siteSettings['contact_email']) : null;
     $defaultTitle = $siteSettings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya — Supplier Daging Ayam Halal Berkualitas';
     $defaultDesc = $siteSettings['seo_default_description'] ?? 'Supplier daging ayam terpercaya: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.';
-    $waNumber = preg_replace('/\D+/', '', $siteSettings['contact_whatsapp'] ?? '628588888888') ?: '628588888888';
     $footerContacts = \App\Models\Setting::contactLines($siteSettings['contact_whatsapp_contacts'] ?? null);
-    if ($footerContacts === []) {
-        $footerContacts = [['label' => 'WhatsApp Sales', 'phone' => $waNumber, 'digits' => $waNumber]];
-    }
+    $primaryContact = $footerContacts[0] ?? null;
+    $waNumber = $primaryContact['digits'] ?? '';
     $navCategories = \App\Models\ProductCategory::query()->active()->get();
     $footerLocations = \App\Models\Setting::addressLines($siteSettings['contact_address'] ?? "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
     $hasCatalogPdf = \App\Models\Setting::hasCatalogPdf($siteSettings);
@@ -242,12 +240,14 @@
                         <span>Unduh Katalog Produk PDF</span>
                     </button>
                 @endif
-                <div class="grid {{ $contactEmail !== null ? 'grid-cols-2' : 'grid-cols-1' }} gap-2.5">
-                    <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener"
-                       class="inline-flex items-center justify-center gap-2 rounded-full bg-verified-soft px-3 py-2 text-xs font-bold text-verified transition hover:bg-verified hover:text-white">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        <span>WhatsApp</span>
-                    </a>
+                <div class="grid {{ $waNumber !== '' && $contactEmail !== null ? 'grid-cols-2' : 'grid-cols-1' }} gap-2.5">
+                    @if($waNumber !== '')
+                        <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener"
+                           class="inline-flex items-center justify-center gap-2 rounded-full bg-verified-soft px-3 py-2 text-xs font-bold text-verified transition hover:bg-verified hover:text-white">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    @endif
                     @if($contactEmail !== null)
                         <a href="mailto:{{ $contactEmail }}"
                            class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-soft px-3 py-2 text-xs font-bold text-brand transition hover:bg-brand hover:text-white">
@@ -396,27 +396,29 @@
     </footer>
 
     {{-- Floating WhatsApp Pill Button (PRD F-09) --}}
-    <a id="puj-chat-widget"
-       href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode($waDefaultText) }}"
-       target="_blank"
-       rel="noopener"
-       aria-label="Konsultasi Customer Service via WhatsApp"
-       class="puj-chat-widget group fixed bottom-5 right-4 z-40 inline-flex items-center gap-2.5 rounded-full bg-surface/95 p-1.5 shadow-[0_14px_36px_rgba(13,30,45,0.22)] ring-1 ring-hairline backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(26,113,173,0.26)] focus:outline-none sm:right-5 sm:gap-3 sm:pr-4">
-        <span aria-hidden="true" class="absolute -inset-1 -z-10 rounded-full bg-verified/30 opacity-0 blur-lg transition duration-300 group-hover:opacity-100"></span>
-        <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_16px_rgba(34,168,58,0.35)] {{ $isSalesOnline ? 'bg-gradient-to-br from-emerald-500 to-verified' : 'bg-gradient-to-br from-slate-400 to-slate-600' }}">
-            <i class="fa-brands fa-whatsapp text-2xl"></i>
-            <span class="absolute -right-0.5 -top-0.5 flex h-3 w-3">
-                @if($isSalesOnline)
-                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-verified opacity-60"></span>
-                @endif
-                <span class="relative inline-flex h-3 w-3 rounded-full ring-2 ring-white {{ $isSalesOnline ? 'bg-verified' : 'bg-amber-brand' }}"></span>
+    @if($waNumber !== '')
+        <a id="puj-chat-widget"
+           href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode($waDefaultText) }}"
+           target="_blank"
+           rel="noopener"
+           aria-label="Konsultasi Customer Service via WhatsApp"
+           class="puj-chat-widget group fixed bottom-5 right-4 z-40 inline-flex items-center gap-2.5 rounded-full bg-surface/95 p-1.5 shadow-[0_14px_36px_rgba(13,30,45,0.22)] ring-1 ring-hairline backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(26,113,173,0.26)] focus:outline-none sm:right-5 sm:gap-3 sm:pr-4">
+            <span aria-hidden="true" class="absolute -inset-1 -z-10 rounded-full bg-verified/30 opacity-0 blur-lg transition duration-300 group-hover:opacity-100"></span>
+            <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_16px_rgba(34,168,58,0.35)] {{ $isSalesOnline ? 'bg-gradient-to-br from-emerald-500 to-verified' : 'bg-gradient-to-br from-slate-400 to-slate-600' }}">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span class="absolute -right-0.5 -top-0.5 flex h-3 w-3">
+                    @if($isSalesOnline)
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-verified opacity-60"></span>
+                    @endif
+                    <span class="relative inline-flex h-3 w-3 rounded-full ring-2 ring-white {{ $isSalesOnline ? 'bg-verified' : 'bg-amber-brand' }}"></span>
+                </span>
             </span>
-        </span>
-        <span class="hidden flex-col pr-0.5 leading-tight sm:flex">
-            <span class="font-mono text-[9px] font-bold uppercase tracking-[0.14em] {{ $isSalesOnline ? 'text-verified' : 'text-amber-deep' }}">{{ $isSalesOnline ? 'Online' : 'Offline' }}</span>
-            <span class="text-sm font-extrabold text-ink transition group-hover:text-brand">Chat Customer Service</span>
-        </span>
-    </a>
+            <span class="hidden flex-col pr-0.5 leading-tight sm:flex">
+                <span class="font-mono text-[9px] font-bold uppercase tracking-[0.14em] {{ $isSalesOnline ? 'text-verified' : 'text-amber-deep' }}">{{ $isSalesOnline ? 'Online' : 'Offline' }}</span>
+                <span class="text-sm font-extrabold text-ink transition group-hover:text-brand">Chat Customer Service</span>
+            </span>
+        </a>
+    @endif
 
     {{-- Modal Unduh Katalog PDF (PRD F-06) --}}
     @if($hasCatalogPdf)

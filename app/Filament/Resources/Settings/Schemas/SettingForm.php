@@ -79,18 +79,19 @@ class SettingForm
                         ->visible(fn ($record): bool => ! self::isCustomKey($record?->key)),
 
                     Repeater::make('whatsapp_contacts')
-                        ->label('Daftar Kontak WhatsApp Resmi')
+                        ->label(fn ($record): string => $record?->label ?? 'Daftar Kontak WhatsApp Resmi')
+                        ->helperText('Label dan nomor tampil di footer & halaman Kontak. Kontak pertama menjadi nomor utama WhatsApp untuk floating chat dan tombol chat. Jika daftar kosong, seluruh kontak WhatsApp disembunyikan.')
                         ->schema([
                             TextInput::make('label')
-                                ->label('Nama / Label')
-                                ->placeholder('CS PT. Phalosari Unggul Jaya')
-                                ->required(),
+                                ->label('Label (tampil di footer / halaman Kontak)')
+                                ->placeholder('CS PT. Phalosari Unggul Jaya'),
                             TextInput::make('phone')
                                 ->label('Nomor WhatsApp')
-                                ->placeholder('6285-8888-8888')
-                                ->tel()
-                                ->required(),
+                                ->placeholder('62812-3456-7890')
+                                ->helperText('Boleh diawali 08 atau 62; otomatis dinormalisasi ke format 62. Kosongkan nomor untuk menghapus kontak saat disimpan.')
+                                ->tel(),
                         ])
+                        ->itemLabel(fn (array $state): ?string => filled($state['label'] ?? null) ? (string) $state['label'] : null)
                         ->columns(2)
                         ->addActionLabel('Tambah kontak WhatsApp')
                         ->defaultItems(0)
@@ -130,10 +131,9 @@ class SettingForm
                             default => 'text',
                         })
                         ->helperText(fn ($record): ?string => match ($record?->key) {
-                            'contact_whatsapp' => 'Gunakan format 628... tanpa spasi. Nomor ini dipakai untuk tombol chat WhatsApp.',
+                            'contact_whatsapp' => 'Nomor utama untuk floating chat dan tombol WhatsApp. Otomatis disinkronkan dengan kontak pertama pada Daftar Kontak WhatsApp Resmi. Kosongkan untuk menghapus kontak utama.',
                             default => null,
                         })
-                        ->required(fn ($record): bool => $record?->key === 'contact_whatsapp')
                         ->columnSpanFull()
                         ->visible(fn ($record): bool => in_array($record?->key, self::SIMPLE_KEYS, true)),
                 ]),
