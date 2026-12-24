@@ -31,6 +31,7 @@ class SettingForm
         'social_facebook',
         'social_instagram',
         'social_linkedin',
+        'social_tiktok',
     ];
 
     public static function isCustomKey(?string $key): bool
@@ -114,7 +115,7 @@ class SettingForm
                         ->label(fn ($record): string => $record?->label ?? 'Nilai Pengaturan')
                         ->type(fn ($record): string => match ($record?->key) {
                             'contact_email' => 'email',
-                            'maps_embed_url', 'social_facebook', 'social_instagram', 'social_linkedin' => 'url',
+                            'maps_embed_url', 'social_facebook', 'social_instagram', 'social_linkedin', 'social_tiktok' => 'url',
                             'contact_whatsapp' => 'tel',
                             default => 'text',
                         })

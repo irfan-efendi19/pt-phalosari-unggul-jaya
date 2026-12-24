@@ -292,6 +292,11 @@
                                 <i class="fa-brands fa-facebook-f"></i>
                             </a>
                         @endif
+                        @if(!empty($siteSettings['social_tiktok']))
+                            <a href="{{ $siteSettings['social_tiktok'] }}" target="_blank" rel="noopener" aria-label="TikTok" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-ink">
+                                <i class="fa-brands fa-tiktok"></i>
+                            </a>
+                        @endif
                     </div>
                 </div>
 

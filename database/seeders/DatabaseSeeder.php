@@ -1024,6 +1024,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'social_instagram', 'group' => 'social', 'label' => 'URL Instagram', 'type' => 'text', 'value' => 'https://instagram.com/phalosari.official'],
             ['key' => 'social_linkedin', 'group' => 'social', 'label' => 'URL LinkedIn', 'type' => 'text', 'value' => 'https://linkedin.com/company/pt-phalosari-unggul-jaya'],
             ['key' => 'social_facebook', 'group' => 'social', 'label' => 'URL Facebook', 'type' => 'text', 'value' => 'https://facebook.com/phalosariungguljaya'],
+            ['key' => 'social_tiktok', 'group' => 'social', 'label' => 'URL TikTok', 'type' => 'text', 'value' => 'https://www.tiktok.com/@phalosari.official'],
             ['key' => 'seo_default_title', 'group' => 'seo', 'label' => 'Meta Title Default', 'type' => 'text', 'value' => 'PT. Phalosari Unggul Jaya - Rumah Potong Ayam (RPA) Halal, NKV & ISO 9001:2015'],
             ['key' => 'seo_default_description', 'group' => 'seo', 'label' => 'Meta Description Default', 'type' => 'textarea', 'value' => 'Supplier daging ayam terpercaya: karkas utuh, ayam parting, boneless dada & paha, MDM, dan produk sampingan bersertifikat Halal Indonesia, NKV, dan ISO 9001:2015.'],
         ];
