@@ -60,4 +60,34 @@ class JobApplication extends Model
     {
         return $this->belongsTo(JobOpening::class);
     }
+
+    public function whatsappNumber(): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $this->phone) ?? '';
+
+        if ($digits === '') {
+            return null;
+        }
+
+        if (str_starts_with($digits, '0')) {
+            return '62'.substr($digits, 1);
+        }
+
+        if (str_starts_with($digits, '8')) {
+            return '62'.$digits;
+        }
+
+        if (str_starts_with($digits, '62')) {
+            return '62'.ltrim(substr($digits, 2), '0');
+        }
+
+        return $digits;
+    }
+
+    public function whatsappUrl(): ?string
+    {
+        $number = $this->whatsappNumber();
+
+        return $number ? 'https://wa.me/'.$number : null;
+    }
 }

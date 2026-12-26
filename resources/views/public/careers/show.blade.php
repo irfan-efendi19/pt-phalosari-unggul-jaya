@@ -55,7 +55,11 @@
                             <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-soft text-xs text-brand"><i class="fa-solid fa-list-check"></i></span>
                             Kualifikasi &amp; Persyaratan
                         </h2>
-                        <div class="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-muted">{{ $job->requirements }}</div>
+                        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-muted">
+                            @foreach($job->requirements_points as $point)
+                                <li>{{ $point }}</li>
+                            @endforeach
+                        </ul>
                     </div>
 
                     @if($job->benefits)
@@ -64,7 +68,11 @@
                                 <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-verified-soft text-xs text-verified"><i class="fa-solid fa-gift"></i></span>
                                 Fasilitas &amp; Benefit
                             </h2>
-                            <div class="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-muted">{{ $job->benefits }}</div>
+                            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-muted">
+                                @foreach($job->benefits_points as $point)
+                                    <li>{{ $point }}</li>
+                                @endforeach
+                            </ul>
                         </div>
                     @endif
                 </div>

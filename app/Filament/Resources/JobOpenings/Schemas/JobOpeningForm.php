@@ -3,13 +3,13 @@
 namespace App\Filament\Resources\JobOpenings\Schemas;
 
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class JobOpeningForm
 {
@@ -22,14 +22,7 @@ class JobOpeningForm
                     TextInput::make('title')
                         ->label('Posisi / Jabatan')
                         ->required()
-                        ->maxLength(160)
-                        ->live(onBlur: true)
-                        ->afterStateUpdated(fn ($state, callable $set) => filled($state) ? $set('slug', Str::slug((string) $state)) : null),
-                    TextInput::make('slug')
-                        ->label('Slug URL')
-                        ->required()
-                        ->unique(ignoreRecord: true)
-                        ->maxLength(180),
+                        ->maxLength(160),
                     TextInput::make('department')
                         ->label('Departemen')
                         ->required()
@@ -52,23 +45,35 @@ class JobOpeningForm
                         ->placeholder('cth: Minimal 1 tahun di industri pangan'),
                     DatePicker::make('deadline')
                         ->label('Batas Akhir Lamaran'),
-                    TextInput::make('sort_order')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0),
                     Textarea::make('description')
                         ->label('Deskripsi Pekerjaan')
                         ->rows(4)
                         ->required()
                         ->columnSpanFull(),
-                    Textarea::make('requirements')
+                    Repeater::make('requirements_points')
                         ->label('Kualifikasi & Persyaratan')
-                        ->rows(5)
+                        ->helperText('Tambahkan setiap kualifikasi sebagai poin terpisah.')
+                        ->simple(
+                            TextInput::make('point')
+                                ->placeholder('cth: Pendidikan minimal S1 Teknologi Pangan')
+                                ->required(),
+                        )
+                        ->addActionLabel('Tambah poin')
+                        ->reorderable()
+                        ->minItems(1)
                         ->required()
                         ->columnSpanFull(),
-                    Textarea::make('benefits')
+                    Repeater::make('benefits_points')
                         ->label('Fasilitas & Tunjangan')
-                        ->rows(3)
+                        ->helperText('Tambahkan setiap fasilitas atau tunjangan sebagai poin terpisah (opsional).')
+                        ->simple(
+                            TextInput::make('point')
+                                ->placeholder('cth: BPJS Kesehatan & Ketenagakerjaan')
+                                ->required(),
+                        )
+                        ->addActionLabel('Tambah poin')
+                        ->reorderable()
+                        ->defaultItems(0)
                         ->columnSpanFull(),
                     Toggle::make('is_published')
                         ->label('Aktif Dibuka')

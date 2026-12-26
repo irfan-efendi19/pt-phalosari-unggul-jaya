@@ -21,7 +21,14 @@ class JobApplicationsTable
                     ->label('Nama Pelamar')
                     ->searchable()
                     ->weight('bold')
-                    ->description(fn (JobApplication $record): string => $record->email.' · '.$record->phone),
+                    ->description(fn (JobApplication $record): string => $record->email),
+                TextColumn::make('phone')
+                    ->label('WhatsApp / HP')
+                    ->icon('heroicon-o-chat-bubble-left-right')
+                    ->iconColor('success')
+                    ->url(fn (JobApplication $record): ?string => $record->whatsappUrl())
+                    ->openUrlInNewTab()
+                    ->searchable(),
                 TextColumn::make('jobOpening.title')
                     ->label('Lowongan')
                     ->searchable(),
@@ -56,6 +63,12 @@ class JobApplicationsTable
                     ->relationship('jobOpening', 'title'),
             ])
             ->recordActions([
+                Action::make('whatsapp')
+                    ->label('Chat WA')
+                    ->icon('heroicon-o-chat-bubble-left-right')
+                    ->color('success')
+                    ->url(fn (JobApplication $record): ?string => $record->whatsappUrl())
+                    ->openUrlInNewTab(),
                 Action::make('downloadCv')
                     ->label('Unduh CV')
                     ->icon('heroicon-o-arrow-down-tray')
