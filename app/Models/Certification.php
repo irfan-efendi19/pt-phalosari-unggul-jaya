@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use App\Concerns\LogsAdminActivity;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -14,8 +14,8 @@ use Illuminate\Support\Str;
  * @property string $title
  * @property string $issuer
  * @property string $certificate_number
- * @property Carbon|null $issued_at
- * @property Carbon|null $valid_until
+ * @property CarbonInterface|null $issued_at
+ * @property CarbonInterface|null $valid_until
  * @property bool $is_lifetime
  * @property string|null $scope
  * @property string|null $description
@@ -141,9 +141,9 @@ class Certification extends Model
         return 'Aktif';
     }
 
-    private function formatDateId(Carbon $date): string
+    private function formatDateId(CarbonInterface $date): string
     {
-        $localized = $date->copy();
+        $localized = $date->toMutable();
         $localized->locale('id');
 
         return $localized->translatedFormat('d F Y');
