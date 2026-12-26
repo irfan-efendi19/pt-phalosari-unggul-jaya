@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
  * @property string $slug
  * @property string|null $subtitle
  * @property string|null $description
+ * @property array<string, string>|null $subcategory_descriptions
  * @property string|null $image
  * @property string|null $storage_summary
  * @property string|null $weight_range_summary
@@ -33,6 +34,7 @@ class ProductCategory extends Model
         'slug',
         'subtitle',
         'description',
+        'subcategory_descriptions',
         'image',
         'storage_summary',
         'weight_range_summary',
@@ -45,6 +47,7 @@ class ProductCategory extends Model
     protected function casts(): array
     {
         return [
+            'subcategory_descriptions' => 'array',
             'is_active' => 'boolean',
             'sort_order' => 'integer',
         ];

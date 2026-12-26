@@ -67,75 +67,48 @@ class DatabaseSeeder extends Seeder
     {
         $items = [
             [
-                'name' => 'Karkas Broiler',
-                'slug' => 'karkas-broiler',
-                'subtitle' => 'Karkas Ayam Broiler Utuh',
-                'description' => 'Karkas ayam broiler utuh hasil pemotongan yang sudah dibersihkan dari bulu, darah, dan jeroan, serta tanpa kepala dan ceker.',
+                'name' => 'Karkas',
+                'slug' => 'karkas',
+                'subtitle' => 'Karkas Broiler & Ayam Utuh',
+                'description' => 'Karkas ayam broiler utuh yang sudah dibersihkan dari bulu, darah, dan jeroan, tanpa kepala dan ceker, serta ayam broiler utuh dengan kepala, leher, dan ceker masih utuh dan menyatu dengan badan.',
+                'subcategory_descriptions' => [
+                    'Karkas Broiler' => 'Karkas ayam broiler utuh hasil pemotongan yang sudah dibersihkan dari bulu, darah, dan jeroan, serta tanpa kepala dan ceker.',
+                    'Ayam Utuh' => 'Ayam broiler utuh hasil pemotongan, sudah dibersihkan dari bulu, darah, dan jeroan. Kepala, leher, dan ceker masih utuh dan menyatu dengan badan.',
+                ],
                 'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '0,4 Kg – 2,5 Kg ke atas',
                 'sort_order' => 1,
-                'meta_title' => 'Karkas Broiler — PT. Phalosari Unggul Jaya',
-                'meta_description' => 'Karkas ayam broiler utuh hasil pemotongan yang sudah dibersihkan dari bulu, darah, dan jeroan, serta tanpa kepala dan ceker.',
+                'meta_title' => 'Karkas — PT. Phalosari Unggul Jaya',
+                'meta_description' => 'Karkas ayam broiler dan ayam utuh hasil pemotongan yang bersih dan higienis, tersedia dalam berat 0,4 Kg – 2,5 Kg ke atas.',
             ],
             [
-                'name' => 'Ayam Utuh',
-                'slug' => 'ayam-utuh',
-                'subtitle' => 'Kepala, Leher & Ceker Utuh',
-                'description' => 'Ayam broiler utuh hasil pemotongan, sudah dibersihkan dari bulu, darah, dan jeroan. Kepala, leher, dan ceker masih utuh dan menyatu dengan badan.',
+                'name' => 'Boneless',
+                'slug' => 'boneless',
+                'subtitle' => 'Daging Dada, Paha & Ceker Tanpa Tulang',
+                'description' => 'Aneka daging ayam pilihan tanpa tulang: dada dan paha yang padat, empuk, juicy, dan gurih, serta ceker premium yang kenyal dan lembut, diproses higienis.',
+                'subcategory_descriptions' => [
+                    'Boneless Dada' => 'Daging dada ayam pilihan tanpa tulang, padat, dan rendah lemak.',
+                    'Boneless Paha' => 'Daging paha ayam pilihan tanpa tulang, empuk, juicy, dan gurih.',
+                    'Boneless Ceker Premium' => 'Ceker ayam pilihan tanpa tulang, bertekstur kenyal dan lembut, diproses higienis.',
+                ],
                 'image' => null,
                 'storage_summary' => null,
-                'weight_range_summary' => '0,4 Kg – 2,5 Kg ke atas',
+                'weight_range_summary' => '± 1 Kg / kemasan',
                 'sort_order' => 2,
-                'meta_title' => 'Ayam Utuh — PT. Phalosari Unggul Jaya',
-                'meta_description' => 'Ayam broiler utuh hasil pemotongan dengan kepala, leher, dan ceker masih utuh dan menyatu dengan badan.',
+                'meta_title' => 'Boneless — PT. Phalosari Unggul Jaya',
+                'meta_description' => 'Aneka daging ayam pilihan tanpa tulang: dada, paha, dan ceker premium dalam kemasan ± 1 Kg.',
             ],
             [
-                'name' => 'Boneless Dada',
-                'slug' => 'boneless-dada',
-                'subtitle' => 'Daging Dada Tanpa Tulang',
-                'description' => 'Daging dada ayam pilihan tanpa tulang, padat, dan rendah lemak.',
-                'image' => null,
-                'storage_summary' => null,
-                'weight_range_summary' => '± 1 Kg / kemasan',
-                'sort_order' => 3,
-                'meta_title' => 'Boneless Dada — PT. Phalosari Unggul Jaya',
-                'meta_description' => 'Daging dada ayam pilihan tanpa tulang, padat, dan rendah lemak dalam kemasan ± 1 Kg.',
-            ],
-            [
-                'name' => 'Boneless Paha',
-                'slug' => 'boneless-paha',
-                'subtitle' => 'Daging Paha Tanpa Tulang',
-                'description' => 'Daging paha ayam pilihan tanpa tulang, empuk, juicy, dan gurih.',
-                'image' => null,
-                'storage_summary' => null,
-                'weight_range_summary' => '± 1 Kg / kemasan',
-                'sort_order' => 4,
-                'meta_title' => 'Boneless Paha — PT. Phalosari Unggul Jaya',
-                'meta_description' => 'Daging paha ayam pilihan tanpa tulang, empuk, juicy, dan gurih dalam kemasan ± 1 Kg.',
-            ],
-            [
-                'name' => 'Boneless Ceker Premium',
-                'slug' => 'boneless-ceker-premium',
-                'subtitle' => 'Ceker Ayam Tanpa Tulang',
-                'description' => 'Ceker ayam pilihan tanpa tulang, bertekstur kenyal dan lembut, diproses higienis.',
-                'image' => null,
-                'storage_summary' => null,
-                'weight_range_summary' => '± 1 Kg / kemasan',
-                'sort_order' => 5,
-                'meta_title' => 'Boneless Ceker Premium — PT. Phalosari Unggul Jaya',
-                'meta_description' => 'Ceker ayam pilihan tanpa tulang, bertekstur kenyal dan lembut, diproses higienis dalam kemasan ± 1 Kg.',
-            ],
-            [
-                'name' => 'Produk Parting',
-                'slug' => 'produk-parting',
+                'name' => 'Parting',
+                'slug' => 'parting',
                 'subtitle' => 'Potongan Karkas Utuh, Paha & Dada',
                 'description' => 'Pilihan potongan karkas utuh (AP 4, AP 10, AP 18, AP 22) serta potongan paha dan dada yang bersih dan higienis.',
                 'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => 'AP 4–22, Paha & Dada',
-                'sort_order' => 6,
-                'meta_title' => 'Produk Parting — PT. Phalosari Unggul Jaya',
+                'sort_order' => 3,
+                'meta_title' => 'Parting — PT. Phalosari Unggul Jaya',
                 'meta_description' => 'Potongan karkas utuh AP 4, AP 10, AP 18, AP 22 serta potongan paha utuh, paha atas, paha bawah, dan dada utuh.',
             ],
             [
@@ -146,20 +119,20 @@ class DatabaseSeeder extends Seeder
                 'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '± 2 Kg / ± 5 Kg',
-                'sort_order' => 7,
+                'sort_order' => 4,
                 'meta_title' => 'MDM (Mechanically Deboned Meat) — PT. Phalosari Unggul Jaya',
                 'meta_description' => 'MDM Diva dan MDM Permata berbentuk pasta daging halus dalam pilihan kemasan ± 2 Kg / ± 5 Kg.',
             ],
             [
-                'name' => 'Produk Sampingan',
-                'slug' => 'produk-sampingan',
+                'name' => 'Sampingan',
+                'slug' => 'sampingan',
                 'subtitle' => 'Jeroan, Ceker, Sayap, Kulit, Lemak & Tunggir',
                 'description' => 'Produk sampingan ayam bersih dan higienis meliputi hati, ampela, jantung, ceker, sayap, kulit, lemak, dan tunggir.',
                 'image' => null,
                 'storage_summary' => null,
                 'weight_range_summary' => '± 1 Kg / kemasan',
-                'sort_order' => 8,
-                'meta_title' => 'Produk Sampingan — PT. Phalosari Unggul Jaya',
+                'sort_order' => 5,
+                'meta_title' => 'Sampingan — PT. Phalosari Unggul Jaya',
                 'meta_description' => 'Hati, ampela, jantung, ceker, sayap, kulit, lemak, dan tunggir ayam bersih dan higienis kemasan ± 1 Kg.',
             ],
         ];
@@ -185,9 +158,9 @@ class DatabaseSeeder extends Seeder
     private function seedProducts(array $categories): void
     {
         $products = [
-            // 1. Karkas Broiler
+            // 1. Karkas — Karkas Broiler
             [
-                'category' => 'karkas-broiler',
+                'category' => 'karkas',
                 'name' => 'SP (Karkas Reguler)',
                 'slug' => 'sp-karkas-reguler',
                 'sku' => 'SP',
@@ -196,13 +169,14 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '0,4 Kg – 2,5 Kg',
                 'packaging' => null,
                 'specifications' => [
+                    'Subkategori' => 'Karkas Broiler',
                     'Kisaran Berat' => '0,4 Kg – 2,5 Kg',
                 ],
                 'thumbnail' => null,
                 'is_featured' => true,
             ],
             [
-                'category' => 'karkas-broiler',
+                'category' => 'karkas',
                 'name' => 'SR (Karkas Premium)',
                 'slug' => 'sr-karkas-premium',
                 'sku' => 'SR',
@@ -211,13 +185,14 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '0,4 Kg – 2,5 Kg',
                 'packaging' => null,
                 'specifications' => [
+                    'Subkategori' => 'Karkas Broiler',
                     'Kisaran Berat' => '0,4 Kg – 2,5 Kg',
                 ],
                 'thumbnail' => null,
                 'is_featured' => false,
             ],
             [
-                'category' => 'karkas-broiler',
+                'category' => 'karkas',
                 'name' => 'SP 2.5 UP (Karkas Reguler)',
                 'slug' => 'sp-25-up-karkas-reguler',
                 'sku' => 'SP 2.5 UP',
@@ -226,15 +201,16 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '2,5 Kg ke atas',
                 'packaging' => null,
                 'specifications' => [
+                    'Subkategori' => 'Karkas Broiler',
                     'Kisaran Berat' => '2,5 Kg ke atas',
                 ],
                 'thumbnail' => null,
                 'is_featured' => false,
             ],
 
-            // 2. Ayam Utuh
+            // 1. Karkas — Ayam Utuh
             [
-                'category' => 'ayam-utuh',
+                'category' => 'karkas',
                 'name' => 'Ayam Utuh',
                 'slug' => 'ayam-utuh',
                 'sku' => null,
@@ -243,15 +219,16 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '0,4 Kg – 2,5 Kg ke atas',
                 'packaging' => null,
                 'specifications' => [
+                    'Subkategori' => 'Ayam Utuh',
                     'Kisaran Berat' => '0,4 Kg – 2,5 Kg ke atas',
                 ],
                 'thumbnail' => null,
                 'is_featured' => true,
             ],
 
-            // 3. Boneless Dada
+            // 3. Produk Boneless — Dada, Paha & Ceker Premium
             [
-                'category' => 'boneless-dada',
+                'category' => 'boneless',
                 'name' => 'Skinless Boneless Breast (SBB SB)',
                 'slug' => 'skinless-boneless-breast-sbb-sb',
                 'sku' => 'SBB SB',
@@ -260,6 +237,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Dada',
                     'Kode' => 'SBB SB',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -267,7 +245,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => true,
             ],
             [
-                'category' => 'boneless-dada',
+                'category' => 'boneless',
                 'name' => 'Skinless Boneless Breast (SBB SK)',
                 'slug' => 'skinless-boneless-breast-sbb-sk',
                 'sku' => 'SBB SK',
@@ -276,6 +254,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Dada',
                     'Kode' => 'SBB SK',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -283,7 +262,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'boneless-dada',
+                'category' => 'boneless',
                 'name' => 'Skin On Boneless Breast',
                 'slug' => 'skin-on-boneless-breast-sobb',
                 'sku' => 'SOBB',
@@ -292,6 +271,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Dada',
                     'Kode' => 'SOBB',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -299,7 +279,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'boneless-dada',
+                'category' => 'boneless',
                 'name' => 'SBB Dice',
                 'slug' => 'sbb-dice',
                 'sku' => 'SBB Dice',
@@ -308,6 +288,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Dada',
                     'Kode' => 'SBB Dice',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -315,7 +296,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'boneless-dada',
+                'category' => 'boneless',
                 'name' => 'SBB Slice',
                 'slug' => 'sbb-slice',
                 'sku' => 'SBB Slice',
@@ -324,6 +305,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Dada',
                     'Kode' => 'SBB Slice',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -331,7 +313,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'boneless-dada',
+                'category' => 'boneless',
                 'name' => 'SBB Fille',
                 'slug' => 'sbb-fille',
                 'sku' => 'SBB Fille',
@@ -340,6 +322,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Dada',
                     'Kode' => 'SBB Fille',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -347,9 +330,9 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
 
-            // 4. Boneless Paha
+            // 3. Produk Boneless — Paha
             [
-                'category' => 'boneless-paha',
+                'category' => 'boneless',
                 'name' => 'Skinless Boneless Leg (SBL SB)',
                 'slug' => 'skinless-boneless-leg-sbl-sb',
                 'sku' => 'SBL SB',
@@ -358,6 +341,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Paha',
                     'Kode' => 'SBL SB',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -365,7 +349,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => true,
             ],
             [
-                'category' => 'boneless-paha',
+                'category' => 'boneless',
                 'name' => 'Skinless Boneless Leg (SBL SK)',
                 'slug' => 'skinless-boneless-leg-sbl-sk',
                 'sku' => 'SBL SK',
@@ -374,6 +358,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Paha',
                     'Kode' => 'SBL SK',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -381,7 +366,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'boneless-paha',
+                'category' => 'boneless',
                 'name' => 'Skin On Boneless Leg',
                 'slug' => 'skin-on-boneless-leg-sobl',
                 'sku' => 'SOBL',
@@ -390,6 +375,7 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Paha',
                     'Kode' => 'SOBL',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
@@ -397,9 +383,9 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
 
-            // 5. Boneless Ceker Premium
+            // 3. Produk Boneless — Ceker Premium
             [
-                'category' => 'boneless-ceker-premium',
+                'category' => 'boneless',
                 'name' => 'Boneless Ceker Premium',
                 'slug' => 'boneless-ceker-premium',
                 'sku' => null,
@@ -408,15 +394,16 @@ class DatabaseSeeder extends Seeder
                 'weight_per_pcs' => '± 1 Kg',
                 'packaging' => '± 1 Kg',
                 'specifications' => [
+                    'Subkategori' => 'Boneless Ceker Premium',
                     'Berat Kemasan' => '± 1 Kg',
                 ],
                 'thumbnail' => null,
                 'is_featured' => false,
             ],
 
-            // 6. Produk Parting — Potongan Karkas Utuh
+            // 4. Produk Parting — Potongan Karkas Utuh
             [
-                'category' => 'produk-parting',
+                'category' => 'parting',
                 'name' => 'AP 4',
                 'slug' => 'ap-4',
                 'sku' => 'AP 4',
@@ -432,7 +419,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => true,
             ],
             [
-                'category' => 'produk-parting',
+                'category' => 'parting',
                 'name' => 'AP 10',
                 'slug' => 'ap-10',
                 'sku' => 'AP 10',
@@ -448,7 +435,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-parting',
+                'category' => 'parting',
                 'name' => 'AP 18',
                 'slug' => 'ap-18',
                 'sku' => 'AP 18',
@@ -464,7 +451,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-parting',
+                'category' => 'parting',
                 'name' => 'AP 22',
                 'slug' => 'ap-22',
                 'sku' => 'AP 22',
@@ -480,9 +467,9 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
 
-            // 6. Produk Parting — Potongan Paha & Dada
+            // 4. Produk Parting — Potongan Paha & Dada
             [
-                'category' => 'produk-parting',
+                'category' => 'parting',
                 'name' => 'Paha Utuh',
                 'slug' => 'paha-utuh',
                 'sku' => null,
@@ -497,7 +484,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-parting',
+                'category' => 'parting',
                 'name' => 'Paha Atas',
                 'slug' => 'paha-atas',
                 'sku' => null,
@@ -512,7 +499,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-parting',
+                'category' => 'parting',
                 'name' => 'Paha Bawah',
                 'slug' => 'paha-bawah',
                 'sku' => null,
@@ -527,7 +514,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-parting',
+                'category' => 'parting',
                 'name' => 'Dada Utuh',
                 'slug' => 'dada-utuh',
                 'sku' => null,
@@ -542,7 +529,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
 
-            // 7. MDM (Mechanically Deboned Meat)
+            // 5. MDM (Mechanically Deboned Meat)
             [
                 'category' => 'mdm',
                 'name' => 'MDM Diva',
@@ -576,9 +563,9 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
 
-            // 8. Produk Sampingan — Hati, Ampela & Jantung
+            // 6. Produk Sampingan — Hati, Ampela & Jantung
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Ampela Bersih',
                 'slug' => 'ampela-bersih',
                 'sku' => null,
@@ -594,7 +581,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Jantung',
                 'slug' => 'jantung',
                 'sku' => null,
@@ -610,7 +597,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'HJA Bersih',
                 'slug' => 'hja-bersih',
                 'sku' => null,
@@ -626,7 +613,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Hati Bersih',
                 'slug' => 'hati-bersih',
                 'sku' => null,
@@ -642,9 +629,9 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
 
-            // 8. Produk Sampingan — Ceker
+            // 6. Produk Sampingan — Ceker
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'CBSB A',
                 'slug' => 'cbsb-a',
                 'sku' => 'CBSB A',
@@ -662,7 +649,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'CBSK A',
                 'slug' => 'cbsk-a',
                 'sku' => 'CBSK A',
@@ -680,7 +667,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'CBTK SB',
                 'slug' => 'cbtk-sb',
                 'sku' => 'CBTK SB',
@@ -698,7 +685,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'CBTK SK',
                 'slug' => 'cbtk-sk',
                 'sku' => 'CBTK SK',
@@ -716,9 +703,9 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
 
-            // 8. Produk Sampingan — Sayap
+            // 6. Produk Sampingan — Sayap
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Sayap SB',
                 'slug' => 'sayap-sb',
                 'sku' => 'Sayap SB',
@@ -735,7 +722,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Sayap SK',
                 'slug' => 'sayap-sk',
                 'sku' => 'Sayap SK',
@@ -752,7 +739,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Sayap SSB',
                 'slug' => 'sayap-ssb',
                 'sku' => 'Sayap SSB',
@@ -769,7 +756,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Stick Wing',
                 'slug' => 'stick-wing',
                 'sku' => 'Stick Wing',
@@ -786,7 +773,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Middle Wing',
                 'slug' => 'middle-wing',
                 'sku' => 'Middle Wing',
@@ -803,9 +790,9 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
 
-            // 8. Produk Sampingan — Kulit, Lemak & Tunggir
+            // 6. Produk Sampingan — Kulit, Lemak & Tunggir
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Kulit',
                 'slug' => 'kulit',
                 'sku' => null,
@@ -821,7 +808,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Lemak',
                 'slug' => 'lemak',
                 'sku' => null,
@@ -837,7 +824,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'category' => 'produk-sampingan',
+                'category' => 'sampingan',
                 'name' => 'Tunggir',
                 'slug' => 'tunggir',
                 'sku' => null,
@@ -958,7 +945,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'social_facebook', 'group' => 'social', 'label' => 'URL Facebook', 'type' => 'text', 'value' => 'https://facebook.com/phalosariungguljaya'],
             ['key' => 'social_tiktok', 'group' => 'social', 'label' => 'URL TikTok', 'type' => 'text', 'value' => 'https://www.tiktok.com/@phalosari.official'],
             ['key' => 'seo_default_title', 'group' => 'seo', 'label' => 'Meta Title Default', 'type' => 'text', 'value' => 'PT. Phalosari Unggul Jaya - Rumah Potong Ayam (RPA) Halal, NKV & ISO 9001:2015'],
-            ['key' => 'seo_default_description', 'group' => 'seo', 'label' => 'Meta Description Default', 'type' => 'textarea', 'value' => 'Supplier daging ayam terpercaya: karkas utuh, ayam parting, boneless dada & paha, MDM, dan produk sampingan bersertifikat Halal Indonesia, NKV, dan ISO 9001:2015.'],
+            ['key' => 'seo_default_description', 'group' => 'seo', 'label' => 'Meta Description Default', 'type' => 'textarea', 'value' => 'Supplier daging ayam terpercaya: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan bersertifikat Halal Indonesia, NKV, dan ISO 9001:2015.'],
         ];
 
         foreach ($settings as $item) {

@@ -67,7 +67,7 @@ test('product catalog filters by category and keyword', function (): void {
         ->assertSee('MDM Diva')
         ->assertSee('MDM Permata');
 
-    $this->get(route('products.index', ['kategori' => 'produk-parting']))
+    $this->get(route('products.index', ['kategori' => 'parting']))
         ->assertOk()
         ->assertSee('Potongan Karkas Utuh')
         ->assertSee('Potongan Paha &amp; Dada', false)

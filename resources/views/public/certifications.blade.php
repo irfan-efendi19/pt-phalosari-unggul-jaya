@@ -18,14 +18,14 @@
                 Kepatuhan Pangan Terverifikasi untuk Audit Vendor Anda
             </h1>
             <p class="mt-4 max-w-3xl text-pretty text-base leading-relaxed text-ink-muted">
-                Setiap produk kami diproses sesuai standar halal, mutu, dan keamanan pangan—diaudit secara berkala untuk memenuhi regulasi Halal Indonesia, NKV Kementerian Pertanian RI, serta ISO 9001:2015.
+                Setiap produk kami diproses sesuai standar halal, mutu, dan keamanan pangan—diaudit secara berkala. Kami Tersertifikasi BPJPH dengan Sistem Jaminan Halal aktif, memastikan proses penyembelihan hingga penanganan produk sesuai syariat Islam. Standar manajemen mutu internasional ISO 9001:2015 menjaga konsistensi alur produksi, dokumentasi, dan peningkatan kualitas berkelanjutan. Nomor sertifikat NKV RPH-U tercantum di deskripsi sebagai bukti pemenuhan higiene, sanitasi, dan biosekuriti fasilitas Rumah Potong Hewan Unggas yang terverifikasi.
             </p>
 
             <div class="mt-8 grid gap-3 sm:grid-cols-3">
                 @foreach([
-                    ['images/sertifikat/halal.png', 'Halal Indonesia', 'Label halal nasional'],
+                    ['images/sertifikat/halal.png', 'Halal Indonesia', 'Tersertifikasi BPJPH dengan Sistem Jaminan Halal aktif, memastikan proses penyembelihan hingga penanganan produk sesuai syariat Islam. No. ID35320000001170220, Lembaga: BPJPH Kementerian Agama RI'],
                     ['images/sertifikat/nkv.png', 'NKV RPH-U', '3517150-023 & 3517150-010'],
-                    ['images/sertifikat/iso.png', 'ISO 9001:2015', 'Sistem manajemen mutu internasional'],
+                    ['images/sertifikat/iso.png', 'ISO 9001:2015', 'Standar manajemen mutu internasional yang menjaga konsistensi alur produksi, dokumentasi, dan peningkatan kualitas berkelanjutan. No. -, Lembaga: Lembaga Sertifikasi Internasional Terakreditasi'],
                 ] as [$logo, $title, $desc])
                     <div class="flex items-start gap-3 rounded-2xl border border-white/80 bg-white/75 p-4 shadow-xs backdrop-blur-sm">
                         <span class="flex h-12 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 ring-1 ring-hairline">

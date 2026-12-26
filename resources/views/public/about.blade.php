@@ -120,7 +120,7 @@
                             <th class="px-6 py-3.5 font-mono">No</th>
                             <th class="px-6 py-3.5">Fasilitas</th>
                             <th class="px-6 py-3.5">Keterangan</th>
-                            <th class="px-6 py-3.5 text-right">Standar / Kapasitas</th>
+
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-hairline">
@@ -129,7 +129,6 @@
                                 <td class="px-6 py-3.5 font-mono text-xs font-bold text-brand">{{ $facility['number'] }}</td>
                                 <td class="px-6 py-3.5 font-bold text-ink">{{ $facility['name'] }}</td>
                                 <td class="px-6 py-3.5 text-ink-muted">{{ $facility['description'] }}</td>
-                                <td class="px-6 py-3.5 text-right font-mono text-xs font-bold text-ink">{{ $facility['metric'] }}</td>
                             </tr>
                         @endforeach
                     </tbody>

@@ -5,6 +5,7 @@ namespace App\Filament\Widgets;
 use App\Models\CatalogDownload;
 use App\Models\JobApplication;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\QuoteRequest;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
@@ -32,7 +33,7 @@ class RpaStatsOverview extends StatsOverviewWidget
                 ->icon(Heroicon::OutlinedArrowTrendingUp)
                 ->color('success'),
             Stat::make('Produk Terpublikasi', (string) $publishedProducts)
-                ->description('8 kategori produk sesuai katalog')
+                ->description(ProductCategory::query()->where('is_active', true)->count().' kategori produk sesuai katalog')
                 ->descriptionIcon(Heroicon::OutlinedCube)
                 ->icon(Heroicon::OutlinedCube)
                 ->color('primary'),

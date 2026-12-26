@@ -4,23 +4,29 @@
 @section('meta_description', $settings['seo_default_description'] ?? 'Pemasok daging ayam terstandarisasi: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.')
 
 @section('content')
-    {{-- Asymmetric Editorial Studio Hero (PUJ Logo + PIN POST Visual Language) --}}
-    <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-br from-[#EAF6FE] via-[#D5ECFB] to-[#A9D9F7]/55">
+    {{-- Asymmetric Editorial Studio Hero (PUJ Brand + Multi-Stage RPA Showcase) --}}
+    <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-br from-[#F2F9FE] via-[#DCF0FC] to-[#B5DEF8]/70">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div class="puj-dot-grid puj-mask-fade-center absolute inset-0 opacity-50"></div>
-            <div class="puj-hero-blob absolute -left-24 -top-16 h-80 w-80 rounded-full bg-brand-bright/20 blur-3xl"></div>
-            <div class="puj-hero-blob-alt absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-highlight/20 blur-3xl"></div>
+            <div class="puj-dot-grid puj-mask-fade-center absolute inset-0 opacity-45"></div>
+            <div class="puj-hero-blob absolute -left-24 -top-20 h-80 w-80 rounded-full bg-brand-bright/20 blur-3xl"></div>
+            <div class="puj-hero-blob-alt absolute bottom-0 right-[12%] h-72 w-72 rounded-full bg-highlight/20 blur-3xl"></div>
+            <div class="absolute right-0 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-white/55 blur-3xl"></div>
         </div>
 
-        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
-            <div class="grid items-center gap-7 lg:grid-cols-12 lg:gap-10">
-                {{-- Left Column: Brand Headline & CTA --}}
-                <div class="lg:col-span-7">
-                    <h1 class="text-balance text-[clamp(1.75rem,8.2vw,2rem)] font-extrabold uppercase leading-[1.08] tracking-tight text-brand-dark sm:text-4xl lg:text-[3.1rem]" data-aos="fade-up" data-aos-delay="80">
+        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+                {{-- Left Column: Eyebrow, Brand Headline, CTAs & Official Trust Proof --}}
+                <div class="lg:col-span-6">
+                    <div class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/90 bg-white/85 px-3 py-1.5 text-[11px] font-bold text-brand-dark shadow-[0_6px_18px_rgba(16,78,124,0.08)] backdrop-blur-sm">
+                        <span class="puj-status-dot h-2 w-2 shrink-0 rounded-full bg-verified"></span>
+                        <span class="truncate font-mono text-[10px] uppercase tracking-[0.12em] sm:text-[11px]">RPA Modern · Jombang · Sejak 2008</span>
+                    </div>
+
+                    <h1 class="mt-4 text-balance text-[clamp(2rem,8.5vw,2.6rem)] font-extrabold uppercase leading-[1.06] tracking-[-0.03em] text-brand-dark sm:mt-5 sm:text-5xl lg:text-[3.15rem] xl:text-[3.4rem]">
                         <span class="block">Supplier Daging</span>
-                        <span class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-2">
+                        <span class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2">
                             <span>Ayam</span>
-                            <span class="puj-flip-stage inline-grid place-items-center rounded-xl bg-highlight px-3.5 py-0.5 text-ink" role="text" aria-label="Sehat, Higienis, Halal">
+                            <span class="puj-flip-stage inline-grid place-items-center rounded-xl bg-highlight px-3.5 py-0.5 text-ink sm:rounded-2xl sm:px-4" role="text" aria-label="Sehat, Higienis, Halal">
                                 <span class="puj-flip-word" aria-hidden="true">Sehat</span>
                                 <span class="puj-flip-word" aria-hidden="true">Higienis</span>
                                 <span class="puj-flip-word" aria-hidden="true">Halal</span>
@@ -28,12 +34,12 @@
                         </span>
                     </h1>
 
-                    <p class="mt-4 max-w-2xl text-pretty text-sm font-medium leading-relaxed text-ink-muted sm:mt-5 sm:text-base" data-aos="fade-up" data-aos-delay="160">
+                    <p class="mt-4 max-w-xl text-pretty text-[15px] font-medium leading-relaxed text-ink-muted sm:mt-5 sm:text-base lg:text-[17px]">
                         {{ $settings['hero_subtitle'] ?? 'Dari karkas utuh, ayam parting presisi, boneless bersih, hingga MDM standar pabrik—diproses dalam rantai dingin terkendali dan diawasi QAQC ketat.' }}
                     </p>
 
                     {{-- Primary Action Row --}}
-                    <div class="mt-6 grid gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3" data-aos="fade-up" data-aos-delay="240">
+                    <div class="mt-6 grid gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                         <a href="{{ route('contact') }}#form-penawaran"
                            class="puj-action-pill puj-action-pill-solid w-full justify-center !px-5 !py-3.5 !text-sm sm:w-auto sm:!py-3">
                             <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
@@ -53,51 +59,102 @@
                             </button>
                         @endif
                     </div>
+
+                    {{-- Official Certifications & B2B Assurance Strip --}}
+                    <div class="mt-7 flex flex-col items-start gap-3.5 border-t border-brand/15 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
+                        <a href="{{ route('certifications') }}"
+                           class="group inline-flex max-w-full items-center gap-3 rounded-2xl border border-white/95 bg-white/90 px-3.5 py-2 shadow-[0_8px_22px_rgba(16,78,124,0.08)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_26px_rgba(16,78,124,0.14)]"
+                           aria-label="Lihat Sertifikasi Resmi Halal Indonesia, NKV, dan ISO 9001:2015">
+                            <div class="flex items-center gap-2.5">
+                                <x-public.picture src="images/sertifikat/halal.png" alt="Halal Indonesia" :lazy="false" picture-class="flex h-7 shrink-0 items-center" class="h-7 w-auto object-contain" />
+                                <span class="h-5 w-px bg-hairline"></span>
+                                <x-public.picture src="images/sertifikat/nkv.png" alt="NKV RPH-U" :lazy="false" picture-class="flex h-6 shrink-0 items-center" class="h-6 w-auto object-contain" />
+                                <span class="h-5 w-px bg-hairline"></span>
+                                <x-public.picture src="images/sertifikat/iso.png" alt="ISO 9001:2015" :lazy="false" picture-class="flex h-7 shrink-0 items-center" class="h-7 w-auto object-contain" />
+                            </div>
+                            <span class="hidden items-center gap-1 border-l border-hairline pl-3 font-mono text-[10px] font-bold uppercase tracking-wider text-brand transition group-hover:text-brand-dark sm:inline-flex">
+                                <span>Legalitas</span>
+                                <i class="fa-solid fa-arrow-right text-[9px] transition-transform group-hover:translate-x-0.5"></i>
+                            </span>
+                        </a>
+
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-ink-muted">
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-truck-fast text-brand"></i>
+                                <span>Armada Berpendingin</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-shield text-verified"></i>
+                                <span>CoA &amp; Traceable Batch</span>
+                            </span>
+                        </div>
+                    </div>
                 </div>
 
-                {{-- Right Column: Commanding Facility Visual Stage --}}
-                <div class="lg:col-span-5" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="puj-hero-visual relative overflow-hidden rounded-3xl bg-surface ring-4 ring-white shadow-[0_24px_56px_rgba(16,78,124,0.20)]">
-                        <div class="relative aspect-square overflow-hidden">
+                {{-- Right Column: Multi-Stage RPA Bento Showcase (No Duplicate KPIs) --}}
+                <div class="relative lg:col-span-6">
+                    <div class="grid grid-cols-12 gap-3 sm:h-[380px] sm:grid-rows-2 sm:gap-3.5 lg:h-[420px]">
+                        {{-- Primary Stage: Hygienic Cutting & Parting --}}
+                        <figure class="puj-hero-card group relative col-span-12 aspect-[5/4] overflow-hidden rounded-3xl bg-surface ring-3 ring-white shadow-[0_22px_50px_rgba(16,78,124,0.18)] sm:col-span-7 sm:row-span-2 sm:aspect-auto sm:h-full">
                             <x-public.picture src="images/hero.png"
                                               alt="Proses pemotongan ayam higienis PT. Phalosari Unggul Jaya"
                                               :lazy="false"
-                                              class="h-full w-full object-cover" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent"></div>
+                                              picture-class="block h-full w-full"
+                                              class="h-full w-full object-cover object-[28%_18%] transition duration-700 group-hover:scale-[1.04]" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent"></div>
 
-                            {{-- Top Floating Status Badge --}}
-                            <div class="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2 sm:left-4 sm:right-4 sm:top-4">
-                                <span class="inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-extrabold text-ink shadow-sm backdrop-blur-xs">
-                                    <span class="puj-status-dot h-2 w-2 rounded-full bg-verified"></span>
-                                    <span>{{ count(config('facilities.items', [])) ?: 8 }} Fasilitas</span>
-                                </span>
-                                <span class="rounded-full bg-brand/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
-                                    Cold-Chain RPA
+                            <div class="absolute left-3 top-3 sm:left-4 sm:top-4">
+                                <span class="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-brand-dark shadow-sm backdrop-blur-xs">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-verified"></span>
+                                    <span>Cold-Chain RPA</span>
                                 </span>
                             </div>
 
-                            {{-- Bottom Telemetry Overlay --}}
-                            <div class="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/20 bg-ink/85 p-3 text-white backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-4 sm:p-4">
-                                <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2 sm:pb-2.5">
-                                    <span class="font-mono text-[9px] font-bold uppercase leading-tight tracking-wider text-highlight sm:text-[10px]">Kapasitas Produksi Terintegrasi</span>
-                                    <span class="hidden shrink-0 font-mono text-[10px] text-sky-200 sm:inline">Traceable Batch</span>
-                                </div>
-                                <div class="mt-2.5 grid grid-cols-3 gap-2 text-xs sm:mt-3">
-                                    <div>
-                                        <p class="font-mono text-[9px] leading-tight text-slate-300 sm:text-[10px]">Pemotongan</p>
-                                        <p class="mt-0.5 font-mono text-[10px] font-extrabold leading-tight text-white tabular-nums sm:text-xs">{{ $settings['stat_daily_capacity'] ?? '±35.000 Ekor/Hari' }}</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono text-[9px] leading-tight text-slate-300 sm:text-[10px]">Fasilitas ABF</p>
-                                        <p class="mt-0.5 font-mono text-[10px] font-extrabold leading-tight text-highlight tabular-nums sm:text-xs">{{ $settings['stat_abf_rooms'] ?? 'Tersedia' }}</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono text-[9px] leading-tight text-slate-300 sm:text-[10px]">Cold Storage</p>
-                                        <p class="mt-0.5 font-mono text-[10px] font-extrabold leading-tight text-white tabular-nums sm:text-xs">{{ $settings['stat_cold_storage'] ?? '±1.000 Ton' }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                            <figcaption class="absolute bottom-3 left-3 right-3 text-white sm:bottom-4 sm:left-4 sm:right-4">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-highlight">01 · Lini Pemotongan</span>
+                                <p class="mt-0.5 text-sm font-extrabold leading-snug sm:text-base">Proses Higienis &amp; Terkalibrasi</p>
+                            </figcaption>
+                        </figure>
+
+                        {{-- Secondary Stage 1: Food-Grade Branded Packaging --}}
+                        <figure class="puj-hero-card group relative col-span-6 aspect-[4/3] overflow-hidden rounded-2xl bg-surface ring-3 ring-white shadow-[0_14px_34px_rgba(16,78,124,0.14)] sm:col-span-5 sm:aspect-auto sm:h-full sm:rounded-3xl">
+                            <x-public.picture src="images/logo/pack.png"
+                                              alt="Pengemasan produk ayam food-grade merek DIVA PT. Phalosari Unggul Jaya"
+                                              :lazy="false"
+                                              picture-class="block h-full w-full"
+                                              class="h-full w-full object-cover object-[50%_40%] transition duration-700 group-hover:scale-[1.05]" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"></div>
+                            <figcaption class="absolute bottom-2.5 left-2.5 right-2.5 text-white sm:bottom-3 sm:left-3.5 sm:right-3.5">
+                                <span class="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-highlight sm:text-[10px]">02 · Packing</span>
+                                <p class="text-xs font-bold leading-tight sm:text-[13px]">Kemasan Food-Grade</p>
+                            </figcaption>
+                        </figure>
+
+                        {{-- Secondary Stage 2: Deep-Freeze Cold Storage --}}
+                        <figure class="puj-hero-card group relative col-span-6 aspect-[4/3] overflow-hidden rounded-2xl bg-surface ring-3 ring-white shadow-[0_14px_34px_rgba(16,78,124,0.14)] sm:col-span-5 sm:aspect-auto sm:h-full sm:rounded-3xl">
+                            <x-public.picture src="images/facilities/gudang.png"
+                                              alt="Gudang cold storage beku PT. Phalosari Unggul Jaya"
+                                              :lazy="false"
+                                              picture-class="block h-full w-full"
+                                              class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.05]" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"></div>
+                            <figcaption class="absolute bottom-2.5 left-2.5 right-2.5 text-white sm:bottom-3 sm:left-3.5 sm:right-3.5">
+                                <span class="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-brand-sky sm:text-[10px]">03 · Cold Storage</span>
+                                <p class="text-xs font-bold leading-tight sm:text-[13px]">Beku −18°C s.d. −20°C</p>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    {{-- Quick-jump badge to full 8 facilities section --}}
+                    <div class="mt-3 flex justify-end sm:absolute sm:-bottom-4 sm:right-4 sm:mt-0">
+                        <a href="#fasilitas-produksi"
+                           class="group inline-flex items-center gap-2 rounded-full border border-white bg-white/95 px-3.5 py-2 text-[11px] font-extrabold text-ink shadow-[0_10px_28px_rgba(16,78,124,0.18)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:text-brand">
+                            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-[10px] text-brand transition group-hover:bg-brand group-hover:text-white">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </span>
+                            <span>{{ count(config('facilities.items', [])) ?: 8 }} Fasilitas Terintegrasi</span>
+                            <i class="fa-solid fa-arrow-down text-[9px] text-brand transition-transform group-hover:translate-y-0.5"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -150,7 +207,7 @@
         </div>
     </section>
 
-    {{-- 8 Categories Showcase --}}
+    {{-- Product Categories Showcase --}}
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div class="flex flex-col items-start justify-between gap-4 pb-6 md:flex-row md:items-end" data-aos="fade-up">
             <div>
@@ -158,7 +215,7 @@
                     <span class="puj-highlight-block text-xs uppercase tracking-wider">Lini Produk Utama</span>
                 </div>
                 <h2 class="mt-3 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-                    Delapan Kategori Produk Terstandarisasi
+                    {{ $categories->count() }} Kategori Produk Terstandarisasi
                 </h2>
             </div>
             <a href="{{ route('products.index') }}" class="puj-action-pill">

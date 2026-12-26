@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('meta_title', $selectedCategory ? ($selectedCategory->meta_title ?: $selectedCategory->name . ' — Katalog Produk | PT. Phalosari Unggul Jaya') : 'Katalog Produk Daging Ayam — PT. Phalosari Unggul Jaya')
-@section('meta_description', $selectedCategory ? ($selectedCategory->meta_description ?: $selectedCategory->description) : 'Daftar produk PT. Phalosari Unggul Jaya: Karkas Broiler, Ayam Utuh, Boneless Dada, Boneless Paha, Boneless Ceker Premium, Produk Parting, MDM, dan Produk Sampingan.')
+@section('meta_description', $selectedCategory ? ($selectedCategory->meta_description ?: $selectedCategory->description) : 'Daftar produk PT. Phalosari Unggul Jaya: Karkas, Boneless, Parting, MDM, dan Sampingan.')
 
 @section('content')
     <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-b from-[#DFF1FC] via-[#D9F0FC] to-canvas">
@@ -122,6 +122,7 @@
                     @php
                         $groupCategory = $categoryProducts->first()?->category;
                         $hasSubgroups = $categoryProducts->contains(fn ($p) => !empty($p->specifications['Subkategori']));
+                        $subgroupDescriptions = $groupCategory?->subcategory_descriptions ?? [];
                     @endphp
                     <div>
                         @if(!$selectedCategory && $groupCategory)
@@ -162,6 +163,11 @@
                                                 {{ $subgroupItems->count() }}
                                             </span>
                                         </div>
+                                        @if(filled($subgroupDescriptions[$subgroupName] ?? null))
+                                            <p class="-mt-2 mb-5 max-w-3xl text-sm leading-relaxed text-ink-muted" data-aos="fade-up">
+                                                {{ $subgroupDescriptions[$subgroupName] }}
+                                            </p>
+                                        @endif
                                         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                                             @foreach($subgroupItems as $product)
                                                 <x-public.product-card :product="$product" :delay="($loop->index % 3) * 70" />

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\ProductCategories\Schemas;
 
 use App\Filament\Support\OptimizedFileUpload;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -47,6 +48,12 @@ class ProductCategoryForm
                     Textarea::make('description')
                         ->label('Deskripsi Kategori')
                         ->rows(3)
+                        ->columnSpanFull(),
+                    KeyValue::make('subcategory_descriptions')
+                        ->label('Keterangan Subkategori')
+                        ->keyLabel('Nama Subkategori')
+                        ->valueLabel('Keterangan')
+                        ->addActionLabel('Tambah Subkategori')
                         ->columnSpanFull(),
                     OptimizedFileUpload::configureImage(
                         FileUpload::make('image')

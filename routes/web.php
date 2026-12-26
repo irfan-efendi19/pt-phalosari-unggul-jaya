@@ -8,6 +8,14 @@ Route::get('/', [PublicSiteController::class, 'home'])->name('home');
 Route::get('/tentang-kami', [PublicSiteController::class, 'about'])->name('about');
 
 Route::get('/produk', [PublicSiteController::class, 'products'])->name('products.index');
+Route::permanentRedirect('/produk/kategori/karkas-broiler', '/produk/kategori/karkas');
+Route::permanentRedirect('/produk/kategori/ayam-utuh', '/produk/kategori/karkas');
+Route::permanentRedirect('/produk/kategori/boneless-dada', '/produk/kategori/boneless');
+Route::permanentRedirect('/produk/kategori/boneless-paha', '/produk/kategori/boneless');
+Route::permanentRedirect('/produk/kategori/boneless-ceker-premium', '/produk/kategori/boneless');
+Route::permanentRedirect('/produk/kategori/produk-boneless', '/produk/kategori/boneless');
+Route::permanentRedirect('/produk/kategori/produk-parting', '/produk/kategori/parting');
+Route::permanentRedirect('/produk/kategori/produk-sampingan', '/produk/kategori/sampingan');
 Route::get('/produk/kategori/{category:slug}', [PublicSiteController::class, 'productCategory'])->name('products.category');
 Route::get('/produk/{product:slug}', [PublicSiteController::class, 'productShow'])->name('products.show');
 

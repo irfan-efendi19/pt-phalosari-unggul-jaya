@@ -466,7 +466,7 @@
 
             <div class="p-6">
                 <p class="text-sm leading-relaxed text-ink-muted">
-                    Berisi daftar lengkap SKU Karkas Broiler, Ayam Utuh, Boneless Dada &amp; Paha, Boneless Ceker Premium, Produk Parting, MDM, dan Produk Sampingan.
+                    Berisi daftar lengkap SKU Karkas, Boneless, Parting, MDM, dan Sampingan.
                 </p>
                 <form method="POST" action="{{ route('catalog.download') }}" @submit="setTimeout(() => catalogModal = false, 800)" class="mt-5 space-y-3.5">
                     @csrf
