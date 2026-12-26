@@ -43,6 +43,7 @@
     <title>@yield('meta_title', $defaultTitle)</title>
     <meta name="description" content="@yield('meta_description', $defaultDesc)">
     <link rel="canonical" href="{{ url()->current() }}">
+    <meta name="google-site-verification" content="3H3kt7RSE-HfQyjrUAvsdryPAPBnjRbkqDrgVWsac24" />
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
