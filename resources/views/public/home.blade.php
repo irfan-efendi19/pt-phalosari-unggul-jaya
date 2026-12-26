@@ -437,7 +437,16 @@
 
             <div class="mt-4 grid gap-5 md:grid-cols-2">
                 @foreach($certifications as $certification)
-                    <x-public.certification-card :certification="$certification" :delay="($loop->index % 2) * 90" />
+                    @php
+                        $isNkvCard = \Illuminate\Support\Str::contains(strtolower($certification->title), 'nkv')
+                            || \Illuminate\Support\Str::contains(strtolower((string) $certification->logo_path), 'nkv');
+                        $isWide = $isNkvCard || ($loop->last && $loop->count % 2 === 1);
+                    @endphp
+                    <x-public.certification-card
+                        :certification="$certification"
+                        :delay="($loop->index % 2) * 90"
+                        :wide="$isWide"
+                        :nkv-anchor="route('certifications') . '#unit-nkv'" />
                 @endforeach
             </div>
         </div>

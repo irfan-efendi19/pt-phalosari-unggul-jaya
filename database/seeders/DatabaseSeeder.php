@@ -885,9 +885,9 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'ISO 9001:2015',
                 'issuer' => 'Lembaga Sertifikasi Internasional Terakreditasi',
-                'certificate_number' => '-',
-                'issued_at' => null,
-                'valid_until' => null,
+                'certificate_number' => '27845-QMS-001',
+                'issued_at' => '2026-10-26',
+                'valid_until' => '2029-09-30',
                 'is_lifetime' => false,
                 'scope' => null,
                 'description' => 'Standar sistem manajemen mutu internasional. Menunjukkan proses produksi dikelola dan didokumentasikan secara konsisten.',

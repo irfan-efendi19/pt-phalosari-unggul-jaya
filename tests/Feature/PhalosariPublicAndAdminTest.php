@@ -52,7 +52,12 @@ test('all public pages render successfully', function (): void {
     $this->get(route('products.index'))->assertOk()->assertSee($product->name);
     $this->get(route('products.category', $category))->assertOk()->assertSee($category->name);
     $this->get(route('products.show', $product))->assertOk()->assertSee('Spesifikasi Standar QAQC');
-    $this->get(route('certifications'))->assertOk()->assertSee('ID35320000001170220');
+    $this->get(route('certifications'))
+        ->assertOk()
+        ->assertSee('ID35320000001170220')
+        ->assertSee('27845-QMS-001')
+        ->assertSee('26 Oktober 2026 – 30 September 2029')
+        ->assertSee('Laporan Hasil Uji Mikrobiologi, AI, dengan parameter sesuai SNI 1 bulan sekali.');
     $this->get(route('careers.index'))->assertOk()->assertSee($job->title);
     $this->get(route('careers.show', $job))->assertOk()->assertSee('Kirim Lamaran');
     $this->get(route('contact'))->assertOk()->assertSee('Formulir Permintaan Penawaran');

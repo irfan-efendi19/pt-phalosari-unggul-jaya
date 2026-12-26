@@ -130,8 +130,14 @@ class Certification extends Model
             return 'Berlaku Tetap (Selama Produk/Proses Sesuai Standar)';
         }
 
+        if ($this->issued_at && $this->valid_until) {
+            return $this->issued_at->copy()->locale('id')->translatedFormat('d F Y')
+                .' – '
+                .$this->valid_until->copy()->locale('id')->translatedFormat('d F Y');
+        }
+
         if ($this->valid_until) {
-            return 'Berlaku s.d. '.$this->valid_until->translatedFormat('d M Y');
+            return 'Berlaku s.d. '.$this->valid_until->copy()->locale('id')->translatedFormat('d F Y');
         }
 
         return 'Aktif';
