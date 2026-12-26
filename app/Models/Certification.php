@@ -131,15 +131,21 @@ class Certification extends Model
         }
 
         if ($this->issued_at && $this->valid_until) {
-            return $this->issued_at->copy()->locale('id')->translatedFormat('d F Y')
-                .' – '
-                .$this->valid_until->copy()->locale('id')->translatedFormat('d F Y');
+            return $this->formatDateId($this->issued_at).' – '.$this->formatDateId($this->valid_until);
         }
 
         if ($this->valid_until) {
-            return 'Berlaku s.d. '.$this->valid_until->copy()->locale('id')->translatedFormat('d F Y');
+            return 'Berlaku s.d. '.$this->formatDateId($this->valid_until);
         }
 
         return 'Aktif';
+    }
+
+    private function formatDateId(Carbon $date): string
+    {
+        $localized = $date->copy();
+        $localized->locale('id');
+
+        return $localized->translatedFormat('d F Y');
     }
 }
