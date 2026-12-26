@@ -61,7 +61,7 @@ test('all public pages render successfully', function (): void {
     $this->get(route('robots'))->assertOk()->assertSee('Sitemap:');
 });
 
-test('product catalog filters by category, storage type, and keyword', function (): void {
+test('product catalog filters by category and keyword', function (): void {
     $this->get(route('products.index', ['kategori' => 'mdm']))
         ->assertOk()
         ->assertSee('MDM Diva')
@@ -77,10 +77,6 @@ test('product catalog filters by category, storage type, and keyword', function 
     $this->get(route('products.index', ['q' => 'SBB Dice']))
         ->assertOk()
         ->assertSee('SBB Dice');
-
-    $this->get(route('products.index', ['suhu' => 'chilled']))
-        ->assertOk()
-        ->assertSee('SP (Karkas Reguler)');
 });
 
 test('catalog pdf download returns pdf and records download metric', function (): void {

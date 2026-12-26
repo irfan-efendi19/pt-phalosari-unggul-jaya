@@ -19,7 +19,7 @@
                         {{ $selectedCategory ? $selectedCategory->name : 'Semua Produk Rumah Potong Ayam' }}
                     </h1>
                     <p class="mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-ink-muted sm:text-base">
-                        {{ $selectedCategory ? $selectedCategory->description : 'Pilih kategori, kondisi penyimpanan, atau cari SKU untuk meninjau spesifikasi berat per unit, kemasan, dan standar rantai dingin kami.' }}
+                        {{ $selectedCategory ? $selectedCategory->description : 'Pilih kategori atau cari SKU untuk meninjau spesifikasi berat per unit, kemasan, dan standar rantai dingin kami.' }}
                     </p>
                 </div>
                 @if(\App\Models\Setting::hasCatalogPdf($settings))
@@ -33,7 +33,7 @@
             {{-- Frosted Filter & Search Bar --}}
             <form method="GET" action="{{ route('products.index') }}" data-aos="fade-up" data-aos-delay="80" class="puj-glass-pill mt-8 p-4 sm:p-5">
                 <div class="grid gap-3 md:grid-cols-12">
-                    <div class="md:col-span-5">
+                    <div class="md:col-span-6">
                         <label for="q" class="sr-only">Cari nama produk atau SKU</label>
                         <div class="relative">
                             <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-ink-muted"></i>
@@ -43,7 +43,7 @@
                         </div>
                     </div>
 
-                    <div class="md:col-span-3">
+                    <div class="md:col-span-4">
                         <label for="kategori" class="sr-only">Filter Kategori</label>
                         <select id="kategori" name="kategori" class="puj-input">
                             <option value="">Semua Kategori</option>
@@ -55,20 +55,11 @@
                         </select>
                     </div>
 
-                    <div class="md:col-span-2">
-                        <label for="suhu" class="sr-only">Kondisi Suhu</label>
-                        <select id="suhu" name="suhu" class="puj-input">
-                            <option value="">Semua Suhu</option>
-                            <option value="chilled" @selected($activeStorage === 'chilled')>Fresh (0–4°C)</option>
-                            <option value="frozen" @selected($activeStorage === 'frozen')>Frozen (-18°C)</option>
-                        </select>
-                    </div>
-
                     <div class="flex gap-2 md:col-span-2">
                         <button type="submit" class="puj-btn puj-btn-primary flex-1 !rounded-xl !px-4 !py-2.5">
                             Terapkan
                         </button>
-                        @if($activeCategorySlug !== '' || $activeStorage !== '' || $search !== '')
+                        @if($activeCategorySlug !== '' || $search !== '')
                             <a href="{{ route('products.index') }}" class="inline-flex items-center justify-center rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-semibold text-ink-muted transition hover:border-brand-bright hover:text-ink" title="Reset Filter" aria-label="Reset filter">
                                 <i class="fa-solid fa-rotate-left"></i>
                             </a>
@@ -106,11 +97,6 @@
                         <i class="fa-solid fa-magnifying-glass text-[10px]"></i> "{{ $search }}"
                     </span>
                 @endif
-                @if($activeStorage !== '')
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 font-semibold text-brand">
-                        <i class="fa-regular fa-snowflake text-[10px]"></i> {{ $activeStorage === 'chilled' ? 'Fresh 0–4°C' : 'Frozen -18°C' }}
-                    </span>
-                @endif
             </div>
             <span class="text-xs text-ink-muted">Harga kontrak disesuaikan volume &amp; lokasi pengiriman</span>
         </div>
@@ -121,7 +107,7 @@
                     <i class="fa-regular fa-folder-open"></i>
                 </span>
                 <h2 class="mt-4 text-lg font-extrabold text-ink">Produk tidak ditemukan</h2>
-                <p class="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-ink-muted">Coba ubah kata kunci pencarian atau reset filter kategori dan suhu simpan.</p>
+                <p class="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-ink-muted">Coba ubah kata kunci pencarian atau reset filter kategori.</p>
                 <a href="{{ route('products.index') }}" class="puj-btn puj-btn-primary mt-6 !py-2.5 !text-xs">
                     <i class="fa-solid fa-rotate-left"></i>
                     <span>Tampilkan Semua Produk</span>

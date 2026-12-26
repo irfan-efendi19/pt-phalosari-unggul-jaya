@@ -75,7 +75,6 @@ class PublicSiteController extends Controller
             ->get();
 
         $activeCategorySlug = $request->string('kategori')->toString();
-        $activeStorage = $request->string('suhu')->toString();
         $search = trim($request->string('q')->toString());
 
         $query = Product::query()->published()->with('category');
@@ -86,15 +85,6 @@ class PublicSiteController extends Controller
             if ($selectedCategory) {
                 $query->where('product_category_id', $selectedCategory->id);
             }
-        }
-
-        if ($activeStorage !== '' && in_array($activeStorage, ['chilled', 'frozen', 'chilled_frozen'], true)) {
-            $query->where(function ($q) use ($activeStorage): void {
-                $q->where('storage_type', $activeStorage);
-                if ($activeStorage !== 'chilled_frozen') {
-                    $q->orWhere('storage_type', 'chilled_frozen');
-                }
-            });
         }
 
         if ($search !== '') {
@@ -112,7 +102,6 @@ class PublicSiteController extends Controller
             'products' => $products,
             'selectedCategory' => $selectedCategory,
             'activeCategorySlug' => $activeCategorySlug,
-            'activeStorage' => $activeStorage,
             'search' => $search,
             'settings' => Setting::allCached(),
         ]);

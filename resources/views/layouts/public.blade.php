@@ -7,7 +7,10 @@
     $footerContacts = \App\Models\Setting::contactLines($siteSettings['contact_whatsapp_contacts'] ?? null);
     $primaryContact = $footerContacts[0] ?? null;
     $waNumber = $primaryContact['digits'] ?? '';
-    $navCategories = \App\Models\ProductCategory::query()->active()->get();
+    $navCategories = \App\Models\ProductCategory::query()
+        ->active()
+        ->withCount(['products' => fn ($q) => $q->where('is_published', true)])
+        ->get();
     $footerLocations = \App\Models\Setting::addressLines($siteSettings['contact_address'] ?? "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
     $hasCatalogPdf = \App\Models\Setting::hasCatalogPdf($siteSettings);
     $waDefaultText = trim($__env->yieldContent('wa_message', 'Halo Tim Customer Service PT. Phalosari Unggul Jaya, kami ingin berkonsultasi mengenai pasokan produk daging ayam.'));
