@@ -23,7 +23,7 @@ use Illuminate\Support\Str;
  * @property string|null $benefits
  * @property Carbon|null $deadline
  * @property bool $is_published
- * @property int $sort_order
+ * @property int|null $sort_order
  */
 class JobOpening extends Model
 {
