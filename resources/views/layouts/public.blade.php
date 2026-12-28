@@ -49,6 +49,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('meta_title', $defaultTitle)</title>
     <meta name="description" content="@yield('meta_description', $defaultDesc)">
+    <meta name="theme-color" content="#104E7C">
     <meta name="google-site-verification" content="3H3kt7RSE-HfQyjrUAvsdryPAPBnjRbkqDrgVWsac24" />
 
     <meta property="og:type" content="website">
@@ -65,13 +66,15 @@
     <meta property="og:image:alt" content="PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV &amp; ISO 9001:2015">
 
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@phalosari">
     <meta name="twitter:title" content="@yield('meta_title', $defaultTitle)">
     <meta name="twitter:description" content="@yield('meta_description', $defaultDesc)">
     <meta name="twitter:image" content="@yield('og_image', asset('images/og-image.jpg'))">
     <meta name="twitter:image:alt" content="PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV &amp; ISO 9001:2015">
 
-    <link rel="icon" href="{{ asset('images/logo/puj-sm.png') }}" type="image/png">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('images/logo/puj-sm.png') }}" type="image/png" sizes="240x199">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
     <link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|plus-jakarta-sans:400,500,600,700,800|poppins:400,500,600,700&display=swap" rel="stylesheet">
 

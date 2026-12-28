@@ -1,0 +1,28 @@
+{
+    "name": "PT. Phalosari Unggul Jaya",
+    "short_name": "PUJ",
+    "description": "Rumah Potong Ayam modern bersertifikat Halal Indonesia, NKV, dan ISO 9001:2015.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#FFFFFF",
+    "theme_color": "#104E7C",
+    "lang": "id",
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        }
+    ]
+}
