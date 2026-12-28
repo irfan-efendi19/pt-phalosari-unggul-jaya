@@ -57,6 +57,10 @@ test('all public pages render successfully', function (): void {
         ->assertSee('ID35320000001170220')
         ->assertSee('27845-QMS-001')
         ->assertSee('26 Oktober 2026 – 30 September 2029')
+        ->assertSee('812021319027400050007')
+        ->assertSee('PHD351704052400258')
+        ->assertSee('812021319027400050008')
+        ->assertSee('PHD351705052400183')
         ->assertSee('Laporan Hasil Uji Mikrobiologi, AI, dengan parameter sesuai SNI 1 bulan sekali.');
     $this->get(route('careers.index'))->assertOk()->assertSee($job->title);
     $this->get(route('careers.show', $job))->assertOk()->assertSee('Kirim Lamaran');

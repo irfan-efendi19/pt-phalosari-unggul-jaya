@@ -54,27 +54,24 @@
         ],
     ];
 
-    $certPillars = [
+    $rphRegistrations = [
         [
-            'number' => '01',
-            'title' => 'Halal & Syariat Terjaga',
-            'desc' => 'Tersertifikasi BPJPH dengan Sistem Jaminan Halal aktif, memastikan proses penyembelihan hingga penanganan produk sesuai syariat Islam. No. ID35320000001170220, Lembaga: BPJPH Kementerian Agama RI',
-            'icon' => 'fa-solid fa-certificate',
-            'color' => 'bg-[#F5EEF6] text-[#6B2D73] ring-[#6B2D73]/15',
+            'government' => 'PEMERINTAH REPUBLIK INDONESIA',
+            'category' => 'PB-UMKU',
+            'category_label' => 'Perizinan Berusaha Untuk Menunjang Kegiatan Usaha',
+            'title' => 'Registrasi Produk Hewan',
+            'pb_umku' => '812021319027400050007',
+            'reg_number' => 'PHD351704052400258',
+            'logo' => 'images/sertifikat/usaha/rph1.png',
         ],
         [
-            'number' => '02',
-            'title' => 'Higiene & Biosekuriti NKV',
-            'desc' => 'Nomor sertifikat NKV RPH-U tercantum di deskripsi sebagai bukti pemenuhan higiene, sanitasi, dan biosekuriti fasilitas Rumah Potong Hewan Unggas yang terverifikasi. RPH-U 3517150-023 dan 3517150-010',
-            'icon' => 'fa-solid fa-shield-halved',
-            'color' => 'bg-verified-soft text-verified ring-verified/15',
-        ],
-        [
-            'number' => '03',
-            'title' => 'Mutu & Traceability ISO',
-            'desc' => 'Standar manajemen mutu internasional yang menjaga konsistensi alur produksi, dokumentasi, dan peningkatan kualitas berkelanjutan. No. -, Lembaga: Lembaga Sertifikasi Internasional Terakreditasi',
-            'icon' => 'fa-solid fa-clipboard-check',
-            'color' => 'bg-brand-soft text-brand ring-brand/15',
+            'government' => 'PEMERINTAH REPUBLIK INDONESIA',
+            'category' => 'PB-UMKU',
+            'category_label' => 'Perizinan Berusaha Untuk Menunjang Kegiatan Usaha',
+            'title' => 'Registrasi Produk Hewan',
+            'pb_umku' => '812021319027400050008',
+            'reg_number' => 'PHD351705052400183',
+            'logo' => 'images/sertifikat/usaha/rph2.png',
         ],
     ];
 @endphp
@@ -326,24 +323,110 @@
             </div>
         </section>
 
-        {{-- 3 Pillars + Audit CTA --}}
-        <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-            <div class="grid gap-5 md:grid-cols-3" data-aos="fade-up">
-                @foreach($certPillars as $pillar)
-                    <div class="rounded-2xl border border-hairline bg-surface p-5 shadow-xs transition duration-200 hover:border-brand-bright/50">
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-xl ring-1 {{ $pillar['color'] }}">
-                                <i class="{{ $pillar['icon'] }} text-base"></i>
-                            </span>
-                            <span class="font-mono text-xs font-extrabold tracking-widest text-ink-muted/60">{{ $pillar['number'] }}</span>
-                        </div>
-                        <h3 class="mt-4 text-base font-extrabold text-ink">{{ $pillar['title'] }}</h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">{{ $pillar['desc'] }}</p>
+        {{-- Dedicated PB-UMKU: Registrasi Produk Hewan Section --}}
+        <section id="registrasi-produk-hewan" class="border-b border-hairline bg-canvas">
+            <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+                <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end" data-aos="fade-up">
+                    <div class="max-w-2xl">
+                        <span class="puj-highlight-block text-xs uppercase tracking-wider">PERIZINAN BERUSAHA UNTUK MENUNJANG KEGIATAN USAHA</span>
+                        <h2 class="mt-3 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+                            Registrasi Produk Hewan (PB-UMKU)
+                        </h2>
+                        <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+                            Perizinan Berusaha Untuk Menunjang Kegiatan Usaha resmi untuk registrasi produk hewan. Pindai atau klik kode QR untuk memperbesar pratinjau.
+                        </p>
                     </div>
-                @endforeach
-            </div>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-ink-muted">
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-3 py-1.5">
+                            <span class="h-2 w-2 rounded-full bg-[#A64595]"></span>
+                            {{ count($rphRegistrations) }} Registrasi Aktif
+                        </span>
+                    </div>
+                </div>
 
-            <div data-aos="fade-up" class="mt-6 flex flex-col gap-5 rounded-3xl border border-brand-bright/25 bg-surface p-6 shadow-[0_10px_28px_rgba(16,78,124,0.06)] sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+                <div class="mt-8 grid gap-6 lg:grid-cols-2">
+                    @foreach($rphRegistrations as $item)
+                        <article data-aos="fade-up"
+                                 data-aos-delay="{{ $loop->index * 80 }}"
+                                 class="group flex flex-col overflow-hidden rounded-3xl border border-hairline bg-surface p-6 shadow-[0_10px_28px_rgba(16,78,124,0.06)] transition duration-300 hover:-translate-y-1 hover:border-[#A64595]/50 hover:shadow-[0_18px_40px_rgba(16,78,124,0.12)] sm:p-7">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F7ECF5] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#8A2F7A] ring-1 ring-[#8A2F7A]/20">
+                                    <i class="fa-solid fa-qrcode text-[9px]"></i>
+                                    {{ $item['category'] }}
+                                </span>
+                                <span class="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-verified">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-verified"></span>
+                                    Aktif
+                                </span>
+                            </div>
+
+                            <div class="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
+                                {{-- QR Code Preview Button --}}
+                                <button type="button"
+                                        @click="preview = { src: {{ \Illuminate\Support\Js::from(asset($item['logo'])) }}, title: {{ \Illuminate\Support\Js::from($item['title'] . ' — ' . $item['category']) }}, subtitle: {{ \Illuminate\Support\Js::from('PB-UMKU: ' . $item['pb_umku'] . ' · No. Registrasi: ' . $item['reg_number']) }} }"
+                                        class="relative flex w-full shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-hairline bg-white p-4 transition duration-300 group-hover:border-[#A64595]/40 sm:h-40 sm:w-40 sm:p-3"
+                                        aria-label="Perbesar QR Registrasi Produk Hewan {{ $item['pb_umku'] }}">
+                                    <x-public.picture :src="$item['logo']"
+                                                      :alt="'QR Registrasi Produk Hewan PB-UMKU ' . $item['pb_umku'] . ' - ' . $item['reg_number']"
+                                                      picture-class="flex items-center justify-center"
+                                                      class="h-36 w-36 object-contain transition duration-300 group-hover:scale-105 sm:h-full sm:w-full" />
+                                    <span class="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-ink-muted opacity-85 shadow-xs ring-1 ring-hairline transition group-hover:opacity-100 group-hover:text-[#8A2F7A]">
+                                        <i class="fa-solid fa-magnifying-glass-plus text-[11px]"></i>
+                                    </span>
+                                </button>
+
+                                {{-- Official Details --}}
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-brand">
+                                        {{ $item['government'] }}
+                                    </p>
+                                    <h3 class="mt-1.5 text-lg font-extrabold leading-snug tracking-tight text-ink">
+                                        {{ $item['title'] }}
+                                    </h3>
+                                    <p class="mt-1 text-xs font-semibold leading-relaxed text-ink-muted">
+                                        {{ $item['category_label'] }}
+                                    </p>
+
+                                    <div class="mt-4 overflow-hidden rounded-xl border border-hairline bg-canvas">
+                                        {{-- PB-UMKU Row --}}
+                                        <div x-data="{ copied: false }" class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5">
+                                            <div class="min-w-0">
+                                                <span class="block font-mono text-[9px] font-semibold uppercase tracking-wider text-ink-muted">PB-UMKU</span>
+                                                <span class="mt-0.5 block break-all font-mono text-xs font-extrabold tracking-tight text-ink tabular-nums">{{ $item['pb_umku'] }}</span>
+                                            </div>
+                                            <button type="button"
+                                                    @click="const text = {{ \Illuminate\Support\Js::from($item['pb_umku']) }}; if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text); } else { const el = document.createElement('textarea'); el.value = text; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el); } copied = true; setTimeout(() => copied = false, 1800);"
+                                                    class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-hairline bg-white px-2.5 py-1 font-mono text-[10px] font-bold text-ink-muted transition hover:border-verified/60 hover:text-verified">
+                                                <i class="fa-regular" :class="copied ? 'fa-circle-check text-verified' : 'fa-copy'"></i>
+                                                <span x-text="copied ? 'Tersalin' : 'Salin'">Salin</span>
+                                            </button>
+                                        </div>
+
+                                        {{-- Nomor Registrasi Row --}}
+                                        <div x-data="{ copied: false }" class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline px-3.5 py-2.5">
+                                            <div class="min-w-0">
+                                                <span class="block font-mono text-[9px] font-semibold uppercase tracking-wider text-ink-muted">No. Registrasi</span>
+                                                <span class="mt-0.5 block break-all font-mono text-xs font-extrabold tracking-tight text-ink tabular-nums">{{ $item['reg_number'] }}</span>
+                                            </div>
+                                            <button type="button"
+                                                    @click="const text = {{ \Illuminate\Support\Js::from($item['reg_number']) }}; if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text); } else { const el = document.createElement('textarea'); el.value = text; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el); } copied = true; setTimeout(() => copied = false, 1800);"
+                                                    class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-hairline bg-white px-2.5 py-1 font-mono text-[10px] font-bold text-ink-muted transition hover:border-verified/60 hover:text-verified">
+                                                <i class="fa-regular" :class="copied ? 'fa-circle-check text-verified' : 'fa-copy'"></i>
+                                                <span x-text="copied ? 'Tersalin' : 'Salin'">Salin</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- Audit CTA --}}
+        <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+            <div data-aos="fade-up" class="flex flex-col gap-5 rounded-3xl border border-brand-bright/25 bg-surface p-6 shadow-[0_10px_28px_rgba(16,78,124,0.06)] sm:p-7 lg:flex-row lg:items-center lg:justify-between">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand ring-1 ring-brand/15">
                         <i class="fa-solid fa-microscope text-lg"></i>
