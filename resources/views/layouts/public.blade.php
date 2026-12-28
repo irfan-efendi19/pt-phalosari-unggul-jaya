@@ -57,15 +57,18 @@
     <meta property="og:title" content="@yield('meta_title', $defaultTitle)">
     <meta property="og:description" content="@yield('meta_description', $defaultDesc)">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="@yield('og_image', asset('images/thumnail.jpg'))">
+    <meta property="og:image" content="@yield('og_image', asset('images/og-image.jpg'))">
+    <meta property="og:image:secure_url" content="@yield('og_image', asset('images/og-image.jpg'))">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV &amp; ISO 9001:2015">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('meta_title', $defaultTitle)">
     <meta name="twitter:description" content="@yield('meta_description', $defaultDesc)">
-    <meta name="twitter:image" content="@yield('og_image', asset('images/thumnail.jpg'))">
+    <meta name="twitter:image" content="@yield('og_image', asset('images/og-image.jpg'))">
+    <meta name="twitter:image:alt" content="PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV &amp; ISO 9001:2015">
 
     <link rel="icon" href="{{ asset('images/logo/puj-sm.png') }}" type="image/png">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
