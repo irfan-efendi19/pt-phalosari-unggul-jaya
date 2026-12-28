@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('meta_title', 'Sertifikasi & Standar Mutu — Halal, NKV, ISO | PT. Phalosari Unggul Jaya')
+@section('meta_title', 'Sertifikasi Halal, NKV, ISO 9001 | Phalosari Unggul Jaya')
 @section('meta_description', 'Daftar sertifikasi resmi PT. Phalosari Unggul Jaya: Halal Indonesia, ISO 9001:2015, dan Nomor Kontrol Veteriner (NKV) untuk Unit 1, Unit 2, dan Gudang Beku.')
 
 @php

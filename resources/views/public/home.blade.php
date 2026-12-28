@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('meta_title', $settings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya — Supplier Daging Ayam Halal Berkualitas')
+@section('meta_title', $settings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya - Sehat · Higienis · Halal')
 @section('meta_description', $settings['seo_default_description'] ?? 'Pemasok daging ayam terstandarisasi: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.')
 
 @section('content')
@@ -22,17 +22,7 @@
                         <span class="truncate font-mono text-[10px] uppercase tracking-[0.12em] sm:text-[11px]">RPA Modern · Jombang · Sejak 2008</span>
                     </div>
 
-                    <h1 class="mt-4 text-balance text-[clamp(2rem,8.5vw,2.6rem)] font-extrabold uppercase leading-[1.06] tracking-[-0.03em] text-brand-dark sm:mt-5 sm:text-5xl lg:text-[3.15rem] xl:text-[3.4rem]">
-                        <span class="block">Supplier Daging</span>
-                        <span class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2">
-                            <span>Ayam</span>
-                            <span class="puj-flip-stage inline-grid place-items-center rounded-xl bg-highlight px-3.5 py-0.5 text-ink sm:rounded-2xl sm:px-4" role="text" aria-label="Sehat, Higienis, Halal">
-                                <span class="puj-flip-word" aria-hidden="true">Sehat</span>
-                                <span class="puj-flip-word" aria-hidden="true">Higienis</span>
-                                <span class="puj-flip-word" aria-hidden="true">Halal</span>
-                            </span>
-                        </span>
-                    </h1>
+                    <h1 class="mt-4 text-balance text-[clamp(2rem,8.5vw,2.6rem)] font-extrabold uppercase leading-[1.06] tracking-[-0.03em] text-brand-dark sm:mt-5 sm:text-5xl lg:text-[3.15rem] xl:text-[3.4rem]"><span class="block">Supplier Daging </span><span class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2"><span>Ayam </span><span class="puj-flip-stage inline-grid place-items-center rounded-xl bg-highlight px-3.5 py-0.5 text-ink sm:rounded-2xl sm:px-4" role="text" aria-label="Sehat, Higienis, Halal"><span class="puj-flip-word" aria-hidden="true">Sehat </span><span class="puj-flip-word" aria-hidden="true">Higienis </span><span class="puj-flip-word" aria-hidden="true">Halal</span></span></span></h1>
 
                     <p class="mt-4 max-w-xl text-pretty text-[15px] font-medium leading-relaxed text-ink-muted sm:mt-5 sm:text-base lg:text-[17px]">
                         {{ $settings['hero_subtitle'] ?? 'Dari karkas utuh, ayam parting presisi, boneless bersih, hingga MDM standar pabrik—diproses dalam rantai dingin terkendali dan diawasi QAQC ketat.' }}

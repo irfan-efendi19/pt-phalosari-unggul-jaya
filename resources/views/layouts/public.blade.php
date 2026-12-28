@@ -2,7 +2,7 @@
     $siteSettings = $settings ?? \App\Models\Setting::allCached();
     $companyName = $siteSettings['company_name'] ?? 'PT. Phalosari Unggul Jaya';
     $contactEmail = filled($siteSettings['contact_email'] ?? null) ? trim((string) $siteSettings['contact_email']) : null;
-    $defaultTitle = $siteSettings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya — Supplier Daging Ayam Halal Berkualitas';
+    $defaultTitle = $siteSettings['seo_default_title'] ?? 'PT. Phalosari Unggul Jaya - Sehat · Higienis · Halal';
     $defaultDesc = $siteSettings['seo_default_description'] ?? 'Supplier daging ayam terpercaya: karkas utuh, ayam parting, boneless, MDM, dan produk sampingan.';
     $footerContacts = \App\Models\Setting::contactLines($siteSettings['contact_whatsapp_contacts'] ?? null);
     $primaryContact = $footerContacts[0] ?? null;
@@ -45,10 +45,10 @@
       gtag('js', new Date());
     </script>
     <meta charset="utf-8">
+    <link rel="canonical" href="{{ url()->current() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('meta_title', $defaultTitle)</title>
     <meta name="description" content="@yield('meta_description', $defaultDesc)">
-    <link rel="canonical" href="{{ url()->current() }}">
     <meta name="google-site-verification" content="3H3kt7RSE-HfQyjrUAvsdryPAPBnjRbkqDrgVWsac24" />
 
     <meta property="og:type" content="website">

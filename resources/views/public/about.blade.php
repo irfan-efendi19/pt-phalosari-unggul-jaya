@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('meta_title', 'Tentang Kami — Profil & Fasilitas RPA | PT. Phalosari Unggul Jaya')
+@section('meta_title', 'Tentang Kami — Profil RPA | PT. Phalosari Unggul Jaya')
 @section('meta_description', 'Mengenal PT. Phalosari Unggul Jaya: profil perusahaan, fasilitas Rumah Potong Ayam modern, dan alur proses rantai dingin berstandar ISO 9001:2015 & NKV.')
 
 @section('content')
