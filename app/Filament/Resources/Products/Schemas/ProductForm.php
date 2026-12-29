@@ -15,7 +15,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class ProductForm
 {
@@ -38,14 +37,7 @@ class ProductForm
                     TextInput::make('name')
                         ->label('Nama Produk')
                         ->required()
-                        ->maxLength(160)
-                        ->live(onBlur: true)
-                        ->afterStateUpdated(fn ($state, callable $set) => filled($state) ? $set('slug', Str::slug((string) $state)) : null),
-                    TextInput::make('slug')
-                        ->label('Slug URL')
-                        ->required()
-                        ->unique(ignoreRecord: true)
-                        ->maxLength(180),
+                        ->maxLength(160),
                     Textarea::make('short_description')
                         ->label('Ringkasan Singkat')
                         ->rows(2)

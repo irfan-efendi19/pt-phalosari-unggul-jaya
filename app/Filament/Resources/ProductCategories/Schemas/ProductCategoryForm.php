@@ -10,7 +10,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class ProductCategoryForm
 {
@@ -23,14 +22,7 @@ class ProductCategoryForm
                     TextInput::make('name')
                         ->label('Nama Kategori')
                         ->required()
-                        ->maxLength(120)
-                        ->live(onBlur: true)
-                        ->afterStateUpdated(fn ($state, callable $set, ?string $old) => filled($state) ? $set('slug', Str::slug((string) $state)) : null),
-                    TextInput::make('slug')
-                        ->label('Slug URL')
-                        ->required()
-                        ->unique(ignoreRecord: true)
-                        ->maxLength(140),
+                        ->maxLength(120),
                     TextInput::make('subtitle')
                         ->label('Subjudul Singkat')
                         ->maxLength(160),
