@@ -25,6 +25,13 @@ class EditArticle extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('open_public')
+                ->label('Lihat di Website')
+                ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
+                ->color('info')
+                ->url(fn (Article $record): string => route('articles.show', $record))
+                ->openUrlInNewTab()
+                ->visible(fn (Article $record): bool => $record->isVisible()),
             Action::make('preview')
                 ->label('Pratinjau')
                 ->icon(Heroicon::OutlinedEye)

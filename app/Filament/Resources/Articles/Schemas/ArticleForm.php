@@ -8,13 +8,18 @@ use App\Services\ArticleMediaService;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\RichEditor\RichEditorTool;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -24,120 +29,197 @@ class ArticleForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Konten Artikel')
-                ->columns(2)
+            Grid::make(['default' => 1, 'lg' => 3])
+                ->columnSpanFull()
                 ->schema([
-                    TextInput::make('title')
-                        ->label('Judul Artikel')
-                        ->required()
-                        ->maxLength(100)
-                        ->live(onBlur: true)
-                        ->afterStateUpdated(fn ($state, callable $set, ?string $operation) => $operation === 'create' && filled($state) ? $set('slug', Str::slug((string) $state)) : null)
-                        ->helperText('Maksimal 100 karakter.')
-                        ->columnSpanFull(),
-                    TextInput::make('slug')
-                        ->label('Slug URL')
-                        ->required()
-                        ->unique(ignoreRecord: true)
-                        ->maxLength(180)
-                        ->helperText('Otomatis dibuat dari judul dan harus unik.'),
-                    Select::make('category_id')
-                        ->label('Kategori Artikel')
-                        ->relationship('category', 'name')
-                        ->required()
-                        ->preload()
-                        ->searchable(),
-                    Select::make('author_id')
-                        ->label('Penulis')
-                        ->relationship(
-                            name: 'author',
-                            titleAttribute: 'name',
-                            modifyQueryUsing: fn (Builder $query): Builder => $query->whereIn('role', ['super_admin', 'editor'])->where('is_active', true),
-                        )
-                        ->default(fn () => Auth::id())
-                        ->required()
-                        ->preload()
-                        ->searchable(),
-                    Textarea::make('excerpt')
-                        ->label('Ringkasan (Excerpt)')
-                        ->required()
-                        ->maxLength(160)
-                        ->rows(2)
-                        ->helperText('Maksimal 160 karakter. Digunakan pada daftar artikel dan meta description.')
-                        ->columnSpanFull(),
-                    OptimizedFileUpload::configureRichEditor(
-                        RichEditor::make('body')
-                            ->label('Isi Artikel')
-                            ->required()
-                            ->columnSpanFull(),
-                        directory: ArticleMediaService::IMAGE_DIRECTORY.'/content',
-                        maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
-                    ),
-                ]),
+                    // Kolom utama (kiri): fokus menulis judul, ringkasan, dan isi artikel
+                    Group::make()
+                        ->columnSpan(['lg' => 2])
+                        ->schema([
+                            Section::make('Tulis Artikel')
+                                ->description('Isi judul, ringkasan singkat, dan konten utama. Anda bisa menyisipkan gambar langsung di dalam isi artikel.')
+                                ->icon(Heroicon::OutlinedDocumentText)
+                                ->schema([
+                                    TextInput::make('title')
+                                        ->label('Judul Artikel')
+                                        ->placeholder('cth: Tips Memilih Potongan Ayam untuk Usaha Katering')
+                                        ->required()
+                                        ->maxLength(100)
+                                        ->live(debounce: 300)
+                                        ->hint(fn (?string $state): string => mb_strlen((string) $state).' / 100 karakter')
+                                        ->afterStateUpdated(fn ($state, callable $set, ?string $operation) => $operation === 'create' && filled($state) ? $set('slug', Str::slug((string) $state)) : null),
+                                    Textarea::make('excerpt')
+                                        ->label('Ringkasan Singkat (Excerpt)')
+                                        ->placeholder('Tulis 1–2 kalimat ringkas yang menggambarkan isi artikel...')
+                                        ->required()
+                                        ->maxLength(160)
+                                        ->rows(3)
+                                        ->live(debounce: 300)
+                                        ->hint(fn (?string $state): string => mb_strlen((string) $state).' / 160 karakter')
+                                        ->helperText('Tampil pada kartu daftar artikel, beranda, dan meta description SEO.'),
+                                    OptimizedFileUpload::configureRichEditor(
+                                        RichEditor::make('body')
+                                            ->label('Isi Artikel')
+                                            ->placeholder('Mulai tulis isi artikel di sini...')
+                                            ->required()
+                                            ->minHeight('26rem')
+                                            ->toolbarButtons([
+                                                ['h2', 'h3', 'paragraph'],
+                                                ['bold', 'italic', 'underline', 'strike'],
+                                                ['bulletList', 'orderedList', 'blockquote'],
+                                                ['link', 'table', 'horizontalRule'],
+                                                ['attachFiles'],
+                                                ['clearFormatting', 'undo', 'redo'],
+                                            ])
+                                            ->tools([
+                                                RichEditorTool::make('attachFiles')
+                                                    ->label('Sisipkan Gambar')
+                                                    ->hiddenLabel(false)
+                                                    ->action(arguments: '{ alt: $getEditor().getAttributes(\'image\')?.alt, id: $getEditor().getAttributes(\'image\')?.id, src: $getEditor().getAttributes(\'image\')?.src }')
+                                                    ->activeKey('image')
+                                                    ->icon(Heroicon::OutlinedPhoto),
+                                            ])
+                                            ->getFileAttachmentUrlUsing(
+                                                fn (mixed $file): ?string => is_string($file) ? Article::resolveMediaUrl($file) : null
+                                            )
+                                            ->helperText('Klik tombol "Sisipkan Gambar" di toolbar (atau tarik & lepas file gambar ke editor) untuk menambahkan foto ke dalam isi artikel. Format JPG, PNG, atau WebP (maks. 2 MB), otomatis dikonversi ke WebP.'),
+                                        directory: ArticleMediaService::IMAGE_DIRECTORY.'/content',
+                                        maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
+                                        allowedMimesOverride: ArticleMediaService::ALLOWED_MIMES,
+                                    ),
+                                ]),
+                        ]),
 
-            Section::make('Gambar Utama & Thumbnail')
-                ->columns(2)
-                ->schema([
-                    OptimizedFileUpload::configureImage(
-                        FileUpload::make('image_path')
-                            ->label('Gambar Utama')
-                            ->image()
-                            ->helperText('Format JPG, PNG, atau WebP (maks. 2 MB). Dikonversi otomatis ke WebP untuk halaman detail dan Open Graph.'),
-                        directory: ArticleMediaService::IMAGE_DIRECTORY,
-                        maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
-                        allowedMimesOverride: ArticleMediaService::ALLOWED_MIMES,
-                    ),
-                    OptimizedFileUpload::configureThumbnail(
-                        FileUpload::make('thumbnail_path')
-                            ->label('Thumbnail Kustom (Opsional)')
-                            ->image()
-                            ->helperText('Rasio 16:9 (600×338 px, WebP). Kosongkan agar dibuat otomatis dari gambar utama. Jika diisi manual, thumbnail tidak akan ditimpa saat gambar utama diganti.'),
-                        directory: ArticleMediaService::THUMBNAIL_DIRECTORY,
-                        width: Article::THUMBNAIL_WIDTH,
-                        height: Article::THUMBNAIL_HEIGHT,
-                        maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
-                        allowedMimes: ArticleMediaService::ALLOWED_MIMES,
-                    ),
-                    TextInput::make('image_alt')
-                        ->label('Teks Alternatif Gambar (Alt Text)')
-                        ->maxLength(160)
-                        ->placeholder('cth: Proses penyimpanan dingin di fasilitas RPA')
-                        ->helperText('Membantu aksesibilitas dan SEO. Jika kosong akan menggunakan judul artikel.'),
-                    TextEntry::make('thumbnail_mode')
-                        ->label('Sumber Thumbnail Saat Ini')
-                        ->state(fn (?Article $record): string => $record?->is_thumbnail_manual
-                            ? 'Unggahan Manual (tidak ditimpa saat gambar utama diganti)'
-                            : 'Otomatis 16:9 (600×338 px WebP dari gambar utama)'),
-                ]),
+                    // Panel samping (kanan): publikasi, kategori, gambar, dan pengaturan lanjutan
+                    Group::make()
+                        ->columnSpan(['lg' => 1])
+                        ->schema([
+                            Section::make('Status & Publikasi')
+                                ->icon(Heroicon::OutlinedPaperAirplane)
+                                ->schema([
+                                    ToggleButtons::make('status')
+                                        ->label('Status Artikel')
+                                        ->options(Article::STATUSES)
+                                        ->icons([
+                                            Article::STATUS_DRAFT => Heroicon::OutlinedPencilSquare,
+                                            Article::STATUS_SCHEDULED => Heroicon::OutlinedClock,
+                                            Article::STATUS_PUBLISHED => Heroicon::OutlinedCheckCircle,
+                                        ])
+                                        ->colors([
+                                            Article::STATUS_DRAFT => 'gray',
+                                            Article::STATUS_SCHEDULED => 'warning',
+                                            Article::STATUS_PUBLISHED => 'success',
+                                        ])
+                                        ->default(Article::STATUS_DRAFT)
+                                        ->inline()
+                                        ->required()
+                                        ->live(),
+                                    DateTimePicker::make('published_at')
+                                        ->label('Waktu Terbit (WIB)')
+                                        ->timezone('Asia/Jakarta')
+                                        ->seconds(false)
+                                        ->native(false)
+                                        ->required(fn (Get $get): bool => $get('status') === Article::STATUS_SCHEDULED)
+                                        ->visible(fn (Get $get): bool => in_array($get('status'), [Article::STATUS_SCHEDULED, Article::STATUS_PUBLISHED], true))
+                                        ->helperText('Untuk status Terjadwal, artikel otomatis tampil publik setelah waktu ini.'),
+                                    Select::make('category_id')
+                                        ->label('Kategori Artikel')
+                                        ->relationship('category', 'name')
+                                        ->required()
+                                        ->preload()
+                                        ->searchable()
+                                        ->createOptionForm([
+                                            TextInput::make('name')
+                                                ->label('Nama Kategori')
+                                                ->required()
+                                                ->maxLength(120)
+                                                ->live(onBlur: true)
+                                                ->afterStateUpdated(fn ($state, callable $set) => filled($state) ? $set('slug', Str::slug((string) $state)) : null),
+                                            TextInput::make('slug')
+                                                ->label('Slug URL')
+                                                ->required()
+                                                ->unique('categories', 'slug')
+                                                ->maxLength(140),
+                                        ]),
+                                    Select::make('author_id')
+                                        ->label('Penulis')
+                                        ->relationship(
+                                            name: 'author',
+                                            titleAttribute: 'name',
+                                            modifyQueryUsing: fn (Builder $query): Builder => $query->whereIn('role', ['super_admin', 'editor'])->where('is_active', true),
+                                        )
+                                        ->default(fn () => Auth::id())
+                                        ->required()
+                                        ->preload()
+                                        ->searchable(),
+                                ]),
 
-            Section::make('Produk Terkait (Opsional)')
-                ->schema([
-                    Select::make('products')
-                        ->label('Produk Terkait')
-                        ->relationship('products', 'name')
-                        ->multiple()
-                        ->preload()
-                        ->searchable()
-                        ->helperText('Jika dipilih, halaman detail artikel akan menampilkan tombol permintaan penawaran dengan nama produk terisi otomatis.'),
-                ]),
+                            Section::make('Gambar Utama')
+                                ->description('Dipakai di halaman detail dan pratinjau media sosial (Open Graph).')
+                                ->icon(Heroicon::OutlinedPhoto)
+                                ->schema([
+                                    OptimizedFileUpload::configureImage(
+                                        FileUpload::make('image_path')
+                                            ->label('Foto Utama')
+                                            ->image()
+                                            ->imagePreviewHeight('170')
+                                            ->helperText('JPG, PNG, atau WebP (maks. 2 MB). Otomatis dikompres ke WebP.'),
+                                        directory: ArticleMediaService::IMAGE_DIRECTORY,
+                                        maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
+                                        allowedMimesOverride: ArticleMediaService::ALLOWED_MIMES,
+                                    ),
+                                    TextInput::make('image_alt')
+                                        ->label('Teks Alternatif (Alt Text)')
+                                        ->maxLength(160)
+                                        ->placeholder('cth: Penyimpanan dingin di fasilitas RPA')
+                                        ->helperText('Jika kosong, memakai judul artikel.'),
+                                    TextEntry::make('thumbnail_mode')
+                                        ->label('Status Thumbnail Kartu')
+                                        ->badge()
+                                        ->color(fn (?Article $record): string => $record?->is_thumbnail_manual ? 'warning' : 'success')
+                                        ->state(fn (?Article $record): string => $record?->is_thumbnail_manual
+                                            ? 'Unggahan Manual (tidak ditimpa)'
+                                            : 'Otomatis 16:9 (600×338 px WebP)'),
+                                ]),
 
-            Section::make('Publikasi & Penjadwalan')
-                ->columns(2)
-                ->schema([
-                    Select::make('status')
-                        ->label('Status Artikel')
-                        ->options(Article::STATUSES)
-                        ->default(Article::STATUS_DRAFT)
-                        ->required()
-                        ->live(),
-                    DateTimePicker::make('published_at')
-                        ->label('Waktu Terbit (WIB)')
-                        ->timezone('Asia/Jakarta')
-                        ->seconds(false)
-                        ->native(false)
-                        ->required(fn (Get $get): bool => $get('status') === Article::STATUS_SCHEDULED)
-                        ->visible(fn (Get $get): bool => in_array($get('status'), [Article::STATUS_SCHEDULED, Article::STATUS_PUBLISHED], true))
-                        ->helperText('Untuk status Terjadwal, artikel otomatis tampil publik setelah waktu ini terlewati.'),
+                            Section::make('Thumbnail Kustom (Opsional)')
+                                ->description('Isi hanya jika ingin thumbnail kartu berbeda dari gambar utama.')
+                                ->collapsible()
+                                ->collapsed(fn (?Article $record): bool => ! ($record->is_thumbnail_manual ?? false))
+                                ->schema([
+                                    OptimizedFileUpload::configureThumbnail(
+                                        FileUpload::make('thumbnail_path')
+                                            ->label('Unggah Thumbnail 16:9')
+                                            ->image()
+                                            ->imagePreviewHeight('140')
+                                            ->helperText('JPG, PNG, atau WebP (maks. 2 MB). Otomatis di-crop 600×338 px WebP.'),
+                                        directory: ArticleMediaService::THUMBNAIL_DIRECTORY,
+                                        width: Article::THUMBNAIL_WIDTH,
+                                        height: Article::THUMBNAIL_HEIGHT,
+                                        maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
+                                        allowedMimes: ArticleMediaService::ALLOWED_MIMES,
+                                    ),
+                                ]),
+
+                            Section::make('Produk Terkait & URL')
+                                ->description('Opsional — tautkan produk agar tombol penawaran terisi otomatis.')
+                                ->collapsible()
+                                ->schema([
+                                    Select::make('products')
+                                        ->label('Produk Terkait')
+                                        ->relationship('products', 'name')
+                                        ->multiple()
+                                        ->preload()
+                                        ->searchable(),
+                                    TextInput::make('slug')
+                                        ->label('Slug URL')
+                                        ->required()
+                                        ->unique(ignoreRecord: true)
+                                        ->maxLength(180)
+                                        ->prefix('/artikel/')
+                                        ->helperText('Otomatis dibuat dari judul saat artikel baru dibuat.'),
+                                ]),
+                        ]),
                 ]),
         ]);
     }

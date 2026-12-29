@@ -198,6 +198,13 @@ class Article extends Model
         return $this->published_at ?? $this->created_at;
     }
 
+    public function readingTimeMinutes(): int
+    {
+        $words = str_word_count(strip_tags((string) $this->body));
+
+        return max(1, (int) ceil($words / 200));
+    }
+
     public function ogImageMimeType(): string
     {
         $path = strtolower((string) ($this->image_path ?? ''));

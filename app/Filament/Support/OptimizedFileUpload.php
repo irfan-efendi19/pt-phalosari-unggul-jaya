@@ -183,6 +183,8 @@ class OptimizedFileUpload
     /**
      * Configure a Filament RichEditor component so uploaded image attachments
      * are automatically converted and compressed to WebP via ImageOptimizer.
+     *
+     * @param  array<int, string>|null  $allowedMimesOverride
      */
     public static function configureRichEditor(
         RichEditor $editor,
@@ -191,19 +193,21 @@ class OptimizedFileUpload
         ?int $maxWidth = null,
         ?int $quality = null,
         ?int $maxUploadKb = null,
+        ?array $allowedMimesOverride = null,
     ): RichEditor {
         $targetDisk = MediaDiskResolver::publicDisk($disk);
         /** @var array<int, string> $allowedMimes */
-        $allowedMimes = config('image.allowed_mimes', []);
+        $allowedMimes = $allowedMimesOverride ?? config('image.allowed_mimes', []);
         $effectiveMaxUploadKb = $maxUploadKb ?? (int) config('image.max_upload_kb', 10240);
 
         return $editor
+            ->fileAttachments(true)
             ->fileAttachmentsDisk($targetDisk)
             ->fileAttachmentsDirectory($directory)
             ->fileAttachmentsVisibility('public')
             ->fileAttachmentsAcceptedFileTypes($allowedMimes)
             ->fileAttachmentsMaxSize($effectiveMaxUploadKb)
-            ->saveUploadedFileAttachmentUsing(function (RichEditor $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality, $effectiveMaxUploadKb): string {
+            ->saveUploadedFileAttachmentUsing(function (RichEditor $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality, $effectiveMaxUploadKb, $allowedMimesOverride): string {
                 try {
                     return app(ImageOptimizer::class)->store(
                         file: $file,
@@ -212,6 +216,7 @@ class OptimizedFileUpload
                         maxWidth: $maxWidth,
                         quality: $quality,
                         maxUploadKb: $effectiveMaxUploadKb,
+                        allowedMimes: $allowedMimesOverride,
                     );
                 } catch (ImageOptimizationException $exception) {
                     static::notifyAndFail($component->getStatePath(), $exception->getMessage());

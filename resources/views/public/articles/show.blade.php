@@ -50,11 +50,29 @@
 @section('content')
     @php
         $publishedDate = $article->effective_published_at?->copy()->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d F Y');
+        $readingTime = $article->readingTimeMinutes();
+        $authorName = $article->author?->name;
+        $authorInitial = $authorName ? strtoupper(mb_substr($authorName, 0, 1)) : 'P';
         $shareUrl = route('articles.show', $article);
         $whatsappShareText = $article->title . ' — ' . $shareUrl;
         $waShareHref = 'https://wa.me/?text=' . rawurlencode($whatsappShareText);
         $fbShareHref = 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode($shareUrl);
+        $xShareHref = 'https://x.com/intent/tweet?url=' . rawurlencode($shareUrl) . '&text=' . rawurlencode($article->title);
+        $linkedinShareHref = 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($shareUrl);
     @endphp
+
+    {{-- Reading Progress Bar --}}
+    <div x-data="{ progress: 0 }"
+         @scroll.window="
+            const doc = document.documentElement;
+            const total = doc.scrollHeight - doc.clientHeight;
+            progress = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+         "
+         aria-hidden="true"
+         class="fixed left-0 right-0 top-0 z-50 h-1 bg-transparent pointer-events-none">
+        <div class="h-full bg-gradient-to-r from-brand-bright via-brand to-highlight transition-[width] duration-75"
+             :style="'width: ' + progress + '%'"></div>
+    </div>
 
     @if($isPreview)
         <div class="border-b border-amber-brand/30 bg-amber-soft text-amber-deep">
@@ -73,78 +91,107 @@
         </div>
     @endif
 
-    <article class="relative isolate overflow-hidden bg-gradient-to-b from-[#DFF1FC]/60 via-canvas to-canvas">
+    <article class="relative isolate overflow-hidden bg-gradient-to-b from-[#D9F0FC]/80 via-canvas to-canvas">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-            <div class="puj-dot-grid puj-mask-fade-center absolute inset-0 opacity-30"></div>
+            <div class="puj-dot-grid puj-mask-fade-center absolute inset-0 opacity-35"></div>
+            <div class="absolute -left-24 top-10 h-80 w-80 rounded-full bg-brand-sky/25 blur-3xl"></div>
+            <div class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-highlight/15 blur-3xl"></div>
         </div>
 
-        <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-            {{-- Breadcrumb --}}
+        {{-- Header & Breadcrumb --}}
+        <div class="mx-auto max-w-4xl px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pt-12">
             <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted">
-                <a href="{{ route('home') }}" class="transition hover:text-brand">Beranda</a>
-                <i class="fa-solid fa-chevron-right text-[9px] opacity-50"></i>
-                <a href="{{ route('articles.index') }}" class="transition hover:text-brand">Artikel</a>
+                <a href="{{ route('home') }}" class="rounded-full px-2.5 py-1 transition hover:bg-white/70 hover:text-brand">Beranda</a>
+                <i class="fa-solid fa-chevron-right text-[9px] opacity-45"></i>
+                <a href="{{ route('articles.index') }}" class="rounded-full px-2.5 py-1 transition hover:bg-white/70 hover:text-brand">Artikel</a>
                 @if($article->category)
-                    <i class="fa-solid fa-chevron-right text-[9px] opacity-50"></i>
-                    <a href="{{ route('articles.category', $article->category) }}" class="transition hover:text-brand">{{ $article->category->name }}</a>
+                    <i class="fa-solid fa-chevron-right text-[9px] opacity-45"></i>
+                    <a href="{{ route('articles.category', $article->category) }}" class="rounded-full px-2.5 py-1 font-semibold text-brand transition hover:bg-white/70">{{ $article->category->name }}</a>
                 @endif
             </nav>
 
-            {{-- Article Header --}}
-            <header>
-                @if($article->category)
-                    <a href="{{ route('articles.category', $article->category) }}"
-                       class="inline-flex items-center rounded-full bg-brand px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-brand-dark">
-                        {{ $article->category->name }}
-                    </a>
+            <header data-aos="fade-up" class="overflow-hidden rounded-3xl border border-hairline bg-surface shadow-[0_14px_42px_rgba(16,78,124,0.09)]">
+                @if($article->image_url)
+                    <figure>
+                        <div class="relative aspect-video w-full overflow-hidden bg-stone-band sm:aspect-[21/9]">
+                            <img src="{{ $article->image_url }}"
+                                 alt="{{ $article->display_image_alt }}"
+                                 class="h-full w-full object-cover">
+                            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-ink/5 to-transparent"></div>
+                            @if($article->category)
+                                <a href="{{ route('articles.category', $article->category) }}"
+                                   class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-brand shadow-xs backdrop-blur-xs transition hover:bg-white sm:left-5 sm:top-5">
+                                    <i class="fa-solid fa-tag text-[9px]"></i>
+                                    {{ $article->category->name }}
+                                </a>
+                            @endif
+                            <span class="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-full bg-ink/65 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-xs">
+                                <i class="fa-regular fa-clock text-[9px]"></i>
+                                {{ $readingTime }} mnt
+                            </span>
+                        </div>
+                        @if(filled($article->image_alt))
+                            <figcaption class="flex items-center justify-center gap-2 border-t border-hairline bg-stone-band/50 px-4 py-2.5 text-center text-xs text-ink-muted">
+                                <i class="fa-regular fa-image text-brand/70"></i>
+                                <span>{{ $article->image_alt }}</span>
+                            </figcaption>
+                        @endif
+                    </figure>
                 @endif
 
-                <h1 class="mt-4 text-balance text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
-                    {{ $article->title }}
-                </h1>
-
-                <p class="mt-3 text-pretty text-base leading-relaxed text-ink-muted sm:text-lg">
-                    {{ $article->excerpt }}
-                </p>
-
-                <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-hairline py-3.5 text-xs text-ink-muted">
-                    @if($article->author)
-                        <span class="inline-flex items-center gap-1.5 font-semibold text-ink">
-                            <i class="fa-regular fa-user text-brand"></i>
-                            {{ $article->author->name }}
-                        </span>
+                <div class="p-6 sm:p-8 lg:p-10">
+                    @if(! $article->image_url && $article->category)
+                        <a href="{{ route('articles.category', $article->category) }}"
+                           class="puj-highlight-block text-[11px] uppercase tracking-[0.14em] transition hover:-translate-y-0.5">
+                            {{ $article->category->name }}
+                        </a>
                     @endif
-                    @if($publishedDate)
-                        <span class="inline-flex items-center gap-1.5 font-mono">
-                            <i class="fa-regular fa-calendar text-brand"></i>
-                            <time datetime="{{ $article->effective_published_at?->toAtomString() }}">{{ $publishedDate }}</time>
-                        </span>
+
+                    <h1 class="text-balance text-3xl font-extrabold leading-[1.16] tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
+                        {{ $article->title }}
+                    </h1>
+
+                    @if(filled($article->excerpt))
+                        <p class="mt-4 text-pretty text-base leading-relaxed text-ink-muted sm:text-lg">
+                            {{ $article->excerpt }}
+                        </p>
                     @endif
+
+                    <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-hairline pt-5 text-xs">
+                        @if($authorName)
+                            <span class="inline-flex items-center gap-2 font-bold text-ink">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft font-mono text-xs font-extrabold text-brand ring-1 ring-brand/15">
+                                    {{ $authorInitial }}
+                                </span>
+                                {{ $authorName }}
+                            </span>
+                        @endif
+                        @if($publishedDate)
+                            <span class="inline-flex items-center gap-1.5 font-mono font-semibold text-ink-muted">
+                                <i class="fa-regular fa-calendar text-brand"></i>
+                                <time datetime="{{ $article->effective_published_at?->toAtomString() }}">{{ $publishedDate }}</time>
+                            </span>
+                        @endif
+                        @if(! $article->image_url)
+                            <span class="inline-flex items-center gap-1.5 font-mono font-semibold text-ink-muted">
+                                <i class="fa-regular fa-clock text-brand"></i>
+                                {{ $readingTime }} menit baca
+                            </span>
+                        @endif
+                    </div>
                 </div>
             </header>
+        </div>
 
-            {{-- Main Hero Image (uses full image_path per PRD) --}}
-            @if($article->image_url)
-                <figure class="mt-8 overflow-hidden rounded-3xl border border-hairline bg-surface shadow-[0_12px_34px_rgba(16,78,124,0.08)]">
-                    <img src="{{ $article->image_url }}"
-                         alt="{{ $article->display_image_alt }}"
-                         class="max-h-[34rem] w-full object-cover">
-                    @if(filled($article->image_alt))
-                        <figcaption class="border-t border-hairline bg-stone-band/50 px-5 py-2.5 text-xs text-ink-muted">
-                            {{ $article->image_alt }}
-                        </figcaption>
-                    @endif
-                </figure>
-            @endif
-
-            {{-- Sanitized Article Body --}}
-            <div class="mt-8 rounded-3xl border border-hairline bg-surface p-6 shadow-xs sm:p-8 lg:p-10">
-                <div class="puj-article-content">
+        {{-- Sanitized Article Body --}}
+        <div class="mx-auto max-w-4xl px-4 pb-10 sm:px-6 lg:px-8 lg:pb-12">
+            <div class="rounded-3xl border border-hairline bg-surface p-6 shadow-[0_14px_38px_rgba(16,78,124,0.06)] sm:p-10 lg:p-12">
+                <div class="puj-article-content mx-auto max-w-3xl">
                     {!! $article->sanitized_body !!}
                 </div>
 
-                {{-- Share Buttons --}}
-                <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6"
+                {{-- Share Buttons (icon-only) --}}
+                <div class="mx-auto mt-12 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-t border-hairline pt-7"
                      x-data="{
                         copied: false,
                         copyLink() {
@@ -166,66 +213,101 @@
                             }
                         }
                      }">
-                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-ink-muted">Bagikan Artikel</span>
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <a href="{{ $waShareHref }}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 rounded-full bg-verified px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-600">
-                            <i class="fa-brands fa-whatsapp text-sm"></i>
-                            <span>WhatsApp</span>
-                        </a>
-                        <a href="{{ $fbShareHref }}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-4 py-2 text-xs font-bold text-white transition hover:brightness-95">
-                            <i class="fa-brands fa-facebook-f text-xs"></i>
-                            <span>Facebook</span>
-                        </a>
-                        <button type="button"
-                                @click="copyLink()"
-                                class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-hairline bg-canvas px-4 py-2 text-xs font-bold text-ink transition hover:border-brand-bright hover:text-brand">
-                            <i class="fa-solid" :class="copied ? 'fa-check text-verified' : 'fa-link'"></i>
-                            <span x-text="copied ? 'Tautan Tersalin!' : 'Salin Tautan'">Salin Tautan</span>
-                        </button>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-bold uppercase tracking-wider text-ink-muted">Bagikan Artikel</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <a href="{{ $fbShareHref }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Bagikan ke Facebook"
+                               title="Bagikan ke Facebook"
+                               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1877F2] text-sm text-white shadow-xs transition hover:-translate-y-0.5 hover:brightness-95">
+                                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                            <a href="{{ $waShareHref }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Bagikan ke WhatsApp"
+                               title="Bagikan ke WhatsApp"
+                               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-verified text-base text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-emerald-600">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                            <a href="{{ $xShareHref }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Bagikan ke X"
+                               title="Bagikan ke X"
+                               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink text-sm text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-ink/85">
+                                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                            </a>
+                            <a href="{{ $linkedinShareHref }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Bagikan ke LinkedIn"
+                               title="Bagikan ke LinkedIn"
+                               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0A66C2] text-sm text-white shadow-xs transition hover:-translate-y-0.5 hover:brightness-95">
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <button type="button"
+                                    @click="copyLink()"
+                                    :aria-label="copied ? 'Tautan tersalin' : 'Salin tautan'"
+                                    :title="copied ? 'Tautan tersalin!' : 'Salin tautan'"
+                                    :class="copied ? 'border-verified bg-verified-soft text-verified' : 'border-hairline bg-canvas text-ink hover:border-brand-bright hover:text-brand'"
+                                    class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border text-sm shadow-xs transition hover:-translate-y-0.5">
+                                <i class="fa-solid" :class="copied ? 'fa-check' : 'fa-link'" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
+
+                    <a href="{{ route('articles.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand transition hover:text-brand-dark">
+                        <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                        <span>Semua Artikel</span>
+                    </a>
                 </div>
             </div>
 
             {{-- Related Products & Quote CTA --}}
             @if($article->products->isNotEmpty())
-                <section class="mt-10 rounded-3xl border border-brand-bright/30 bg-gradient-to-br from-brand-soft via-surface to-stone-band p-6 shadow-xs sm:p-8">
-                    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <section class="mt-10 overflow-hidden rounded-3xl border border-brand-bright/30 bg-gradient-to-br from-brand-soft via-surface to-stone-band p-6 shadow-[0_12px_34px_rgba(16,78,124,0.08)] sm:p-8">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <span class="puj-highlight-block text-[11px] uppercase tracking-wider">Produk Terkait</span>
-                            <h2 class="mt-2.5 text-xl font-extrabold text-ink sm:text-2xl">Butuh Pasokan Produk Terkait?</h2>
+                            <h2 class="mt-3 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Butuh Pasokan Produk Terkait?</h2>
+                            <p class="mt-1 text-xs text-ink-muted sm:text-sm">Klik Minta Penawaran — nama produk akan terisi otomatis di formulir RFQ kami.</p>
                         </div>
-                        <a href="{{ route('products.index') }}" class="text-xs font-bold text-brand hover:text-brand-dark">
+                        <a href="{{ route('products.index') }}" class="shrink-0 text-xs font-bold text-brand hover:text-brand-dark">
                             Lihat semua katalog &rarr;
                         </a>
                     </div>
 
-                    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                    <div class="mt-6 grid gap-4 sm:grid-cols-2">
                         @foreach($article->products as $product)
-                            <div class="flex flex-col justify-between gap-4 rounded-2xl border border-hairline bg-surface p-4 shadow-xs">
-                                <div>
-                                    @if($product->category)
-                                        <span class="rounded-full bg-stone-band px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-brand">
-                                            {{ $product->category->name }}
-                                        </span>
-                                    @endif
-                                    <h3 class="mt-2 text-base font-extrabold text-ink">
-                                        <a href="{{ route('products.show', $product) }}" class="transition hover:text-brand">
-                                            {{ $product->name }}
+                            <div class="group flex flex-col justify-between gap-4 rounded-2xl border border-hairline bg-surface p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-bright/60 hover:shadow-md">
+                                <div class="flex items-start gap-3.5">
+                                    @if($product->thumbnail_url)
+                                        <a href="{{ route('products.show', $product) }}" class="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-hairline bg-stone-band">
+                                            <img src="{{ $product->thumbnail_url }}" alt="{{ $product->name }}" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
                                         </a>
-                                    </h3>
-                                    @if($product->short_description)
-                                        <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">
-                                            {{ $product->short_description }}
-                                        </p>
                                     @endif
+                                    <div class="min-w-0">
+                                        @if($product->category)
+                                            <span class="rounded-full bg-stone-band px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-brand">
+                                                {{ $product->category->name }}
+                                            </span>
+                                        @endif
+                                        <h3 class="mt-1.5 text-base font-extrabold leading-snug text-ink">
+                                            <a href="{{ route('products.show', $product) }}" class="transition hover:text-brand">
+                                                {{ $product->name }}
+                                            </a>
+                                        </h3>
+                                        @if($product->short_description)
+                                            <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                                                {{ $product->short_description }}
+                                            </p>
+                                        @endif
+                                    </div>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-2 pt-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline/80 pt-3.5">
                                     <a href="{{ route('contact', ['produk' => $product->name]) }}#form-penawaran"
                                        class="puj-action-pill puj-action-pill-solid !px-4 !py-2 !text-xs">
                                         <span class="puj-action-pill-icon !h-5 !w-5"><i class="fa-solid fa-arrow-right"></i></span>
@@ -245,8 +327,8 @@
 
     {{-- Related Articles (max 3 in same category) --}}
     @if($relatedArticles->isNotEmpty())
-        <section class="border-t border-hairline bg-stone-band/60">
-            <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <section class="border-t border-hairline bg-stone-band/65">
+            <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
                 <div class="flex flex-col items-start justify-between gap-4 pb-6 md:flex-row md:items-end">
                     <div>
                         <span class="puj-highlight-block text-xs uppercase tracking-wider">Bacaan Lainnya</span>

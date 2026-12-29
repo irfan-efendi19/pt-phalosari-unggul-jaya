@@ -488,7 +488,7 @@
 
     /* Rendered sanitized HTML article content */
     .puj-article-content {
-        @apply text-ink-muted text-[15px] leading-relaxed sm:text-base;
+        @apply text-ink-muted text-[15.5px] leading-[1.82] sm:text-[16.5px];
     }
 
     .puj-article-content > :first-child {
@@ -500,35 +500,40 @@
     }
 
     .puj-article-content p {
-        @apply my-4;
+        @apply my-5;
     }
 
     .puj-article-content h2 {
-        @apply text-ink mt-8 mb-3 text-xl font-extrabold tracking-tight sm:text-2xl;
+        @apply text-ink border-brand mt-10 mb-4 border-l-4 pl-3.5 text-xl leading-snug font-extrabold tracking-tight sm:text-2xl;
     }
 
     .puj-article-content h3 {
-        @apply text-ink mt-6 mb-2.5 text-lg font-extrabold tracking-tight sm:text-xl;
+        @apply text-ink mt-8 mb-3 text-lg leading-snug font-extrabold tracking-tight sm:text-xl;
     }
 
     .puj-article-content h4 {
-        @apply text-ink mt-5 mb-2 text-base font-bold;
+        @apply text-ink mt-6 mb-2 text-base font-bold;
     }
 
     .puj-article-content ul {
-        @apply my-4 list-disc space-y-1.5 pl-6;
+        @apply my-5 list-disc space-y-2 pl-6;
     }
 
     .puj-article-content ol {
-        @apply my-4 list-decimal space-y-1.5 pl-6;
+        @apply my-5 list-decimal space-y-2 pl-6;
+    }
+
+    .puj-article-content li::marker {
+        color: var(--color-brand);
+        font-weight: 700;
     }
 
     .puj-article-content blockquote {
-        @apply border-brand bg-brand-soft/60 text-ink my-6 rounded-r-2xl border-l-4 px-5 py-3.5 italic;
+        @apply border-brand bg-brand-soft/70 text-ink my-7 rounded-r-2xl border-l-4 px-6 py-4 text-[16px] font-medium italic shadow-xs;
     }
 
     .puj-article-content a {
-        @apply text-brand decoration-brand/40 hover:text-brand-dark font-semibold underline underline-offset-2 transition;
+        @apply text-brand decoration-brand/40 hover:text-brand-dark font-semibold underline underline-offset-3 transition;
     }
 
     .puj-article-content strong,
@@ -537,31 +542,31 @@
     }
 
     .puj-article-content img {
-        @apply border-hairline my-6 h-auto max-w-full rounded-2xl border shadow-xs;
+        @apply border-hairline mx-auto my-7 h-auto max-w-full rounded-2xl border shadow-[0_12px_30px_rgba(16,78,124,0.10)];
     }
 
     .puj-article-content hr {
-        @apply border-hairline my-8;
+        @apply border-hairline my-10;
     }
 
     .puj-article-content table {
-        @apply border-hairline my-6 w-full border-collapse overflow-hidden rounded-xl border text-left text-sm;
+        @apply border-hairline my-7 block w-full border-collapse overflow-x-auto rounded-2xl border text-left text-sm shadow-xs sm:table;
     }
 
     .puj-article-content th {
-        @apply bg-stone-band text-ink border-hairline border px-3.5 py-2.5 font-bold;
+        @apply bg-stone-band text-ink border-hairline border px-4 py-3 font-bold;
     }
 
     .puj-article-content td {
-        @apply border-hairline border px-3.5 py-2.5;
+        @apply border-hairline border px-4 py-3;
     }
 
     .puj-article-content pre {
-        @apply bg-ink my-5 overflow-x-auto rounded-2xl p-4 text-xs text-sky-50;
+        @apply bg-ink my-6 overflow-x-auto rounded-2xl p-5 text-xs leading-relaxed text-sky-50 shadow-sm;
     }
 
     .puj-article-content code {
-        @apply bg-stone-band text-brand rounded px-1.5 py-0.5 text-[13px];
+        @apply bg-stone-band text-brand rounded-md px-1.5 py-0.5 text-[13.5px] font-medium;
     }
 
     .puj-article-content pre code {

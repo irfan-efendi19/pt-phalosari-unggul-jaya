@@ -36,6 +36,16 @@ test('only super admin and editor can access article and category admin resource
         ->and(CategoryResource::canEdit($category))->toBeTrue()
         ->and(CategoryResource::canDelete($category))->toBeFalse(); // still has article
     $this->get('/admin/articles')->assertOk();
+    $this->get('/admin/articles/create')->assertOk()
+        ->assertSee('Tulis Artikel')
+        ->assertSee('data-rich-editor-tool="attachFiles"', false)
+        ->assertSee('Sisipkan Gambar');
+    $this->get("/admin/articles/{$article->id}/edit")->assertOk()
+        ->assertSee('Status & Publikasi')
+        ->assertSee('Gambar Utama')
+        ->assertSee('Thumbnail Kustom')
+        ->assertSee('data-rich-editor-tool="attachFiles"', false)
+        ->assertSee('Sisipkan Gambar');
     $this->get('/admin/categories')->assertOk();
 
     // Editor allowed
@@ -45,6 +55,16 @@ test('only super admin and editor can access article and category admin resource
         ->and(ArticleResource::canCreate())->toBeTrue()
         ->and(CategoryResource::canViewAny())->toBeTrue();
     $this->get('/admin/articles')->assertOk();
+    $this->get('/admin/articles/create')->assertOk()
+        ->assertSee('Tulis Artikel')
+        ->assertSee('data-rich-editor-tool="attachFiles"', false)
+        ->assertSee('Sisipkan Gambar');
+    $this->get("/admin/articles/{$article->id}/edit")->assertOk()
+        ->assertSee('Status & Publikasi')
+        ->assertSee('Gambar Utama')
+        ->assertSee('Thumbnail Kustom')
+        ->assertSee('data-rich-editor-tool="attachFiles"', false)
+        ->assertSee('Sisipkan Gambar');
     $this->get('/admin/categories')->assertOk();
 
     // Sales denied
@@ -193,7 +213,7 @@ test('article html sanitizer strips scripts event handlers and dangerous urls', 
 
     $dirty = '<p>Teks aman</p>'
         .'<script>alert("xss")</script>'
-        .'<img src="/storage/articles/foto.webp" alt="Foto" onerror="alert(1)">'
+        .'<img src="/storage/articles/content/foto.webp" alt="Foto" data-id="articles/content/foto.webp" onerror="alert(1)">'
         .'<a href="javascript:alert(1)" onclick="alert(2)">Klik</a>'
         .'<a href="https://rpa.phalosari.co.id">Tautan Aman</a>'
         .'<iframe src="https://evil.test"></iframe>';
@@ -203,6 +223,8 @@ test('article html sanitizer strips scripts event handlers and dangerous urls', 
     expect($clean)
         ->toContain('Teks aman')
         ->toContain('https://rpa.phalosari.co.id')
+        ->toContain('src="/storage/articles/content/foto.webp"')
+        ->toContain('data-id="articles/content/foto.webp"')
         ->not->toContain('<script')
         ->not->toContain('alert(')
         ->not->toContain('onerror')

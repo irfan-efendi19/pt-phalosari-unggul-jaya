@@ -41,7 +41,7 @@ class ArticleHtmlSanitizer
             ->allowElement('th', ['colspan', 'rowspan'])
             ->allowElement('td', ['colspan', 'rowspan'])
             ->allowElement('a', ['href', 'title', 'target', 'rel'])
-            ->allowElement('img', ['src', 'alt', 'title', 'width', 'height', 'loading'])
+            ->allowElement('img', ['src', 'alt', 'title', 'width', 'height', 'loading', 'data-id'])
             ->allowLinkSchemes(['http', 'https', 'mailto', 'tel'])
             ->allowMediaSchemes(['http', 'https'])
             ->allowRelativeLinks()
