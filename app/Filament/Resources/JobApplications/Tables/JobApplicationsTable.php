@@ -7,6 +7,7 @@ use App\Services\MediaDiskResolver;
 use App\Services\MediaStorageService;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -31,11 +32,14 @@ class JobApplicationsTable
                     ->searchable(),
                 TextColumn::make('jobOpening.title')
                     ->label('Lowongan')
-                    ->searchable(),
+                    ->searchable()
+                    ->placeholder('-'),
                 TextColumn::make('city')
-                    ->label('Domisili'),
+                    ->label('Domisili')
+                    ->placeholder('-'),
                 TextColumn::make('education')
-                    ->label('Pendidikan'),
+                    ->label('Pendidikan')
+                    ->placeholder('-'),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
@@ -49,8 +53,8 @@ class JobApplicationsTable
                     })
                     ->formatStateUsing(fn (string $state): string => JobApplication::STATUSES[$state] ?? ucfirst($state)),
                 TextColumn::make('created_at')
-                    ->label('Dikirim')
-                    ->dateTime('d M Y H:i')
+                    ->label('Dikirim (WIB)')
+                    ->dateTime('d M Y H:i', 'Asia/Jakarta')
                     ->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
@@ -80,7 +84,11 @@ class JobApplicationsTable
                             scope: 'private',
                         );
                     }),
-                EditAction::make(),
-            ]);
+                EditAction::make()
+                    ->label('Tinjau'),
+            ])
+            ->emptyStateHeading('Belum ada pelamar')
+            ->emptyStateDescription('Lamaran kerja yang dikirim melalui halaman karier publik akan muncul di sini.')
+            ->emptyStateIcon(Heroicon::OutlinedUserGroup);
     }
 }

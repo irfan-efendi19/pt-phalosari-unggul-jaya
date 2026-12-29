@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Settings\Tables;
 use App\Filament\Resources\Settings\Schemas\SettingForm;
 use App\Models\Setting;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -18,6 +19,14 @@ class SettingsTable
                 TextColumn::make('group')
                     ->label('Kelompok')
                     ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'general' => 'primary',
+                        'contact' => 'success',
+                        'social' => 'info',
+                        'seo' => 'warning',
+                        'banner' => 'gray',
+                        default => 'gray',
+                    })
                     ->formatStateUsing(fn (string $state): string => match ($state) {
                         'general' => 'Umum',
                         'contact' => 'Kontak',
@@ -28,8 +37,9 @@ class SettingsTable
                     }),
                 TextColumn::make('label')
                     ->label('Pengaturan')
-                    ->searchable()
-                    ->weight('bold'),
+                    ->searchable(['label', 'key'])
+                    ->weight('bold')
+                    ->description(fn (Setting $record): string => $record->key),
                 TextColumn::make('value')
                     ->label('Nilai')
                     ->state(fn (Setting $record): string => match ($record->key) {
@@ -39,6 +49,7 @@ class SettingsTable
                             : 'Nonaktif',
                         default => (string) $record->value,
                     })
+                    ->placeholder('-')
                     ->limit(60)
                     ->wrap(),
             ])
@@ -55,7 +66,11 @@ class SettingsTable
                     ]),
             ])
             ->recordActions([
-                EditAction::make(),
-            ]);
+                EditAction::make()
+                    ->label('Ubah'),
+            ])
+            ->emptyStateHeading('Belum ada pengaturan')
+            ->emptyStateDescription('Pengaturan situs publik akan tampil di sini.')
+            ->emptyStateIcon(Heroicon::OutlinedCog6Tooth);
     }
 }

@@ -34,6 +34,28 @@ class ProductResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    protected static ?string $recordTitleAttribute = 'name';
+
+    /**
+     * @return array<int, string>
+     */
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['name', 'sku', 'category.name'];
+    }
+
+    /**
+     * @param  Product  $record
+     * @return array<string, string>
+     */
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return array_filter([
+            'SKU' => $record->sku,
+            'Kategori' => $record->category?->name,
+        ]);
+    }
+
     public static function canCreate(): bool
     {
         $user = Auth::user();

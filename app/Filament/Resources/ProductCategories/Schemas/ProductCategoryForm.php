@@ -26,11 +26,6 @@ class ProductCategoryForm
                     TextInput::make('subtitle')
                         ->label('Subjudul Singkat')
                         ->maxLength(160),
-                    TextInput::make('sort_order')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0)
-                        ->required(),
                     TextInput::make('weight_range_summary')
                         ->label('Ringkasan Rentang Berat')
                         ->placeholder('cth: 0,7 – 2,0 kg / ekor'),

@@ -6,6 +6,7 @@ use App\Models\ActivityLog;
 use App\Models\QuoteRequest;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -21,6 +22,8 @@ class QuoteRequestsTable
                 TextColumn::make('reference_code')
                     ->label('Kode RFQ')
                     ->searchable()
+                    ->copyable()
+                    ->copyMessage('Kode RFQ disalin')
                     ->weight('bold'),
                 TextColumn::make('company')
                     ->label('Perusahaan & PIC')
@@ -28,11 +31,18 @@ class QuoteRequestsTable
                     ->description(fn (QuoteRequest $record): string => $record->name.' · '.$record->whatsapp),
                 TextColumn::make('business_type')
                     ->label('Jenis Usaha')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(),
                 TextColumn::make('monthly_volume')
-                    ->label('Volume/Bln'),
+                    ->label('Volume/Bln')
+                    ->placeholder('-'),
                 TextColumn::make('destination_city')
-                    ->label('Kota'),
+                    ->label('Kota')
+                    ->placeholder('-'),
+                TextColumn::make('assignee.name')
+                    ->label('PIC Sales')
+                    ->placeholder('Belum ditugaskan')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
@@ -46,8 +56,8 @@ class QuoteRequestsTable
                     })
                     ->formatStateUsing(fn (string $state): string => QuoteRequest::STATUSES[$state] ?? ucfirst($state)),
                 TextColumn::make('created_at')
-                    ->label('Tanggal')
-                    ->dateTime('d M Y H:i')
+                    ->label('Masuk (WIB)')
+                    ->dateTime('d M Y H:i', 'Asia/Jakarta')
                     ->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
@@ -129,7 +139,11 @@ class QuoteRequestsTable
                     ->color('success')
                     ->url(fn (QuoteRequest $record): string => 'https://wa.me/'.preg_replace('/^0/', '62', preg_replace('/\D+/', '', $record->whatsapp) ?? '').'?text='.rawurlencode("Halo {$record->name} dari {$record->company}, kami dari tim Sales PT. Phalosari Unggul Jaya menindaklanjuti permintaan penawaran {$record->reference_code}."))
                     ->openUrlInNewTab(),
-                EditAction::make(),
-            ]);
+                EditAction::make()
+                    ->label('Tindak Lanjut'),
+            ])
+            ->emptyStateHeading('Belum ada permintaan penawaran')
+            ->emptyStateDescription('Permintaan penawaran baru dari formulir situs publik akan muncul di sini.')
+            ->emptyStateIcon(Heroicon::OutlinedInboxArrowDown);
     }
 }

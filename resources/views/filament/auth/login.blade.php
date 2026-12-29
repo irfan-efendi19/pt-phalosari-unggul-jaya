@@ -8,6 +8,9 @@
 @endphp
 
 @push('styles')
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
     html:has(.puj-login),
     html:has(.puj-login) body {
@@ -25,7 +28,7 @@
             radial-gradient(circle at 88% 92%, rgba(227, 119, 22, 0.10), transparent 32%),
             #eef5fb;
         color: #0f172a;
-        font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     }
 
     .puj-login *,

@@ -14,6 +14,7 @@ use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -34,10 +35,18 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('PT. Phalosari Unggul Jaya')
             ->brandLogo(asset('images/logo/puj-sm.png'))
             ->brandLogoHeight('2.25rem')
+            ->favicon(asset('favicon-32x32.png'))
+            ->font('Plus Jakarta Sans')
+            ->sidebarCollapsibleOnDesktop()
+            ->maxContentWidth(Width::Full)
+            ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
+            ->globalSearchFieldSuffix(fn (): string => 'Ctrl+K')
             ->colors([
                 'primary' => Color::hex('#2B8BCB'),
                 'warning' => Color::hex('#E37716'),
                 'danger' => Color::hex('#D71F23'),
+                'success' => Color::hex('#16A34A'),
+                'info' => Color::hex('#0284C7'),
                 'gray' => Color::Slate,
             ])
             ->navigationGroups([
@@ -70,6 +79,10 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::TOPBAR_LOGO_AFTER,
                 fn (): string => view('filament.partials.topbar-brand')->render(),
+            )
+            ->renderHook(
+                PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn (): string => view('filament.partials.topbar-site-link')->render(),
             )
             ->renderHook(
                 PanelsRenderHook::FOOTER,

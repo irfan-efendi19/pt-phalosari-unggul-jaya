@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Users\Tables;
 
 use App\Models\User;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -20,7 +21,13 @@ class UsersTable
                     ->weight('bold'),
                 TextColumn::make('email')
                     ->label('Email')
-                    ->searchable(),
+                    ->searchable()
+                    ->copyable()
+                    ->copyMessage('Email disalin'),
+                TextColumn::make('phone')
+                    ->label('Telepon / WA')
+                    ->placeholder('-')
+                    ->toggleable(),
                 TextColumn::make('role')
                     ->label('Peran')
                     ->badge()
@@ -37,6 +44,9 @@ class UsersTable
             ])
             ->recordActions([
                 EditAction::make(),
-            ]);
+            ])
+            ->emptyStateHeading('Belum ada pengguna admin')
+            ->emptyStateDescription('Tambahkan akun admin beserta perannya untuk mengakses panel ini.')
+            ->emptyStateIcon(Heroicon::OutlinedUsers);
     }
 }

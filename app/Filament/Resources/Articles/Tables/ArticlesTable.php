@@ -28,7 +28,8 @@ class ArticlesTable
                     ->label('Thumbnail')
                     ->imageWidth(96)
                     ->imageHeight(54)
-                    ->defaultImageUrl(asset('images/facilities/potong.png')),
+                    ->defaultImageUrl(asset('images/facilities/potong.png'))
+                    ->extraImgAttributes(['class' => 'puj-table-thumb']),
                 TextColumn::make('title')
                     ->label('Judul Artikel')
                     ->searchable()
@@ -47,10 +48,11 @@ class ArticlesTable
                     ->formatStateUsing(fn (Article $record): string => $record->statusLabel())
                     ->color(fn (Article $record): string => $record->statusColor()),
                 TextColumn::make('is_thumbnail_manual')
-                    ->label('Thumbnail')
+                    ->label('Sumber Thumbnail')
                     ->badge()
                     ->formatStateUsing(fn (bool $state): string => $state ? 'Manual' : 'Otomatis')
-                    ->color(fn (bool $state): string => $state ? 'warning' : 'gray'),
+                    ->color(fn (bool $state): string => $state ? 'warning' : 'gray')
+                    ->toggleable(),
                 TextColumn::make('published_at')
                     ->label('Terbit (WIB)')
                     ->dateTime('d M Y H:i', 'Asia/Jakarta')
@@ -105,6 +107,9 @@ class ArticlesTable
                     DeleteBulkAction::make(),
                     RestoreBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->emptyStateHeading('Belum ada artikel')
+            ->emptyStateDescription('Mulai tulis artikel & tips seputar produk RPA untuk mengedukasi pelanggan.')
+            ->emptyStateIcon(Heroicon::OutlinedNewspaper);
     }
 }

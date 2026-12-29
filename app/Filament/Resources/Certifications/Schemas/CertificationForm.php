@@ -30,11 +30,8 @@ class CertificationForm
                     TextInput::make('certificate_number')
                         ->label('Nomor Sertifikat')
                         ->required()
-                        ->maxLength(120),
-                    TextInput::make('sort_order')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0),
+                        ->maxLength(120)
+                        ->columnSpanFull(),
                     DatePicker::make('issued_at')
                         ->label('Tanggal Terbit'),
                     DatePicker::make('valid_until')

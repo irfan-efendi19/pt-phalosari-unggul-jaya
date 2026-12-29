@@ -20,18 +20,25 @@ class LatestQuoteRequestsWidget extends TableWidget
     {
         return $table
             ->query(QuoteRequest::query()->latest()->limit(5))
+            ->recordUrl(fn (QuoteRequest $record): ?string => QuoteRequestResource::canEdit($record)
+                ? QuoteRequestResource::getUrl('edit', ['record' => $record])
+                : null)
             ->columns([
                 TextColumn::make('reference_code')
                     ->label('Kode RFQ')
                     ->searchable()
+                    ->copyable()
+                    ->copyMessage('Kode RFQ disalin')
                     ->weight('bold'),
                 TextColumn::make('company')
-                    ->label('Perusahaan')
+                    ->label('Perusahaan & PIC')
                     ->description(fn (QuoteRequest $record): string => $record->name.' · '.$record->business_type),
                 TextColumn::make('monthly_volume')
-                    ->label('Estimasi Volume'),
+                    ->label('Estimasi Volume')
+                    ->placeholder('-'),
                 TextColumn::make('destination_city')
-                    ->label('Kota Tujuan'),
+                    ->label('Kota Tujuan')
+                    ->placeholder('-'),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
@@ -46,7 +53,8 @@ class LatestQuoteRequestsWidget extends TableWidget
                     ->formatStateUsing(fn (string $state): string => QuoteRequest::STATUSES[$state] ?? ucfirst($state)),
                 TextColumn::make('created_at')
                     ->label('Masuk')
-                    ->since(),
+                    ->since()
+                    ->tooltip(fn (QuoteRequest $record): ?string => $record->created_at?->timezone('Asia/Jakarta')->format('d M Y H:i') ? $record->created_at->timezone('Asia/Jakarta')->format('d M Y H:i').' WIB' : null),
             ])
             ->headerActions([
                 Action::make('viewAll')
@@ -55,6 +63,14 @@ class LatestQuoteRequestsWidget extends TableWidget
                     ->iconPosition('after')
                     ->url(QuoteRequestResource::getUrl('index'))
                     ->color('gray'),
+            ])
+            ->recordActions([
+                Action::make('whatsapp')
+                    ->label('Chat WA')
+                    ->icon(Heroicon::OutlinedChatBubbleLeftRight)
+                    ->color('success')
+                    ->url(fn (QuoteRequest $record): string => 'https://wa.me/'.preg_replace('/^0/', '62', preg_replace('/\D+/', '', $record->whatsapp) ?? '').'?text='.rawurlencode("Halo {$record->name} dari {$record->company}, kami dari tim Sales PT. Phalosari Unggul Jaya menindaklanjuti permintaan penawaran {$record->reference_code}."))
+                    ->openUrlInNewTab(),
             ])
             ->emptyStateHeading('Belum ada permintaan penawaran')
             ->emptyStateDescription('Permintaan penawaran dari situs publik akan muncul di sini.')

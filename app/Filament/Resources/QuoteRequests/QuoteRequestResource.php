@@ -33,6 +33,29 @@ class QuoteRequestResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    protected static ?string $recordTitleAttribute = 'reference_code';
+
+    /**
+     * @return array<int, string>
+     */
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['reference_code', 'company', 'name', 'email', 'whatsapp', 'destination_city'];
+    }
+
+    /**
+     * @param  QuoteRequest  $record
+     * @return array<string, string>
+     */
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return array_filter([
+            'Perusahaan' => $record->company,
+            'PIC' => $record->name,
+            'Status' => QuoteRequest::STATUSES[$record->status] ?? $record->status,
+        ]);
+    }
+
     public static function getNavigationBadge(): ?string
     {
         $count = QuoteRequest::query()->where('status', 'baru')->count();
@@ -43,6 +66,11 @@ class QuoteRequestResource extends Resource
     public static function getNavigationBadgeColor(): ?string
     {
         return 'warning';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'Permintaan penawaran baru menunggu tindak lanjut';
     }
 
     public static function canCreate(): bool

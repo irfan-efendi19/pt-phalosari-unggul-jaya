@@ -120,22 +120,21 @@ class ProductForm
                             ),
                             TextInput::make('alt_text')
                                 ->label('Teks Alternatif (SEO & Aksesibilitas)'),
-                            TextInput::make('sort_order')
-                                ->label('Urutan')
-                                ->numeric()
-                                ->default(0),
                         ])
-                        ->columns(3)
+                        ->columns(2)
+                        ->orderColumn('sort_order')
+                        ->reorderableWithDragAndDrop()
+                        ->itemLabel(fn (array $state): ?string => filled($state['alt_text'] ?? null) ? (string) $state['alt_text'] : 'Foto galeri')
+                        ->addActionLabel('Tambah foto galeri')
                         ->collapsed(),
                 ]),
 
             Section::make('Publikasi & SEO')
-                ->columns(3)
+                ->columns(2)
                 ->schema([
                     Toggle::make('is_published')->label('Terbitkan ke Website')->default(true),
                     Toggle::make('is_featured')->label('Produk Unggulan Beranda')->default(false),
-                    TextInput::make('sort_order')->label('Urutan Tampil')->numeric()->default(0),
-                    TextInput::make('meta_title')->label('Meta Title SEO')->columnSpan(2),
+                    TextInput::make('meta_title')->label('Meta Title SEO')->columnSpanFull(),
                     Textarea::make('meta_description')->label('Meta Description SEO')->rows(2)->columnSpanFull(),
                 ]),
         ]);

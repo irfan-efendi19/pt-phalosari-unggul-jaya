@@ -34,6 +34,28 @@ class JobOpeningResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    protected static ?string $recordTitleAttribute = 'title';
+
+    /**
+     * @return array<int, string>
+     */
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['title', 'department', 'location'];
+    }
+
+    /**
+     * @param  JobOpening  $record
+     * @return array<string, string>
+     */
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return array_filter([
+            'Departemen' => $record->department,
+            'Lokasi' => $record->location,
+        ]);
+    }
+
     public static function canCreate(): bool
     {
         $user = Auth::user();

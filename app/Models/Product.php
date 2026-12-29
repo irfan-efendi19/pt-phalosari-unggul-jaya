@@ -33,7 +33,7 @@ use Illuminate\Support\Str;
  * @property-read string $og_image_mime_type
  * @property bool $is_featured
  * @property bool $is_published
- * @property int $sort_order
+ * @property int|null $sort_order
  * @property string|null $meta_title
  * @property string|null $meta_description
  */
@@ -82,6 +82,12 @@ class Product extends Model
 
     protected static function booted(): void
     {
+        static::creating(function (self $product): void {
+            if ($product->sort_order === null) {
+                $product->sort_order = (int) static::query()->max('sort_order') + 1;
+            }
+        });
+
         static::saving(function (self $product): void {
             if (blank($product->slug)) {
                 $product->slug = Str::slug($product->name);

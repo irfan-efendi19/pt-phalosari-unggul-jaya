@@ -33,6 +33,45 @@ class JobApplicationResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    protected static ?string $recordTitleAttribute = 'applicant_name';
+
+    /**
+     * @return array<int, string>
+     */
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['applicant_name', 'email', 'phone', 'city'];
+    }
+
+    /**
+     * @param  JobApplication  $record
+     * @return array<string, string>
+     */
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return array_filter([
+            'Lowongan' => $record->jobOpening?->title,
+            'Status' => JobApplication::STATUSES[$record->status] ?? $record->status,
+        ]);
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $count = JobApplication::query()->where('status', 'baru')->count();
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'Lamaran baru menunggu tinjauan';
+    }
+
     public static function canCreate(): bool
     {
         return false;

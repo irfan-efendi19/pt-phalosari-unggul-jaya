@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
  * @property string|null $image
  * @property string|null $storage_summary
  * @property string|null $weight_range_summary
- * @property int $sort_order
+ * @property int|null $sort_order
  * @property bool $is_active
  * @property string|null $meta_title
  * @property string|null $meta_description
@@ -56,6 +56,12 @@ class ProductCategory extends Model
 
     protected static function booted(): void
     {
+        static::creating(function (self $category): void {
+            if ($category->sort_order === null) {
+                $category->sort_order = (int) static::query()->max('sort_order') + 1;
+            }
+        });
+
         static::saving(function (self $category): void {
             if (blank($category->slug)) {
                 $category->slug = Str::slug($category->name);

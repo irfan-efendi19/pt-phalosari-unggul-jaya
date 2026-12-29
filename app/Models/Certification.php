@@ -22,7 +22,7 @@ use Illuminate\Support\Str;
  * @property string|null $description
  * @property string|null $logo_path
  * @property string|null $document_path
- * @property int $sort_order
+ * @property int|null $sort_order
  * @property bool $is_published
  */
 class Certification extends Model
@@ -53,6 +53,15 @@ class Certification extends Model
             'is_published' => 'boolean',
             'sort_order' => 'integer',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $certification): void {
+            if ($certification->sort_order === null) {
+                $certification->sort_order = (int) static::query()->max('sort_order') + 1;
+            }
+        });
     }
 
     /**

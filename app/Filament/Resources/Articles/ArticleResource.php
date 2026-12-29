@@ -36,6 +36,28 @@ class ArticleResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    protected static ?string $recordTitleAttribute = 'title';
+
+    /**
+     * @return array<int, string>
+     */
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['title', 'slug', 'excerpt'];
+    }
+
+    /**
+     * @param  Article  $record
+     * @return array<string, string>
+     */
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return array_filter([
+            'Kategori' => $record->category?->name,
+            'Status' => $record->statusLabel(),
+        ]);
+    }
+
     public static function canViewAny(): bool
     {
         return static::isArticleManager();

@@ -8,6 +8,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
@@ -32,9 +33,11 @@ class CategoriesTable
                 TextColumn::make('articles_count')
                     ->counts('articles')
                     ->label('Jumlah Artikel')
+                    ->badge()
+                    ->color('info')
                     ->sortable(),
                 TextColumn::make('updated_at')
-                    ->label('Diperbarui')
+                    ->label('Diperbarui (WIB)')
                     ->dateTime('d M Y H:i', 'Asia/Jakarta')
                     ->sortable(),
             ])
@@ -73,6 +76,9 @@ class CategoriesTable
                             }
                         }),
                 ]),
-            ]);
+            ])
+            ->emptyStateHeading('Belum ada kategori artikel')
+            ->emptyStateDescription('Tambahkan kategori untuk merapikan daftar artikel & tips.')
+            ->emptyStateIcon(Heroicon::OutlinedTag);
     }
 }
