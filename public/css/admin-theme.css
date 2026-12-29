@@ -21,8 +21,10 @@
     --puj-border: #dce7f2;
     --puj-text: #0f172a;
     --puj-muted: #5c6f84;
-    --puj-shadow: 0 14px 36px -28px rgba(8, 42, 70, 0.36), 0 1px 2px rgba(8, 42, 70, 0.04);
-    --puj-shadow-hover: 0 22px 44px -24px rgba(8, 42, 70, 0.44), 0 2px 6px rgba(8, 42, 70, 0.06);
+    --puj-shadow:
+        0 14px 36px -28px rgba(8, 42, 70, 0.36), 0 1px 2px rgba(8, 42, 70, 0.04);
+    --puj-shadow-hover:
+        0 22px 44px -24px rgba(8, 42, 70, 0.44), 0 2px 6px rgba(8, 42, 70, 0.06);
 }
 
 .dark {
@@ -42,7 +44,11 @@
 
 .fi-body {
     background:
-        radial-gradient(circle at 100% 0%, rgba(43, 139, 203, 0.055), transparent 36%),
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(43, 139, 203, 0.055),
+            transparent 36%
+        ),
         var(--puj-bg) !important;
     font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -50,7 +56,11 @@
 
 .dark .fi-body {
     background:
-        radial-gradient(circle at 100% 0%, rgba(43, 139, 203, 0.1), transparent 38%),
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(43, 139, 203, 0.1),
+            transparent 38%
+        ),
         var(--puj-bg) !important;
 }
 
@@ -132,7 +142,9 @@
 .fi-topbar-collapse-sidebar-btn-ctn .fi-icon-btn {
     border-radius: 10px;
     color: var(--puj-muted);
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .fi-topbar-collapse-sidebar-btn-ctn .fi-icon-btn:hover {
@@ -296,8 +308,16 @@
 
 .fi-sidebar {
     background:
-        radial-gradient(circle at 0% 0%, rgba(43, 139, 203, 0.28), transparent 44%),
-        radial-gradient(circle at 100% 100%, rgba(227, 119, 22, 0.08), transparent 36%),
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(43, 139, 203, 0.28),
+            transparent 44%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(227, 119, 22, 0.08),
+            transparent 36%
+        ),
         linear-gradient(180deg, #0b2c49 0%, #081f36 55%, #061829 100%) !important;
     border-inline-end: 1px solid rgba(255, 255, 255, 0.07) !important;
     box-shadow: 14px 0 42px -34px rgba(2, 20, 35, 0.75);
@@ -393,7 +413,9 @@
     box-shadow: 0 0 10px rgba(255, 216, 77, 0.55);
 }
 
-.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn::before {
+.fi-sidebar:not(.fi-sidebar-open)
+    .fi-sidebar-item.fi-active
+    > .fi-sidebar-item-btn::before {
     display: none;
 }
 
@@ -660,26 +682,62 @@ a.fi-wi-stats-overview-stat:focus-visible {
     position: absolute;
     inset: 0 0 auto 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--puj-blue-500), rgba(43, 139, 203, 0.12));
+    background: linear-gradient(
+        90deg,
+        var(--puj-blue-500),
+        rgba(43, 139, 203, 0.12)
+    );
 }
 
-.fi-wi-stats-overview .fi-grid-col:nth-child(1) .fi-wi-stats-overview-stat::before,
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(1) .fi-wi-stats-overview-stat::before {
-    background: linear-gradient(90deg, var(--puj-orange-500), rgba(227, 119, 22, 0.12));
+.fi-wi-stats-overview
+    .fi-grid-col:nth-child(1)
+    .fi-wi-stats-overview-stat::before,
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(1)
+    .fi-wi-stats-overview-stat::before {
+    background: linear-gradient(
+        90deg,
+        var(--puj-orange-500),
+        rgba(227, 119, 22, 0.12)
+    );
 }
 
-.fi-wi-stats-overview .fi-grid-col:nth-child(2) .fi-wi-stats-overview-stat::before,
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(2) .fi-wi-stats-overview-stat::before {
-    background: linear-gradient(90deg, var(--puj-green-500), rgba(22, 163, 74, 0.12));
+.fi-wi-stats-overview
+    .fi-grid-col:nth-child(2)
+    .fi-wi-stats-overview-stat::before,
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(2)
+    .fi-wi-stats-overview-stat::before {
+    background: linear-gradient(
+        90deg,
+        var(--puj-green-500),
+        rgba(22, 163, 74, 0.12)
+    );
 }
 
-.fi-wi-stats-overview .fi-grid-col:nth-child(3) .fi-wi-stats-overview-stat::before,
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(3) .fi-wi-stats-overview-stat::before {
-    background: linear-gradient(90deg, var(--puj-blue-500), rgba(43, 139, 203, 0.12));
+.fi-wi-stats-overview
+    .fi-grid-col:nth-child(3)
+    .fi-wi-stats-overview-stat::before,
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(3)
+    .fi-wi-stats-overview-stat::before {
+    background: linear-gradient(
+        90deg,
+        var(--puj-blue-500),
+        rgba(43, 139, 203, 0.12)
+    );
 }
 
-.fi-wi-stats-overview .fi-grid-col:nth-child(4) .fi-wi-stats-overview-stat::before,
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(4) .fi-wi-stats-overview-stat::before {
+.fi-wi-stats-overview
+    .fi-grid-col:nth-child(4)
+    .fi-wi-stats-overview-stat::before,
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(4)
+    .fi-wi-stats-overview-stat::before {
     background: linear-gradient(90deg, #0284c7, rgba(2, 132, 199, 0.12));
 }
 
@@ -694,23 +752,51 @@ a.fi-wi-stats-overview-stat:focus-visible {
     color: var(--puj-muted);
 }
 
-.fi-wi-stats-overview .fi-grid-col:nth-child(1) .fi-wi-stats-overview-stat-label-ctn .fi-icon,
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(1) .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+.fi-wi-stats-overview
+    .fi-grid-col:nth-child(1)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon,
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(1)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon {
     color: var(--puj-orange-500);
 }
 
-.fi-wi-stats-overview .fi-grid-col:nth-child(2) .fi-wi-stats-overview-stat-label-ctn .fi-icon,
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(2) .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+.fi-wi-stats-overview
+    .fi-grid-col:nth-child(2)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon,
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(2)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon {
     color: var(--puj-green-500);
 }
 
-.fi-wi-stats-overview .fi-grid-col:nth-child(3) .fi-wi-stats-overview-stat-label-ctn .fi-icon,
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(3) .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+.fi-wi-stats-overview
+    .fi-grid-col:nth-child(3)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon,
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(3)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon {
     color: var(--puj-blue-500);
 }
 
-.fi-wi-stats-overview .fi-grid-col:nth-child(4) .fi-wi-stats-overview-stat-label-ctn .fi-icon,
-.fi-sc-section .fi-grid-ctn .fi-grid-col:nth-child(4) .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+.fi-wi-stats-overview
+    .fi-grid-col:nth-child(4)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon,
+.fi-sc-section
+    .fi-grid-ctn
+    .fi-grid-col:nth-child(4)
+    .fi-wi-stats-overview-stat-label-ctn
+    .fi-icon {
     color: #0284c7;
 }
 
@@ -970,7 +1056,10 @@ a.fi-wi-stats-overview-stat:focus-visible {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.16) 1px,
+        transparent 1px
+    );
     background-size: 18px 18px;
     opacity: 0.22;
 }
