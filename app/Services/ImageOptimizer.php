@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use Imagick;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Interfaces\EncodedImageInterface;
+use Intervention\Image\Interfaces\ImageInterface;
 use Throwable;
 
 class ImageOptimizer
@@ -371,7 +372,7 @@ class ImageOptimizer
     /**
      * Cover-crop to the requested aspect ratio and guarantee the exact target dimensions.
      */
-    protected function coverExact(object $image, int $width, int $height): void
+    protected function coverExact(ImageInterface $image, int $width, int $height): void
     {
         $image->cover($width, $height);
 
