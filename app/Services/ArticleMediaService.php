@@ -62,7 +62,7 @@ class ArticleMediaService
         }
 
         // Kasus 2: Admin menghapus thumbnail manual (kembali ke mode otomatis).
-        if ($thumbnailChanged && $currentThumbnail === null) {
+        if ($thumbnailChanged) {
             $newThumbnail = $currentImage !== null
                 ? $this->optimizer->storeThumbnailFromStoredImage(
                     sourcePath: $currentImage,

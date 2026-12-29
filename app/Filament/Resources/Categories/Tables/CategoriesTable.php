@@ -11,6 +11,7 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 
 class CategoriesTable
 {
@@ -58,7 +59,7 @@ class CategoriesTable
                     DeleteBulkAction::make()
                         ->before(function (DeleteBulkAction $action, Collection $records): void {
                             $blocked = $records->filter(
-                                fn (Category $category): bool => $category->articles()->withTrashed()->exists()
+                                fn (Model $record): bool => $record instanceof Category && $record->articles()->withTrashed()->exists()
                             );
 
                             if ($blocked->isNotEmpty()) {

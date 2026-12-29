@@ -74,7 +74,7 @@ class ArticleResource extends Resource
     }
 
     /**
-     * @return Builder<Article>
+     * @return Builder<Model>
      */
     public static function getRecordRouteBindingEloquentQuery(): Builder
     {
