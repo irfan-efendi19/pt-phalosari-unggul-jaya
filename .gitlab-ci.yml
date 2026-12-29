@@ -93,6 +93,7 @@ deploy-production:
               mkdir -p storage/framework/{sessions,views,cache/data} storage/logs storage/app/public storage/app/private bootstrap/cache
               chmod -R 775 storage bootstrap/cache
               php8.4 artisan filament:assets
+              php8.4 artisan livewire:publish --assets
               php8.4 artisan migrate --force
               php8.4 artisan config:cache
               php8.4 artisan route:cache
