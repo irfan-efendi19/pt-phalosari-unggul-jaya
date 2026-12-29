@@ -25,9 +25,8 @@
             ? \Illuminate\Support\Str::after($normalized, 'storage/')
             : $normalized;
 
-        $fallbackUrl = file_exists(public_path('storage/'.$storagePath))
-            ? asset('storage/'.$storagePath)
-            : \App\Models\ProductCategory::defaultImageUrl();
+        $fallbackUrl = app(\App\Services\MediaStorageService::class)->publicUrl($storagePath)
+            ?? \App\Models\ProductCategory::defaultImageUrl();
         $webpUrl = null;
     }
 @endphp

@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use App\Concerns\LogsAdminActivity;
+use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -114,7 +115,7 @@ class Certification extends Model
         }
 
         try {
-            if (Storage::disk('public')->exists($path)) {
+            if (app(MediaStorageService::class)->exists($path, MediaDiskResolver::publicDisk())) {
                 return true;
             }
         } catch (\Throwable) {

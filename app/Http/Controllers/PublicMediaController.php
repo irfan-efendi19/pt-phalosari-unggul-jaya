@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class PublicMediaController extends Controller
@@ -23,44 +22,17 @@ class PublicMediaController extends Controller
         'articles',
     ];
 
-    public function __invoke(Request $request, string $path): Response
+    public function __invoke(Request $request, string $path, MediaStorageService $storage): Response
     {
-        $normalized = $this->normalizePublicPath($path);
+        $normalized = self::normalizePublicPath($path);
         if ($normalized === null) {
             abort(404);
         }
 
-        $storage = Storage::disk(MediaDiskResolver::publicDisk());
-        if (! $storage->exists($normalized)) {
-            abort(404);
-        }
-
-        $bytes = $storage->get($normalized);
-        if (! is_string($bytes)) {
-            abort(404);
-        }
-
-        $etag = '"'.sha1($bytes).'"';
-        $ifNoneMatch = trim((string) $request->header('If-None-Match', ''));
-
-        if ($ifNoneMatch === $etag || $ifNoneMatch === 'W/'.$etag) {
-            return response('', 304, [
-                'ETag' => $etag,
-                'Cache-Control' => 'public, max-age=604800',
-                'X-Content-Type-Options' => 'nosniff',
-            ]);
-        }
-
-        return response($bytes, 200, [
-            'Content-Type' => $this->mimeTypeForPath($normalized),
-            'Content-Length' => (string) strlen($bytes),
-            'ETag' => $etag,
-            'Cache-Control' => 'public, max-age=604800',
-            'X-Content-Type-Options' => 'nosniff',
-        ]);
+        return $storage->servePublic($request, $normalized);
     }
 
-    private function normalizePublicPath(string $path): ?string
+    public static function normalizePublicPath(string $path): ?string
     {
         if (
             $path === ''
@@ -93,18 +65,5 @@ class PublicMediaController extends Controller
         }
 
         return implode('/', $segments);
-    }
-
-    private function mimeTypeForPath(string $path): string
-    {
-        return match (strtolower(pathinfo($path, PATHINFO_EXTENSION))) {
-            'webp' => 'image/webp',
-            'jpg', 'jpeg' => 'image/jpeg',
-            'png' => 'image/png',
-            'gif' => 'image/gif',
-            'bmp' => 'image/bmp',
-            'pdf' => 'application/pdf',
-            default => 'application/octet-stream',
-        };
     }
 }

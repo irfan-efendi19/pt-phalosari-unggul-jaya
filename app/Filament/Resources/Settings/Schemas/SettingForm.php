@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Settings\Schemas;
 
 use App\Models\Setting;
 use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -12,6 +13,9 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class SettingForm
 {
@@ -115,6 +119,23 @@ class SettingForm
                         ->visibility('public')
                         ->acceptedFileTypes(['application/pdf'])
                         ->maxSize(20480)
+                        ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file): string {
+                            $realPath = $file->getRealPath();
+                            $contents = $realPath !== '' && is_file($realPath) ? file_get_contents($realPath) : false;
+                            $path = 'catalogs/'.Str::uuid()->toString().'.pdf';
+                            $disk = MediaDiskResolver::publicDisk();
+
+                            if (
+                                $contents === false
+                                || ! app(MediaStorageService::class)->storeBytes($contents, $path, $disk, 'application/pdf', 'public')
+                            ) {
+                                throw ValidationException::withMessages([
+                                    $component->getStatePath() => 'Gagal menyimpan file katalog PDF. Silakan coba lagi.',
+                                ]);
+                            }
+
+                            return $path;
+                        })
                         ->columnSpanFull()
                         ->visible(fn ($record): bool => $record?->key === self::CATALOG_PDF_KEY),
 

@@ -5,10 +5,10 @@ namespace App\Filament\Support;
 use App\Exceptions\ImageOptimizationException;
 use App\Services\ImageOptimizer;
 use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Notifications\Notification;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -165,11 +165,10 @@ class OptimizedFileUpload
 
                 $contents = $realPath !== '' && is_file($realPath) ? file_get_contents($realPath) : false;
 
-                $putOptions = MediaDiskResolver::isS3($targetDisk)
-                    ? ['ContentType' => $detectedMime]
-                    : ['visibility' => 'public'];
-
-                if ($contents === false || ! Storage::disk($targetDisk)->put($path, $contents, $putOptions)) {
+                if (
+                    $contents === false
+                    || ! app(MediaStorageService::class)->storeBytes($contents, $path, $targetDisk, $detectedMime, 'public')
+                ) {
                     static::notifyAndFail(
                         $component->getStatePath(),
                         'Gagal menyimpan dokumen yang diunggah.'

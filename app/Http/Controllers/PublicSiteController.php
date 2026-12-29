@@ -18,6 +18,7 @@ use App\Models\QuoteRequest;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use App\Services\SimplePdfBuilder;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -25,10 +26,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PublicSiteController extends Controller
 {
@@ -243,7 +242,7 @@ class PublicSiteController extends Controller
         ]);
     }
 
-    public function downloadCatalog(Request $request, SimplePdfBuilder $pdfBuilder): Response|BinaryFileResponse|StreamedResponse
+    public function downloadCatalog(Request $request, SimplePdfBuilder $pdfBuilder): SymfonyResponse
     {
         $validated = $request->validate([
             'name' => ['nullable', 'string', 'max:120'],
@@ -266,20 +265,21 @@ class PublicSiteController extends Controller
                 $catalogFile = substr($catalogFile, strlen('storage/'));
             }
 
-            $publicDisk = MediaDiskResolver::publicDisk();
-            $disk = Storage::disk($publicDisk);
+            $headers = [
+                'Content-Type' => 'application/pdf',
+                'Cache-Control' => 'no-store, no-cache, must-revalidate',
+            ];
 
-            if ($disk->exists($catalogFile)) {
-                $headers = [
-                    'Content-Type' => 'application/pdf',
-                    'Cache-Control' => 'no-store, no-cache, must-revalidate',
-                ];
+            $downloadResponse = app(MediaStorageService::class)->download(
+                objectKey: $catalogFile,
+                targetDisk: MediaDiskResolver::publicDisk(),
+                downloadName: 'Katalog-Produk-PT-Phalosari-Unggul-Jaya.pdf',
+                headers: $headers,
+                scope: 'public',
+            );
 
-                if (! MediaDiskResolver::isS3($publicDisk)) {
-                    return response()->download($disk->path($catalogFile), 'Katalog-Produk-PT-Phalosari-Unggul-Jaya.pdf', $headers);
-                }
-
-                return $disk->download($catalogFile, 'Katalog-Produk-PT-Phalosari-Unggul-Jaya.pdf', $headers);
+            if ($downloadResponse !== null) {
+                return $downloadResponse;
             }
         }
 
@@ -415,12 +415,16 @@ class PublicSiteController extends Controller
 
         $cvFile = $request->file('cv');
         $cvDisk = MediaDiskResolver::cvDisk();
-        $putOptions = MediaDiskResolver::isS3($cvDisk)
-            ? ['ContentType' => $cvFile->getMimeType() ?: 'application/octet-stream']
-            : ['visibility' => 'private'];
+        $realPath = $cvFile->getRealPath();
+        $bytes = $realPath !== false && is_file($realPath) ? file_get_contents($realPath) : false;
+        $extension = strtolower($cvFile->getClientOriginalExtension() ?: 'pdf');
+        $cvPath = 'cvs/'.Str::uuid()->toString().'.'.$extension;
+        $mimeType = $cvFile->getMimeType() ?: 'application/octet-stream';
 
-        $cvPath = Storage::disk($cvDisk)->putFile('cvs', $cvFile, $putOptions);
-        if ($cvPath === false) {
+        if (
+            $bytes === false
+            || ! app(MediaStorageService::class)->storeBytes($bytes, $cvPath, $cvDisk, $mimeType, 'private')
+        ) {
             return back()
                 ->withInput()
                 ->withErrors(['cv' => 'Gagal menyimpan berkas CV. Silakan coba beberapa saat lagi.']);

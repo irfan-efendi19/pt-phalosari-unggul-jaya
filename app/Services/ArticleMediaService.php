@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Article;
-use Illuminate\Support\Facades\Storage;
 
 class ArticleMediaService
 {
@@ -160,13 +159,6 @@ class ArticleMediaService
 
     private function deleteQuietly(string $disk, string $path): void
     {
-        try {
-            $storage = Storage::disk($disk);
-            if ($storage->exists($path)) {
-                $storage->delete($path);
-            }
-        } catch (\Throwable) {
-            // Abaikan error penghapusan file lama agar tidak menggagalkan penyimpanan artikel.
-        }
+        app(MediaStorageService::class)->delete($path, $disk, 'public');
     }
 }

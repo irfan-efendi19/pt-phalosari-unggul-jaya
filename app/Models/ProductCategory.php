@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\LogsAdminActivity;
+use App\Services\MediaStorageService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -85,33 +86,11 @@ class ProductCategory extends Model
     }
 
     /**
-     * Resolve a stored image path to a browsable URL only when the file exists.
+     * Resolve a stored image path to a browsable URL (S3/RustFS & local public disk aware).
      */
     public static function existingImageUrl(?string $image): ?string
     {
-        if (blank($image)) {
-            return null;
-        }
-
-        if (Str::startsWith($image, ['http://', 'https://'])) {
-            return $image;
-        }
-
-        $normalized = ltrim($image, '/');
-
-        if (Str::startsWith($normalized, 'images/')) {
-            return file_exists(public_path($normalized))
-                ? asset($normalized)
-                : null;
-        }
-
-        if (Str::startsWith($normalized, 'storage/')) {
-            $normalized = Str::after($normalized, 'storage/');
-        }
-
-        return file_exists(public_path('storage/'.$normalized))
-            ? asset('storage/'.$normalized)
-            : null;
+        return app(MediaStorageService::class)->publicUrl($image);
     }
 
     public function getImageUrlAttribute(): ?string

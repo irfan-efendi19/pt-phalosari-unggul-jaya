@@ -4,12 +4,12 @@ namespace App\Filament\Resources\JobApplications\Tables;
 
 use App\Models\JobApplication;
 use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Illuminate\Support\Facades\Storage;
 
 class JobApplicationsTable
 {
@@ -73,13 +73,12 @@ class JobApplicationsTable
                     ->label('Unduh CV')
                     ->icon('heroicon-o-arrow-down-tray')
                     ->action(function (JobApplication $record) {
-                        $cvDisk = MediaDiskResolver::cvDisk();
-
-                        if (! Storage::disk($cvDisk)->exists($record->cv_path)) {
-                            return null;
-                        }
-
-                        return Storage::disk($cvDisk)->download($record->cv_path);
+                        return app(MediaStorageService::class)->download(
+                            objectKey: $record->cv_path,
+                            targetDisk: MediaDiskResolver::cvDisk(),
+                            downloadName: basename($record->cv_path),
+                            scope: 'private',
+                        );
                     }),
                 EditAction::make(),
             ]);

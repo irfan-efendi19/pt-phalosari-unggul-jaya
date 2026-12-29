@@ -80,6 +80,7 @@ deploy-production:
               --exclude='.env' \
               --exclude='.npm' \
               --exclude='.composer-cache' \
+              --exclude='storage/app' \
               --exclude='storage/logs' \
               --exclude='storage/backups' \
               --exclude='storage/framework/cache' \
@@ -90,7 +91,7 @@ deploy-production:
             ssh $PROD_USER@$PROD_HOST "
               set -e
               cd $PROD_PATH
-              mkdir -p storage/framework/{sessions,views,cache/data} storage/logs storage/app/public storage/app/private bootstrap/cache
+              mkdir -p storage/framework/{sessions,views,cache/data} storage/logs storage/app/public storage/app/private storage/app/private/media-pending bootstrap/cache
               chmod -R 775 storage bootstrap/cache
               php8.4 artisan filament:assets
               php8.4 artisan livewire:publish --assets

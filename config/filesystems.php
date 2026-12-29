@@ -17,6 +17,8 @@ return [
 
     'cv_disk' => env('CV_DISK', 'local'),
 
+    'media_pending_disk' => env('MEDIA_PENDING_DISK', 'media_pending'),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
@@ -49,8 +51,21 @@ return [
             'report' => false,
         ],
 
+        'media_pending' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/media-pending'),
+            'visibility' => 'private',
+            'directory_visibility' => 'private',
+            'throw' => true,
+        ],
+
         's3' => [
             'driver' => 's3',
+            'http' => [
+                'connect_timeout' => (int) env('AWS_CONNECT_TIMEOUT', 2),
+                'timeout' => (int) env('AWS_TIMEOUT', 5),
+            ],
+            'retries' => (int) env('AWS_RETRIES', 0),
             'key' => env('AWS_ACCESS_KEY_ID'),
             'secret' => env('AWS_SECRET_ACCESS_KEY'),
             'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),

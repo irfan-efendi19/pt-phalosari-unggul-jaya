@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Concerns\LogsAdminActivity;
 use App\Services\ArticleHtmlSanitizer;
-use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use Carbon\CarbonInterface;
 use Database\Factories\ArticleFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,7 +13,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -219,38 +218,6 @@ class Article extends Model
 
     public static function resolveMediaUrl(?string $path): ?string
     {
-        if (blank($path)) {
-            return null;
-        }
-
-        if (Str::startsWith($path, ['http://', 'https://'])) {
-            return $path;
-        }
-
-        $normalized = ltrim($path, '/');
-
-        if (Str::startsWith($normalized, 'images/')) {
-            return file_exists(public_path($normalized))
-                ? asset($normalized)
-                : null;
-        }
-
-        if (Str::startsWith($normalized, 'storage/')) {
-            $normalized = Str::after($normalized, 'storage/');
-        }
-
-        $publicDisk = MediaDiskResolver::publicDisk();
-
-        if (MediaDiskResolver::isS3($publicDisk)) {
-            return Storage::disk($publicDisk)->exists($normalized)
-                ? url('/storage/'.$normalized)
-                : null;
-        }
-
-        if (file_exists(public_path('storage/'.$normalized)) || Storage::disk($publicDisk)->exists($normalized)) {
-            return url('/storage/'.$normalized);
-        }
-
-        return null;
+        return app(MediaStorageService::class)->publicUrl($path);
     }
 }

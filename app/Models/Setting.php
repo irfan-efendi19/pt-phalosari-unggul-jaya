@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use App\Concerns\LogsAdminActivity;
+use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * @property int $id
@@ -177,7 +178,7 @@ class Setting extends Model
                 $file = substr($file, strlen('storage/'));
             }
 
-            return Storage::disk('public')->exists($file);
+            return app(MediaStorageService::class)->exists($file, MediaDiskResolver::publicDisk());
         } catch (\Throwable) {
             return false;
         }

@@ -7,7 +7,6 @@ use finfo;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Imagick;
 use Intervention\Image\ImageManager;
@@ -65,14 +64,13 @@ class ImageOptimizer
             $trimmedDirectory = trim($directory, '/');
             $path = $trimmedDirectory !== '' ? $trimmedDirectory.'/'.$filename : $filename;
 
-            $putOptions = MediaDiskResolver::isS3($targetDisk)
-                ? ['ContentType' => 'image/webp']
-                : [
-                    'visibility' => 'public',
-                    'mimetype' => 'image/webp',
-                ];
-
-            $stored = Storage::disk($targetDisk)->put($path, (string) $encoded, $putOptions);
+            $stored = app(MediaStorageService::class)->storeBytes(
+                bytes: (string) $encoded,
+                objectKey: $path,
+                targetDisk: $targetDisk,
+                mimeType: 'image/webp',
+                scope: 'public',
+            );
 
             if (! $stored) {
                 throw new ImageOptimizationException('Gagal menyimpan gambar WebP ke storage.');
@@ -134,14 +132,13 @@ class ImageOptimizer
             $trimmedDirectory = trim($directory, '/');
             $path = $trimmedDirectory !== '' ? $trimmedDirectory.'/'.$filename : $filename;
 
-            $putOptions = MediaDiskResolver::isS3($targetDisk)
-                ? ['ContentType' => 'image/webp']
-                : [
-                    'visibility' => 'public',
-                    'mimetype' => 'image/webp',
-                ];
-
-            $stored = Storage::disk($targetDisk)->put($path, (string) $encoded, $putOptions);
+            $stored = app(MediaStorageService::class)->storeBytes(
+                bytes: (string) $encoded,
+                objectKey: $path,
+                targetDisk: $targetDisk,
+                mimeType: 'image/webp',
+                scope: 'public',
+            );
 
             if (! $stored) {
                 throw new ImageOptimizationException('Gagal menyimpan thumbnail WebP ke storage.');
@@ -177,14 +174,10 @@ class ImageOptimizer
         ?int $quality = null,
     ): ?string {
         $targetDisk = MediaDiskResolver::publicDisk($disk);
-        $storage = Storage::disk($targetDisk);
+        $mediaStorage = app(MediaStorageService::class);
+        $bytes = $mediaStorage->readBytes($sourcePath, $targetDisk, 'public');
 
-        if (! $storage->exists($sourcePath)) {
-            return null;
-        }
-
-        $bytes = $storage->get($sourcePath);
-        if (! is_string($bytes) || $bytes === '') {
+        if ($bytes === null || $bytes === '') {
             return null;
         }
 
@@ -204,14 +197,13 @@ class ImageOptimizer
             $trimmedDirectory = trim($directory, '/');
             $path = $trimmedDirectory !== '' ? $trimmedDirectory.'/'.$filename : $filename;
 
-            $putOptions = MediaDiskResolver::isS3($targetDisk)
-                ? ['ContentType' => 'image/webp']
-                : [
-                    'visibility' => 'public',
-                    'mimetype' => 'image/webp',
-                ];
-
-            $stored = $storage->put($path, (string) $encoded, $putOptions);
+            $stored = $mediaStorage->storeBytes(
+                bytes: (string) $encoded,
+                objectKey: $path,
+                targetDisk: $targetDisk,
+                mimeType: 'image/webp',
+                scope: 'public',
+            );
 
             return $stored ? $path : null;
         } catch (Throwable $exception) {
@@ -425,15 +417,7 @@ class ImageOptimizer
             return;
         }
 
-        try {
-            $storage = Storage::disk($disk);
-
-            if ($storage->exists($path)) {
-                $storage->delete($path);
-            }
-        } catch (Throwable) {
-            // Do not mask the primary optimization exception.
-        }
+        app(MediaStorageService::class)->delete($path, $disk, 'public');
     }
 
     protected function logFailure(UploadedFile $file, Throwable $exception): void

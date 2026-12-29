@@ -6,10 +6,10 @@ use App\Filament\Resources\Settings\Schemas\SettingForm;
 use App\Filament\Resources\Settings\SettingResource;
 use App\Models\Setting;
 use App\Services\MediaDiskResolver;
+use App\Services\MediaStorageService;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 
 class EditSetting extends EditRecord
 {
@@ -165,7 +165,7 @@ class EditSetting extends EditRecord
             $current = ltrim((string) $record->value, '/');
 
             if ($previous !== '' && $previous !== $current) {
-                Storage::disk(MediaDiskResolver::publicDisk())->delete($previous);
+                app(MediaStorageService::class)->delete($previous, MediaDiskResolver::publicDisk(), 'public');
             }
 
             Cache::forget('site_settings_map');
