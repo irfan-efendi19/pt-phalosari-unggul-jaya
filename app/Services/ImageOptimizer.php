@@ -122,7 +122,7 @@ class ImageOptimizer
 
             $manager = $this->resolveManager();
             $image = $manager->read($realPath);
-            $image->cover(max(1, $width), max(1, $height));
+            $this->coverExact($image, max(1, $width), max(1, $height));
             $this->stripMetadata($image);
 
             /** @var EncodedImageInterface $encoded */
@@ -187,7 +187,7 @@ class ImageOptimizer
         try {
             $manager = $this->resolveManager();
             $image = $manager->read($bytes);
-            $image->cover(max(1, $width), max(1, $height));
+            $this->coverExact($image, max(1, $width), max(1, $height));
             $this->stripMetadata($image);
 
             /** @var EncodedImageInterface $encoded */
@@ -366,6 +366,18 @@ class ImageOptimizer
         throw new ImageOptimizationException(
             'Server tidak mendukung konversi WebP. Pastikan ekstensi Imagick atau GD dengan dukungan WebP aktif.'
         );
+    }
+
+    /**
+     * Cover-crop to the requested aspect ratio and guarantee the exact target dimensions.
+     */
+    protected function coverExact(object $image, int $width, int $height): void
+    {
+        $image->cover($width, $height);
+
+        if ($image->width() !== $width || $image->height() !== $height) {
+            $image->resize($width, $height);
+        }
     }
 
     /**

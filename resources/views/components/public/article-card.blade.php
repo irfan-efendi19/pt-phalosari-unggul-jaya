@@ -13,8 +13,8 @@
             @if($thumbnailUrl)
                 <img src="{{ $thumbnailUrl }}"
                      alt="{{ $article->display_image_alt }}"
-                     width="600"
-                     height="338"
+                     width="1200"
+                     height="630"
                      loading="lazy"
                      decoding="async"
                      class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
@@ -84,8 +84,8 @@
             @if($thumbnailUrl)
                 <img src="{{ $thumbnailUrl }}"
                      alt="{{ $article->display_image_alt }}"
-                     width="600"
-                     height="338"
+                     width="1200"
+                     height="630"
                      loading="lazy"
                      decoding="async"
                      class="h-full w-full object-cover transition duration-700 group-hover:scale-105">

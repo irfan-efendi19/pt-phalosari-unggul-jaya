@@ -73,7 +73,8 @@
     <meta name="twitter:image:alt" content="@yield('og_image_alt', 'PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV & ISO 9001:2015')">
     @stack('head')
 
-    <link rel="icon" href="{{ asset('images/logo/puj-sm.png') }}" type="image/png" sizes="240x199">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon-32x32.png') }}" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>

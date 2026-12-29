@@ -55,9 +55,9 @@ class Article extends Model
         self::STATUS_PUBLISHED => 'Terbit',
     ];
 
-    public const THUMBNAIL_WIDTH = 600;
+    public const THUMBNAIL_WIDTH = 1200;
 
-    public const THUMBNAIL_HEIGHT = 338;
+    public const THUMBNAIL_HEIGHT = 630;
 
     public const MAX_IMAGE_UPLOAD_KB = 2048;
 
@@ -204,16 +204,14 @@ class Article extends Model
         return max(1, (int) ceil($words / 200));
     }
 
-    public function ogImageMimeType(): string
+    public function getOgImageUrlAttribute(): string
     {
-        $path = strtolower((string) ($this->image_path ?? ''));
+        return $this->thumbnail_url ?: asset('images/og-image.jpg');
+    }
 
-        return match (pathinfo($path, PATHINFO_EXTENSION)) {
-            'png' => 'image/png',
-            'jpg', 'jpeg' => 'image/jpeg',
-            'webp' => 'image/webp',
-            default => 'image/jpeg',
-        };
+    public function getOgImageMimeTypeAttribute(): string
+    {
+        return $this->thumbnail_url ? 'image/webp' : 'image/jpeg';
     }
 
     public static function resolveMediaUrl(?string $path): ?string

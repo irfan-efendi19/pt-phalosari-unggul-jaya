@@ -98,7 +98,7 @@ test('category resource allows delete only when category has no articles', funct
         ->and(CategoryResource::canDelete($usedCategory))->toBeFalse();
 });
 
-test('auto thumbnail generates 600x338 webp and updates when main image changes', function (): void {
+test('auto thumbnail generates 1200x630 webp and updates when main image changes', function (): void {
     Storage::fake('public');
 
     $optimizer = app(ImageOptimizer::class);
@@ -128,8 +128,8 @@ test('auto thumbnail generates 600x338 webp and updates when main image changes'
     Storage::disk('public')->assertExists($article->thumbnail_path);
 
     $dimensions = ImageManager::gd()->read(Storage::disk('public')->get($article->thumbnail_path));
-    expect($dimensions->width())->toBe(600)
-        ->and($dimensions->height())->toBe(338);
+    expect($dimensions->width())->toBe(1200)
+        ->and($dimensions->height())->toBe(630);
 
     // Replace main image -> auto thumbnail should regenerate
     $oldThumb = $article->thumbnail_path;

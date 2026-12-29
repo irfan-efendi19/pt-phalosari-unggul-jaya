@@ -189,7 +189,7 @@ class ArticleForm
                                 ->schema([
                                     OptimizedFileUpload::configureThumbnail(
                                         FileUpload::make('thumbnail_path')
-                                            ->label('Unggah Thumbnail 16:9')
+                                            ->label('Unggah Thumbnail 1200?630')
                                             ->image()
                                             ->imagePreviewHeight('140')
                                             ->helperText('JPG, PNG, atau WebP (maks. 2 MB). Otomatis di-crop 600×338 px WebP.'),

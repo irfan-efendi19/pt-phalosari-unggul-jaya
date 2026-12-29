@@ -1,11 +1,11 @@
 @extends('layouts.public')
 
-@section('meta_title', $article->title . ' — PT. Phalosari Unggul Jaya')
-@section('meta_description', $article->excerpt)
+@section('meta_title', \Illuminate\Support\Str::limit($article->title, 60))
+@section('meta_description', \Illuminate\Support\Str::limit($article->excerpt, 160))
 @section('og_type', 'article')
-@section('og_image', $article->image_url ?: ($article->thumbnail_url ?: asset('images/og-image.jpg')))
+@section('og_image', $article->og_image_url)
 @section('og_image_alt', $article->display_image_alt)
-@section('og_image_type', $article->image_url ? $article->ogImageMimeType() : 'image/jpeg')
+@section('og_image_type', $article->og_image_mime_type)
 
 @if($isPreview)
     @push('head')
@@ -40,8 +40,13 @@
         ],
     ];
 
-    if ($article->image_url) {
-        $articleSchema['image'] = [$article->image_url];
+    if ($article->thumbnail_url) {
+        $articleSchema['image'] = [[
+            chr(64) . 'type' => 'ImageObject',
+            'url' => $article->thumbnail_url,
+            'width' => \App\Models\Article::THUMBNAIL_WIDTH,
+            'height' => \App\Models\Article::THUMBNAIL_HEIGHT,
+        ]];
     }
 @endphp
 <script type="application/ld+json">{!! json_encode($articleSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
@@ -116,6 +121,9 @@
                         <div class="relative aspect-video w-full overflow-hidden bg-stone-band sm:aspect-[21/9]">
                             <img src="{{ $article->image_url }}"
                                  alt="{{ $article->display_image_alt }}"
+                                 loading="eager"
+                                 fetchpriority="high"
+                                 decoding="async"
                                  class="h-full w-full object-cover">
                             <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-ink/5 to-transparent"></div>
                             @if($article->category)
