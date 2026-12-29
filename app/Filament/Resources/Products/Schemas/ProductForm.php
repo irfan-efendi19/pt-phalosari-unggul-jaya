@@ -124,7 +124,7 @@ class ProductForm
                         ->columns(2)
                         ->orderColumn('sort_order')
                         ->reorderableWithDragAndDrop()
-                        ->itemLabel(fn (array $state): ?string => filled($state['alt_text'] ?? null) ? (string) $state['alt_text'] : 'Foto galeri')
+                        ->itemLabel(fn (array $state): string => filled($state['alt_text'] ?? null) ? (string) $state['alt_text'] : 'Foto galeri')
                         ->addActionLabel('Tambah foto galeri')
                         ->collapsed(),
                 ]),
