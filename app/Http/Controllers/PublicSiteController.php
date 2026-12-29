@@ -53,6 +53,7 @@ class PublicSiteController extends Controller
             'featuredProducts' => $featuredProducts,
             'certifications' => $certifications,
             'facilities' => config('facilities'),
+            'faqs' => config('faq'),
             'settings' => Setting::allCached(),
         ]);
     }

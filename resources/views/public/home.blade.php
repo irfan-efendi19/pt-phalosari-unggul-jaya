@@ -442,5 +442,7 @@
         </div>
     </section>
 
+    <x-public.faq-section :faqs="$faqs" :settings="$settings" />
+
     <x-public.cta-band />
 @endsection

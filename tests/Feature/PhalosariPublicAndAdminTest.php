@@ -40,7 +40,10 @@ test('all public pages render successfully', function (): void {
         ->assertSee('PT. Phalosari Unggul Jaya')
         ->assertSee('Fasilitas RPA PT. Phalosari Unggul Jaya')
         ->assertSee('ABF (Air Blast Freezer)')
-        ->assertSee('Gudang Cold Storage');
+        ->assertSee('Gudang Cold Storage')
+        ->assertSee('Tanya Jawab Seputar Pasokan &amp; Layanan', false)
+        ->assertSee('FAQPage')
+        ->assertSee('Produk daging ayam apa saja yang tersedia?');
     $this->get(route('about'))
         ->assertOk()
         ->assertSee('Profil Perusahaan')
