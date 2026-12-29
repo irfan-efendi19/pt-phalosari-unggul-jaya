@@ -18,6 +18,8 @@ class OptimizedFileUpload
     /**
      * Configure a Filament FileUpload component to accept only supported raster images
      * and automatically convert/compress uploads to WebP via ImageOptimizer.
+     *
+     * @param  array<int, string>|null  $allowedMimesOverride
      */
     public static function configureImage(
         FileUpload $upload,
@@ -25,10 +27,12 @@ class OptimizedFileUpload
         ?string $disk = null,
         ?int $maxWidth = null,
         ?int $quality = null,
+        ?int $maxUploadKb = null,
+        ?array $allowedMimesOverride = null,
     ): FileUpload {
         $targetDisk = MediaDiskResolver::publicDisk($disk);
         /** @var array<int, string> $allowedMimes */
-        $allowedMimes = config('image.allowed_mimes', [
+        $allowedMimes = $allowedMimesOverride ?? config('image.allowed_mimes', [
             'image/jpeg',
             'image/png',
             'image/gif',
@@ -36,15 +40,15 @@ class OptimizedFileUpload
             'image/x-ms-bmp',
             'image/webp',
         ]);
-        $maxUploadKb = (int) config('image.max_upload_kb', 10240);
+        $effectiveMaxUploadKb = $maxUploadKb ?? (int) config('image.max_upload_kb', 10240);
 
         return $upload
             ->disk($targetDisk)
             ->directory($directory)
             ->visibility('public')
             ->acceptedFileTypes($allowedMimes)
-            ->maxSize($maxUploadKb)
-            ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality): string {
+            ->maxSize($effectiveMaxUploadKb)
+            ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality, $effectiveMaxUploadKb, $allowedMimesOverride): string {
                 try {
                     return app(ImageOptimizer::class)->store(
                         file: $file,
@@ -52,6 +56,49 @@ class OptimizedFileUpload
                         disk: $targetDisk,
                         maxWidth: $maxWidth,
                         quality: $quality,
+                        maxUploadKb: $effectiveMaxUploadKb,
+                        allowedMimes: $allowedMimesOverride,
+                    );
+                } catch (ImageOptimizationException $exception) {
+                    static::notifyAndFail($component->getStatePath(), $exception->getMessage());
+                }
+            });
+    }
+
+    /**
+     * Configure a Filament FileUpload component for 16:9 WebP article thumbnails (600×338 px).
+     *
+     * @param  array<int, string>  $allowedMimes
+     */
+    public static function configureThumbnail(
+        FileUpload $upload,
+        string $directory,
+        int $width = 600,
+        int $height = 338,
+        int $maxUploadKb = 2048,
+        array $allowedMimes = ['image/jpeg', 'image/png', 'image/webp'],
+        ?string $disk = null,
+        ?int $quality = null,
+    ): FileUpload {
+        $targetDisk = MediaDiskResolver::publicDisk($disk);
+
+        return $upload
+            ->disk($targetDisk)
+            ->directory($directory)
+            ->visibility('public')
+            ->acceptedFileTypes($allowedMimes)
+            ->maxSize($maxUploadKb)
+            ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $width, $height, $quality, $maxUploadKb, $allowedMimes): string {
+                try {
+                    return app(ImageOptimizer::class)->storeThumbnailFromUpload(
+                        file: $file,
+                        directory: $directory,
+                        disk: $targetDisk,
+                        width: $width,
+                        height: $height,
+                        quality: $quality,
+                        maxUploadKb: $maxUploadKb,
+                        allowedMimes: $allowedMimes,
                     );
                 } catch (ImageOptimizationException $exception) {
                     static::notifyAndFail($component->getStatePath(), $exception->getMessage());
@@ -143,19 +190,20 @@ class OptimizedFileUpload
         ?string $disk = null,
         ?int $maxWidth = null,
         ?int $quality = null,
+        ?int $maxUploadKb = null,
     ): RichEditor {
         $targetDisk = MediaDiskResolver::publicDisk($disk);
         /** @var array<int, string> $allowedMimes */
         $allowedMimes = config('image.allowed_mimes', []);
-        $maxUploadKb = (int) config('image.max_upload_kb', 10240);
+        $effectiveMaxUploadKb = $maxUploadKb ?? (int) config('image.max_upload_kb', 10240);
 
         return $editor
             ->fileAttachmentsDisk($targetDisk)
             ->fileAttachmentsDirectory($directory)
             ->fileAttachmentsVisibility('public')
             ->fileAttachmentsAcceptedFileTypes($allowedMimes)
-            ->fileAttachmentsMaxSize($maxUploadKb)
-            ->saveUploadedFileAttachmentUsing(function (RichEditor $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality): string {
+            ->fileAttachmentsMaxSize($effectiveMaxUploadKb)
+            ->saveUploadedFileAttachmentUsing(function (RichEditor $component, TemporaryUploadedFile $file) use ($directory, $targetDisk, $maxWidth, $quality, $effectiveMaxUploadKb): string {
                 try {
                     return app(ImageOptimizer::class)->store(
                         file: $file,
@@ -163,6 +211,7 @@ class OptimizedFileUpload
                         disk: $targetDisk,
                         maxWidth: $maxWidth,
                         quality: $quality,
+                        maxUploadKb: $effectiveMaxUploadKb,
                     );
                 } catch (ImageOptimizationException $exception) {
                     static::notifyAndFail($component->getStatePath(), $exception->getMessage());

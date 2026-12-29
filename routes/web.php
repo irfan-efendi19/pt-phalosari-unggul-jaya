@@ -19,6 +19,11 @@ Route::permanentRedirect('/produk/kategori/produk-sampingan', '/produk/kategori/
 Route::get('/produk/kategori/{category:slug}', [PublicSiteController::class, 'productCategory'])->name('products.category');
 Route::get('/produk/{product:slug}', [PublicSiteController::class, 'productShow'])->name('products.show');
 
+Route::get('/artikel', [PublicSiteController::class, 'articles'])->name('articles.index');
+Route::get('/artikel/kategori/{category:slug}', [PublicSiteController::class, 'articleCategory'])->name('articles.category');
+Route::get('/artikel/{article:slug}', [PublicSiteController::class, 'articleShow'])->name('articles.show');
+Route::middleware('auth')->get('/artikel-pratinjau/{article}', [PublicSiteController::class, 'articlePreview'])->name('articles.preview');
+
 Route::get('/sertifikasi', [PublicSiteController::class, 'certifications'])->name('certifications');
 Route::match(['get', 'post'], '/katalog-pdf', [PublicSiteController::class, 'downloadCatalog'])->name('catalog.download');
 

@@ -442,6 +442,30 @@
         </div>
     </section>
 
+    {{-- Artikel & Tips Terbaru --}}
+    @if($latestArticles->isNotEmpty())
+        <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+            <div class="flex flex-col items-start justify-between gap-4 pb-6 md:flex-row md:items-end" data-aos="fade-up">
+                <div>
+                    <span class="puj-highlight-block text-xs uppercase tracking-wider">Artikel &amp; Tips</span>
+                    <h2 class="mt-3 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+                        Wawasan &amp; Berita Terbaru
+                    </h2>
+                </div>
+                <a href="{{ route('articles.index') }}" class="puj-action-pill">
+                    <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                    <span>Semua Artikel</span>
+                </a>
+            </div>
+
+            <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($latestArticles as $article)
+                    <x-public.article-card :article="$article" :delay="$loop->index * 80" />
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <x-public.faq-section :faqs="$faqs" :settings="$settings" />
 
     <x-public.cta-band />

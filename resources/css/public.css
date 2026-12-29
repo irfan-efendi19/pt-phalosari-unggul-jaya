@@ -485,6 +485,88 @@
     .puj-alert-error {
         @apply border-crimson/25 bg-crimson-soft text-crimson rounded-2xl border p-4 text-xs;
     }
+
+    /* Rendered sanitized HTML article content */
+    .puj-article-content {
+        @apply text-ink-muted text-[15px] leading-relaxed sm:text-base;
+    }
+
+    .puj-article-content > :first-child {
+        margin-top: 0;
+    }
+
+    .puj-article-content > :last-child {
+        margin-bottom: 0;
+    }
+
+    .puj-article-content p {
+        @apply my-4;
+    }
+
+    .puj-article-content h2 {
+        @apply text-ink mt-8 mb-3 text-xl font-extrabold tracking-tight sm:text-2xl;
+    }
+
+    .puj-article-content h3 {
+        @apply text-ink mt-6 mb-2.5 text-lg font-extrabold tracking-tight sm:text-xl;
+    }
+
+    .puj-article-content h4 {
+        @apply text-ink mt-5 mb-2 text-base font-bold;
+    }
+
+    .puj-article-content ul {
+        @apply my-4 list-disc space-y-1.5 pl-6;
+    }
+
+    .puj-article-content ol {
+        @apply my-4 list-decimal space-y-1.5 pl-6;
+    }
+
+    .puj-article-content blockquote {
+        @apply border-brand bg-brand-soft/60 text-ink my-6 rounded-r-2xl border-l-4 px-5 py-3.5 italic;
+    }
+
+    .puj-article-content a {
+        @apply text-brand font-semibold underline decoration-brand/40 underline-offset-2 transition hover:text-brand-dark;
+    }
+
+    .puj-article-content strong,
+    .puj-article-content b {
+        @apply text-ink font-bold;
+    }
+
+    .puj-article-content img {
+        @apply border-hairline my-6 h-auto max-w-full rounded-2xl border shadow-xs;
+    }
+
+    .puj-article-content hr {
+        @apply border-hairline my-8;
+    }
+
+    .puj-article-content table {
+        @apply border-hairline my-6 w-full border-collapse overflow-hidden rounded-xl border text-left text-sm;
+    }
+
+    .puj-article-content th {
+        @apply bg-stone-band text-ink border-hairline border px-3.5 py-2.5 font-bold;
+    }
+
+    .puj-article-content td {
+        @apply border-hairline border px-3.5 py-2.5;
+    }
+
+    .puj-article-content pre {
+        @apply bg-ink my-5 overflow-x-auto rounded-2xl p-4 text-xs text-sky-50;
+    }
+
+    .puj-article-content code {
+        @apply bg-stone-band text-brand rounded px-1.5 py-0.5 text-[13px];
+    }
+
+    .puj-article-content pre code {
+        @apply bg-transparent p-0 text-inherit;
+    }
 }
 
 /* Floating chat widget steps aside while the footer navigation is in view */

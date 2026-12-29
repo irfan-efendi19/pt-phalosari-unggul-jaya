@@ -52,7 +52,7 @@
     <meta name="theme-color" content="#104E7C">
     <meta name="google-site-verification" content="3H3kt7RSE-HfQyjrUAvsdryPAPBnjRbkqDrgVWsac24" />
 
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="{{ $companyName }}">
     <meta property="og:title" content="@yield('meta_title', $defaultTitle)">
@@ -62,15 +62,16 @@
     <meta property="og:image:secure_url" content="@yield('og_image', asset('images/og-image.jpg'))">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:alt" content="PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV &amp; ISO 9001:2015">
+    <meta property="og:image:type" content="@yield('og_image_type', 'image/jpeg')">
+    <meta property="og:image:alt" content="@yield('og_image_alt', 'PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV & ISO 9001:2015')">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@phalosari">
     <meta name="twitter:title" content="@yield('meta_title', $defaultTitle)">
     <meta name="twitter:description" content="@yield('meta_description', $defaultDesc)">
     <meta name="twitter:image" content="@yield('og_image', asset('images/og-image.jpg'))">
-    <meta name="twitter:image:alt" content="PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV &amp; ISO 9001:2015">
+    <meta name="twitter:image:alt" content="@yield('og_image_alt', 'PT. Phalosari Unggul Jaya - Rumah Potong Ayam Halal, NKV & ISO 9001:2015')">
+    @stack('head')
 
     <link rel="icon" href="{{ asset('images/logo/puj-sm.png') }}" type="image/png" sizes="240x199">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
@@ -170,6 +171,9 @@
                 <a href="{{ route('certifications') }}" class="rounded-full px-3 py-2 text-sm font-semibold transition {{ request()->routeIs('certifications') ? 'bg-brand-soft text-brand' : 'text-ink-muted hover:bg-stone-band hover:text-ink' }}">
                     Sertifikasi
                 </a>
+                <a href="{{ route('articles.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold transition {{ request()->routeIs('articles.*') ? 'bg-brand-soft text-brand' : 'text-ink-muted hover:bg-stone-band hover:text-ink' }}">
+                    Artikel
+                </a>
                 <a href="{{ route('careers.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold transition {{ request()->routeIs('careers.*') ? 'bg-brand-soft text-brand' : 'text-ink-muted hover:bg-stone-band hover:text-ink' }}">
                     Karir
                 </a>
@@ -231,6 +235,10 @@
                 </div>
                 <a href="{{ route('certifications') }}" @click="mobileMenu = false" class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition {{ request()->routeIs('certifications') ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-stone-band' }}">
                     <span>Sertifikasi</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
+                </a>
+                <a href="{{ route('articles.index') }}" @click="mobileMenu = false" class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition {{ request()->routeIs('articles.*') ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-stone-band' }}">
+                    <span>Artikel</span>
                     <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
                 </a>
                 <a href="{{ route('careers.index') }}" @click="mobileMenu = false" class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition {{ request()->routeIs('careers.*') ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-stone-band' }}">
@@ -336,6 +344,7 @@
                         <li><a href="{{ route('about') }}" class="transition hover:text-white">Tentang Kami</a></li>
                         <li><a href="{{ route('products.index') }}" class="transition hover:text-white">Katalog Produk</a></li>
                         <li><a href="{{ route('certifications') }}" class="transition hover:text-white">Sertifikasi Mutu</a></li>
+                        <li><a href="{{ route('articles.index') }}" class="transition hover:text-white">Artikel</a></li>
                         <li><a href="{{ route('careers.index') }}" class="transition hover:text-white">Karir</a></li>
                         <li><a href="{{ route('contact') }}" class="transition hover:text-white">Kontak &amp; Penawaran</a></li>
                     </ul>

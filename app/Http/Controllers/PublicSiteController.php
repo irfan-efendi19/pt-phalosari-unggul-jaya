@@ -6,7 +6,9 @@ use App\Http\Requests\StoreJobApplicationRequest;
 use App\Http\Requests\StoreQuoteRequest;
 use App\Mail\QuoteRequestConfirmationMail;
 use App\Mail\QuoteRequestSalesNotificationMail;
+use App\Models\Article;
 use App\Models\CatalogDownload;
+use App\Models\Category;
 use App\Models\Certification;
 use App\Models\JobApplication;
 use App\Models\JobOpening;
@@ -14,6 +16,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\QuoteRequest;
 use App\Models\Setting;
+use App\Models\User;
 use App\Services\MediaDiskResolver;
 use App\Services\SimplePdfBuilder;
 use Illuminate\Contracts\View\View;
@@ -48,10 +51,19 @@ class PublicSiteController extends Controller
             ->limit(4)
             ->get();
 
+        $latestArticles = Article::query()
+            ->visible()
+            ->with('category')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get();
+
         return view('public.home', [
             'categories' => $categories,
             'featuredProducts' => $featuredProducts,
             'certifications' => $certifications,
+            'latestArticles' => $latestArticles,
             'facilities' => config('facilities'),
             'faqs' => config('faq'),
             'settings' => Setting::allCached(),
@@ -134,6 +146,89 @@ class PublicSiteController extends Controller
         return view('public.products.show', [
             'product' => $product,
             'relatedProducts' => $relatedProducts,
+            'settings' => Setting::allCached(),
+        ]);
+    }
+
+    public function articles(Request $request, ?Category $selectedCategory = null): View
+    {
+        $categories = Category::query()
+            ->withCount(['articles as visible_articles_count' => fn ($q) => $q->visible()])
+            ->orderBy('name')
+            ->get();
+
+        $search = trim($request->string('q')->toString());
+
+        $query = Article::query()
+            ->visible()
+            ->with(['category', 'author'])
+            ->orderByDesc('published_at')
+            ->orderByDesc('id');
+
+        if ($selectedCategory !== null) {
+            $query->where('category_id', $selectedCategory->id);
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search): void {
+                $q->whereLike('title', "%{$search}%", caseSensitive: false)
+                    ->orWhereLike('excerpt', "%{$search}%", caseSensitive: false);
+            });
+        }
+
+        $articles = $query->paginate(9)->withQueryString();
+
+        return view('public.articles.index', [
+            'articles' => $articles,
+            'categories' => $categories,
+            'selectedCategory' => $selectedCategory,
+            'search' => $search,
+            'totalVisibleArticles' => $categories->sum('visible_articles_count'),
+            'settings' => Setting::allCached(),
+        ]);
+    }
+
+    public function articleCategory(Category $category, Request $request): View
+    {
+        return $this->articles($request, $category);
+    }
+
+    public function articleShow(Article $article): View
+    {
+        abort_unless($article->isVisible(), 404);
+
+        return $this->renderArticleDetail($article, isPreview: false);
+    }
+
+    public function articlePreview(Request $request, Article $article): View
+    {
+        $user = $request->user();
+        abort_unless(
+            $user instanceof User && $user->is_active && ($user->isSuperAdmin() || $user->isEditor()),
+            403
+        );
+
+        return $this->renderArticleDetail($article, isPreview: true);
+    }
+
+    private function renderArticleDetail(Article $article, bool $isPreview): View
+    {
+        $article->load(['category', 'author', 'products.category']);
+
+        $relatedArticles = Article::query()
+            ->visible()
+            ->with('category')
+            ->where('category_id', $article->category_id)
+            ->where('id', '!=', $article->id)
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get();
+
+        return view('public.articles.show', [
+            'article' => $article,
+            'relatedArticles' => $relatedArticles,
+            'isPreview' => $isPreview,
             'settings' => Setting::allCached(),
         ]);
     }
@@ -430,11 +525,22 @@ class PublicSiteController extends Controller
         $categories = ProductCategory::query()->active()->get();
         $products = Product::query()->published()->get();
         $jobs = JobOpening::query()->published()->get();
+        $articleCategories = Category::query()
+            ->whereHas('articles', fn ($q) => $q->visible())
+            ->orderBy('name')
+            ->get();
+        $articles = Article::query()
+            ->visible()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get();
 
         $xml = view('public.sitemap', [
             'categories' => $categories,
             'products' => $products,
             'jobs' => $jobs,
+            'articleCategories' => $articleCategories,
+            'articles' => $articles,
         ])->render();
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
