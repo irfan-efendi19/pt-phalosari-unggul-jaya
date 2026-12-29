@@ -528,7 +528,7 @@
     }
 
     .puj-article-content a {
-        @apply text-brand font-semibold underline decoration-brand/40 underline-offset-2 transition hover:text-brand-dark;
+        @apply text-brand decoration-brand/40 hover:text-brand-dark font-semibold underline underline-offset-2 transition;
     }
 
     .puj-article-content strong,
