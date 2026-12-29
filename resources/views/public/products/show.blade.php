@@ -1,7 +1,19 @@
 @extends('layouts.public')
 
-@section('meta_title', $product->meta_title ?: $product->name . ' — Spesifikasi Produk | PT. Phalosari Unggul Jaya')
-@section('meta_description', $product->meta_description ?: $product->short_description)
+@section('meta_title', \Illuminate\Support\Str::limit(
+    $product->meta_title ?: $product->name . ' — Spesifikasi Produk | PT. Phalosari Unggul Jaya',
+    60
+))
+@section('meta_description', \Illuminate\Support\Str::limit(
+    (string) ($product->meta_description
+        ?: $product->short_description
+        ?: strip_tags((string) $product->description)),
+    160
+))
+@section('og_type', 'product')
+@section('og_image', $product->og_image_url)
+@section('og_image_alt', $product->name)
+@section('og_image_type', $product->og_image_mime_type)
 @section('wa_message', 'Halo Tim Sales PT. Phalosari Unggul Jaya, saya tertarik dengan produk ' . $product->name . ($product->sku ? ' (' . $product->sku . ')' : '') . '. Mohon info harga & ketersediaannya.')
 
 @push('schema')
@@ -19,8 +31,17 @@
         ],
     ];
 
-    if ($product->thumbnail_url) {
-        $productSchema['image'] = $product->thumbnail_url;
+    if ($product->og_image_url) {
+        $productSchema['image'] = [
+            chr(64) . 'type' => 'ImageObject',
+            'url' => $product->og_image_url,
+            'width' => \App\Models\Product::OG_IMAGE_WIDTH,
+            'height' => \App\Models\Product::OG_IMAGE_HEIGHT,
+        ];
+    }
+
+    if ($product->slug) {
+        $productSchema['url'] = route('products.show', $product);
     }
 @endphp
 <script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
@@ -77,7 +98,7 @@
                 <div class="lg:col-span-5" data-aos="fade-up">
                     <div class="overflow-hidden rounded-3xl border border-hairline bg-surface shadow-[0_12px_34px_rgba(16,78,124,0.10)]">
                         <div class="relative aspect-[4/3] overflow-hidden bg-stone-band">
-                            <img :src="activeImage" alt="{{ $product->name }}" class="h-full w-full object-cover transition duration-500">
+                            <img :src="activeImage" alt="{{ $product->name }}" loading="eager" fetchpriority="high" decoding="async" class="h-full w-full object-cover transition duration-500">
                             <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-brand shadow-xs backdrop-blur-xs">
                                 <i class="fa-solid fa-camera-retro text-[10px]"></i>
                                 Foto Produk
@@ -91,7 +112,7 @@
                                             :class="activeImage === '{{ $item['url'] }}' ? 'ring-2 ring-brand ring-offset-2' : 'opacity-70 hover:opacity-100'"
                                             class="aspect-square cursor-pointer overflow-hidden rounded-xl border border-hairline bg-stone-band transition"
                                             aria-label="Lihat foto {{ $loop->iteration }}">
-                                        <img src="{{ $item['url'] }}" alt="{{ $item['alt'] }}" class="h-full w-full object-cover">
+                                        <img src="{{ $item['url'] }}" alt="{{ $item['alt'] }}" loading="lazy" decoding="async" class="h-full w-full object-cover">
                                     </button>
                                 @endforeach
                             </div>

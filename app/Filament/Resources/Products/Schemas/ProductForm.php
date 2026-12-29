@@ -100,7 +100,8 @@ class ProductForm
                 ->schema([
                     OptimizedFileUpload::configureImage(
                         FileUpload::make('thumbnail')
-                            ->label('Foto Utama Produk'),
+                            ->label('Foto Utama Produk')
+                            ->helperText('Otomatis dikonversi ke WebP dan dibuatkan gambar Open Graph 1200×630 px.'),
                         directory: 'products',
                     ),
                     Repeater::make('images')

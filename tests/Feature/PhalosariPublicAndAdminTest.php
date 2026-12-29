@@ -13,10 +13,12 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\QuoteRequest;
 use App\Models\User;
+use App\Services\ImageOptimizer;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\ImageManager;
 
 beforeEach(function (): void {
     $this->seed(DatabaseSeeder::class);
@@ -89,6 +91,39 @@ test('product catalog filters by category and keyword', function (): void {
     $this->get(route('products.index', ['q' => 'SBB Dice']))
         ->assertOk()
         ->assertSee('SBB Dice');
+});
+
+test('product detail outputs 1200x630 Open Graph thumbnail metadata', function (): void {
+    Storage::fake('public');
+
+    $category = ProductCategory::query()->firstOrFail();
+    $thumbnail = app(ImageOptimizer::class)->store(
+        file: UploadedFile::fake()->image('produk.jpg', 800, 600),
+        directory: 'products',
+    );
+
+    $product = Product::query()->create([
+        'product_category_id' => $category->id,
+        'name' => 'Produk Uji Open Graph dengan Nama Sangat Panjang Sekali untuk Menguji Batas Meta Title',
+        'slug' => 'produk-uji-open-graph',
+        'thumbnail' => $thumbnail,
+        'is_published' => true,
+    ])->refresh();
+
+    expect($product->og_image)->not->toBeNull();
+
+    $ogImage = ImageManager::gd()->read(Storage::disk('public')->get($product->og_image));
+    expect($ogImage->width())->toBe(1200)
+        ->and($ogImage->height())->toBe(630);
+
+    $this->get(route('products.show', $product))
+        ->assertOk()
+        ->assertSee('og:type" content="product"', false)
+        ->assertSee('og:image" content="'.$product->og_image_url.'"', false)
+        ->assertSee('og:image:width" content="1200"', false)
+        ->assertSee('og:image:height" content="630"', false)
+        ->assertSee('og:image:type" content="image/webp"', false)
+        ->assertSee('twitter:image" content="'.$product->og_image_url.'"', false);
 });
 
 test('catalog pdf download returns pdf and records download metric', function (): void {

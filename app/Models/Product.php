@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\LogsAdminActivity;
+use App\Services\ProductMediaService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,6 +28,9 @@ use Illuminate\Support\Str;
  * @property array<int, string>|null $applications
  * @property array<string, string>|null $specifications
  * @property string|null $thumbnail
+ * @property string|null $og_image
+ * @property-read string $og_image_url
+ * @property-read string $og_image_mime_type
  * @property bool $is_featured
  * @property bool $is_published
  * @property int $sort_order
@@ -36,6 +40,10 @@ use Illuminate\Support\Str;
 class Product extends Model
 {
     use LogsAdminActivity;
+
+    public const OG_IMAGE_WIDTH = 1200;
+
+    public const OG_IMAGE_HEIGHT = 630;
 
     protected $fillable = [
         'product_category_id',
@@ -53,6 +61,7 @@ class Product extends Model
         'applications',
         'specifications',
         'thumbnail',
+        'og_image',
         'is_featured',
         'is_published',
         'sort_order',
@@ -77,6 +86,14 @@ class Product extends Model
             if (blank($product->slug)) {
                 $product->slug = Str::slug($product->name);
             }
+        });
+
+        static::saved(function (self $product): void {
+            if (! $product->wasRecentlyCreated && ! $product->wasChanged('thumbnail')) {
+                return;
+            }
+
+            app(ProductMediaService::class)->syncOgImage($product);
         });
     }
 
@@ -116,6 +133,16 @@ class Product extends Model
     public function getThumbnailUrlAttribute(): ?string
     {
         return ProductCategory::existingImageUrl($this->thumbnail);
+    }
+
+    public function getOgImageUrlAttribute(): string
+    {
+        return ProductCategory::existingImageUrl($this->og_image) ?: asset('images/og-image.jpg');
+    }
+
+    public function getOgImageMimeTypeAttribute(): string
+    {
+        return filled($this->og_image) ? 'image/webp' : 'image/jpeg';
     }
 
     public function storageTypeLabel(): string

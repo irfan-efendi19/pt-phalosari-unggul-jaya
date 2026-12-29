@@ -1,7 +1,17 @@
 @extends('layouts.public')
 
-@section('meta_title', $selectedCategory ? ($selectedCategory->meta_title ?: $selectedCategory->name . ' — Katalog Produk | PT. Phalosari Unggul Jaya') : 'Katalog Produk Daging Ayam — PT. Phalosari Unggul Jaya')
-@section('meta_description', $selectedCategory ? ($selectedCategory->meta_description ?: $selectedCategory->description) : 'Daftar produk PT. Phalosari Unggul Jaya: Karkas, Boneless, Parting, MDM, dan Sampingan.')
+@section('meta_title', \Illuminate\Support\Str::limit(
+    $selectedCategory
+        ? ($selectedCategory->meta_title ?: $selectedCategory->name . ' — Katalog Produk | PT. Phalosari Unggul Jaya')
+        : 'Katalog Produk Daging Ayam — PT. Phalosari Unggul Jaya',
+    60
+))
+@section('meta_description', \Illuminate\Support\Str::limit(
+    (string) ($selectedCategory
+        ? ($selectedCategory->meta_description ?: $selectedCategory->description)
+        : 'Daftar produk PT. Phalosari Unggul Jaya: Karkas, Boneless, Parting, MDM, dan Sampingan.'),
+    160
+))
 
 @section('content')
     <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-b from-[#DFF1FC] via-[#D9F0FC] to-canvas">
