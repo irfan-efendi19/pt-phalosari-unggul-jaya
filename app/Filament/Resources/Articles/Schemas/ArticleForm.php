@@ -158,15 +158,19 @@ class ArticleForm
                                 ->description('Dipakai di halaman detail dan pratinjau media sosial (Open Graph).')
                                 ->icon(Heroicon::OutlinedPhoto)
                                 ->schema([
-                                    OptimizedFileUpload::configureImage(
-                                        FileUpload::make('image_path')
-                                            ->label('Foto Utama')
-                                            ->image()
-                                            ->imagePreviewHeight('170')
-                                            ->helperText('JPG, PNG, atau WebP (maks. 2 MB). Otomatis dikompres ke WebP.'),
-                                        directory: ArticleMediaService::IMAGE_DIRECTORY,
-                                        maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
-                                        allowedMimesOverride: ArticleMediaService::ALLOWED_MIMES,
+                                    OptimizedFileUpload::configureOgImageCropper(
+                                        OptimizedFileUpload::configureImage(
+                                            FileUpload::make('image_path')
+                                                ->label('Foto Utama')
+                                                ->imagePreviewHeight('170')
+                                                ->helperText('JPG, PNG, atau WebP (maks. 2 MB). Klik ikon edit untuk memotong (preset Open Graph 1200×630 px). Otomatis dikompres ke WebP.'),
+                                            directory: ArticleMediaService::IMAGE_DIRECTORY,
+                                            maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
+                                            allowedMimesOverride: ArticleMediaService::ALLOWED_MIMES,
+                                        ),
+                                        width: Article::THUMBNAIL_WIDTH,
+                                        height: Article::THUMBNAIL_HEIGHT,
+                                        enforceAspectRatio: false,
                                     ),
                                     TextInput::make('image_alt')
                                         ->label('Teks Alternatif (Alt Text)')
@@ -179,25 +183,29 @@ class ArticleForm
                                         ->color(fn (?Article $record): string => $record?->is_thumbnail_manual ? 'warning' : 'success')
                                         ->state(fn (?Article $record): string => $record?->is_thumbnail_manual
                                             ? 'Unggahan Manual (tidak ditimpa)'
-                                            : 'Otomatis 16:9 (600×338 px WebP)'),
+                                            : 'Otomatis OG (1200×630 px WebP)'),
                                 ]),
 
                             Section::make('Thumbnail Kustom (Opsional)')
-                                ->description('Isi hanya jika ingin thumbnail kartu berbeda dari gambar utama.')
+                                ->description('Isi hanya jika ingin thumbnail kartu & Open Graph berbeda dari gambar utama.')
                                 ->collapsible()
                                 ->collapsed(fn (?Article $record): bool => ! ($record->is_thumbnail_manual ?? false))
                                 ->schema([
-                                    OptimizedFileUpload::configureThumbnail(
-                                        FileUpload::make('thumbnail_path')
-                                            ->label('Unggah Thumbnail 1200?630')
-                                            ->image()
-                                            ->imagePreviewHeight('140')
-                                            ->helperText('JPG, PNG, atau WebP (maks. 2 MB). Otomatis di-crop 600×338 px WebP.'),
-                                        directory: ArticleMediaService::THUMBNAIL_DIRECTORY,
+                                    OptimizedFileUpload::configureOgImageCropper(
+                                        OptimizedFileUpload::configureThumbnail(
+                                            FileUpload::make('thumbnail_path')
+                                                ->label('Unggah Thumbnail 1200×630')
+                                                ->imagePreviewHeight('140')
+                                                ->helperText('JPG, PNG, atau WebP (maks. 2 MB). Otomatis membuka Cropper.js ukuran Open Graph 1200×630 px dan dikonversi ke WebP.'),
+                                            directory: ArticleMediaService::THUMBNAIL_DIRECTORY,
+                                            width: Article::THUMBNAIL_WIDTH,
+                                            height: Article::THUMBNAIL_HEIGHT,
+                                            maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
+                                            allowedMimes: ArticleMediaService::ALLOWED_MIMES,
+                                        ),
                                         width: Article::THUMBNAIL_WIDTH,
                                         height: Article::THUMBNAIL_HEIGHT,
-                                        maxUploadKb: Article::MAX_IMAGE_UPLOAD_KB,
-                                        allowedMimes: ArticleMediaService::ALLOWED_MIMES,
+                                        enforceAspectRatio: true,
                                     ),
                                 ]),
 

@@ -26,7 +26,7 @@ class ArticleMediaService
      *
      * Aturan:
      * - Thumbnail manual tidak pernah ditimpa saat gambar utama diganti.
-     * - Thumbnail otomatis (600×338 px WebP, rasio 16:9) dibuat saat gambar utama diunggah/diganti
+     * - Thumbnail otomatis (1200×630 px WebP, rasio Open Graph) dibuat saat gambar utama diunggah/diganti
      *   selama is_thumbnail_manual bernilai false.
      * - Jika thumbnail manual dihapus/dikosongkan, penanda direset ke otomatis dan thumbnail dibuat ulang
      *   dari gambar utama bila tersedia.

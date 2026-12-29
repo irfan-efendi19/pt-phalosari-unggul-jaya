@@ -53,7 +53,7 @@ class EditArticle extends EditRecord
                     Notification::make()
                         ->success()
                         ->title('Thumbnail dikembalikan ke otomatis')
-                        ->body('Thumbnail 16:9 (600×338 px WebP) dibuat ulang dari gambar utama.')
+                        ->body('Thumbnail OG (1200×630 px WebP) dibuat ulang dari gambar utama.')
                         ->send();
                 }),
             Action::make('publish')

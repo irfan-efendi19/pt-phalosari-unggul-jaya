@@ -384,8 +384,8 @@ test('filament admin forms optimize uploaded images to webp and keep pdf documen
     expect($savedCategory->image)->toEndWith('.webp');
     Storage::disk('public')->assertExists($savedCategory->image);
 
-    // Product thumbnail + gallery repeater upload -> WebP
-    $productThumb = UploadedFile::fake()->image('produk.png', 2000, 1000);
+    // Product thumbnail (OG 1200:630 ratio) + gallery repeater upload -> WebP
+    $productThumb = UploadedFile::fake()->image('produk.png', 2400, 1260);
     $galleryImage = UploadedFile::fake()->image('galeri.jpg', 1800, 1200);
     $productTest = Livewire::test(CreateProduct::class);
     $existingKeys = array_keys($productTest->get('data.images') ?? []);

@@ -66,15 +66,50 @@ class OptimizedFileUpload
     }
 
     /**
-     * Configure a Filament FileUpload component for 16:9 WebP article thumbnails (600×338 px).
+     * Configure Filament's built-in Cropper.js editor matching Open Graph dimensions (default 1200×630 px).
+     *
+     * Note: Does not call `->image()` so caller-configured strict MIME restrictions remain intact.
+     */
+    public static function configureOgImageCropper(
+        FileUpload $upload,
+        int $width = 1200,
+        int $height = 630,
+        bool $enforceAspectRatio = true,
+    ): FileUpload {
+        $ratio = "{$width}:{$height}";
+
+        $upload
+            ->imageEditor()
+            ->imageEditorMode(1)
+            ->imageEditorViewportWidth($width)
+            ->imageEditorViewportHeight($height);
+
+        if ($enforceAspectRatio) {
+            return $upload
+                ->imageAspectRatio($ratio)
+                ->automaticallyCropImagesToAspectRatio()
+                ->automaticallyOpenImageEditorForAspectRatio()
+                ->imageEditorAspectRatioOptions([$ratio])
+                ->automaticallyResizeImagesMode('cover')
+                ->automaticallyResizeImagesToWidth((string) $width)
+                ->automaticallyResizeImagesToHeight((string) $height)
+                ->automaticallyUpscaleImagesWhenResizing(false);
+        }
+
+        return $upload
+            ->imageEditorAspectRatioOptions([$ratio, '4:3', '16:9', '1:1', null]);
+    }
+
+    /**
+     * Configure a Filament FileUpload component for Open Graph WebP article thumbnails (1200×630 px).
      *
      * @param  array<int, string>  $allowedMimes
      */
     public static function configureThumbnail(
         FileUpload $upload,
         string $directory,
-        int $width = 600,
-        int $height = 338,
+        int $width = 1200,
+        int $height = 630,
         int $maxUploadKb = 2048,
         array $allowedMimes = ['image/jpeg', 'image/png', 'image/webp'],
         ?string $disk = null,

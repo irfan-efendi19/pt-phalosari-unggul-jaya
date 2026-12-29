@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Products\Schemas;
 
 use App\Filament\Support\OptimizedFileUpload;
+use App\Models\Product;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Repeater;
@@ -98,21 +99,32 @@ class ProductForm
             Section::make('Foto & Galeri Produk')
                 ->columns(1)
                 ->schema([
-                    OptimizedFileUpload::configureImage(
-                        FileUpload::make('thumbnail')
-                            ->label('Foto Utama Produk')
-                            ->helperText('Otomatis dikonversi ke WebP dan dibuatkan gambar Open Graph 1200×630 px.'),
-                        directory: 'products',
+                    OptimizedFileUpload::configureOgImageCropper(
+                        OptimizedFileUpload::configureImage(
+                            FileUpload::make('thumbnail')
+                                ->label('Foto Utama Produk')
+                                ->helperText('Otomatis membuka Cropper.js ukuran Open Graph 1200×630 px dan dikonversi ke WebP.'),
+                            directory: 'products',
+                        ),
+                        width: Product::OG_IMAGE_WIDTH,
+                        height: Product::OG_IMAGE_HEIGHT,
+                        enforceAspectRatio: true,
                     ),
                     Repeater::make('images')
                         ->label('Galeri Foto Tambahan')
                         ->relationship()
                         ->schema([
-                            OptimizedFileUpload::configureImage(
-                                FileUpload::make('path')
-                                    ->label('Gambar')
-                                    ->required(),
-                                directory: 'products/gallery',
+                            OptimizedFileUpload::configureOgImageCropper(
+                                OptimizedFileUpload::configureImage(
+                                    FileUpload::make('path')
+                                        ->label('Gambar')
+                                        ->helperText('Klik ikon edit untuk memotong gambar (preset Open Graph 1200×630 px).')
+                                        ->required(),
+                                    directory: 'products/gallery',
+                                ),
+                                width: Product::OG_IMAGE_WIDTH,
+                                height: Product::OG_IMAGE_HEIGHT,
+                                enforceAspectRatio: false,
                             ),
                             TextInput::make('alt_text')
                                 ->label('Teks Alternatif (SEO & Aksesibilitas)'),
