@@ -4,6 +4,7 @@
 @section('meta_description', 'Daftar sertifikasi resmi PT. Phalosari Unggul Jaya: Halal Indonesia, ISO 9001:2015, dan Nomor Kontrol Veteriner (NKV) untuk Unit 1, Unit 2, dan Gudang Beku.')
 
 @php
+    $certWaNumber = \App\Models\Setting::primaryWhatsAppContact($settings ?? null)['digits'] ?? '';
     $addressLines = collect(\App\Models\Setting::addressLines($settings['contact_address'] ?? null));
     $findAddress = function (array $keywords, string $fallback) use ($addressLines): string {
         $match = $addressLines->first(function (array $line) use ($keywords): bool {
@@ -218,10 +219,20 @@
                         Klik tombol salin pada nomor registrasi untuk memudahkan pengisian dokumen registrasi vendor atau audit internal Anda.
                     </p>
                 </div>
-                <a href="{{ route('contact') }}#form-penawaran" class="puj-action-pill">
-                    <span class="puj-action-pill-icon"><i class="fa-solid fa-file-shield"></i></span>
-                    <span>Minta Dokumen Audit Lengkap</span>
-                </a>
+                @if($certWaNumber !== '')
+                    <a href="https://wa.me/{{ $certWaNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta dokumen audit sertifikasi lengkap.') }}"
+                       target="_blank"
+                       rel="noopener"
+                       class="puj-action-pill">
+                        <span class="puj-action-pill-icon !bg-verified !text-white"><i class="fa-brands fa-whatsapp"></i></span>
+                        <span>Minta Dokumen Audit Lengkap</span>
+                    </a>
+                @else
+                    <a href="{{ route('contact') }}" class="puj-action-pill">
+                        <span class="puj-action-pill-icon"><i class="fa-solid fa-file-shield"></i></span>
+                        <span>Minta Dokumen Audit Lengkap</span>
+                    </a>
+                @endif
             </div>
 
             <div class="grid gap-6 md:grid-cols-2">
@@ -450,11 +461,21 @@
                     </div>
                 </div>
                 <div class="shrink-0">
-                    <a href="{{ route('contact') }}#form-penawaran"
-                       class="puj-action-pill w-full justify-center sm:w-auto">
-                        <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                        <span>Minta Laporan Uji</span>
-                    </a>
+                    @if($certWaNumber !== '')
+                        <a href="https://wa.me/{{ $certWaNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta salinan laporan hasil uji laboratorium rutin.') }}"
+                           target="_blank"
+                           rel="noopener"
+                           class="puj-action-pill w-full justify-center sm:w-auto">
+                            <span class="puj-action-pill-icon !bg-verified !text-white"><i class="fa-brands fa-whatsapp"></i></span>
+                            <span>Minta Laporan Uji</span>
+                        </a>
+                    @else
+                        <a href="{{ route('contact') }}"
+                           class="puj-action-pill w-full justify-center sm:w-auto">
+                            <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span>Minta Laporan Uji</span>
+                        </a>
+                    @endif
                 </div>
             </div>
 
@@ -471,10 +492,20 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-                        <a href="{{ route('contact') }}#form-penawaran" class="puj-action-pill puj-action-pill-solid !px-5 !py-3.5 !text-sm">
-                            <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                            <span>Jadwalkan Konsultasi QAQC</span>
-                        </a>
+                        @if($certWaNumber !== '')
+                            <a href="https://wa.me/{{ $certWaNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin menjadwalkan konsultasi QAQC / kunjungan audit pabrik (plant visit).') }}"
+                               target="_blank"
+                               rel="noopener"
+                               class="inline-flex items-center gap-2.5 rounded-full bg-verified px-5 py-3.5 text-sm font-extrabold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-600">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Jadwalkan via WhatsApp</span>
+                            </a>
+                        @else
+                            <a href="{{ route('contact') }}" class="puj-action-pill puj-action-pill-solid !px-5 !py-3.5 !text-sm">
+                                <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                <span>Jadwalkan Konsultasi QAQC</span>
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>

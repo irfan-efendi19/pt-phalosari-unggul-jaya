@@ -96,15 +96,29 @@
         </div>
     </div>
 
+@php
+    $cardWaNumber = \App\Models\Setting::primaryWhatsAppContact()['digits'] ?? '';
+    $cardWaText = 'Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta penawaran untuk produk: '.$product->name.'.';
+@endphp
     <div class="flex items-center justify-between gap-2 border-t border-hairline bg-stone-band/50 px-5 py-3.5">
         <a href="{{ route('products.show', $product) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-brand-dark">
             <span>Spesifikasi</span>
             <i class="fa-solid fa-arrow-right text-[10px] transition-transform duration-200 group-hover:translate-x-0.5"></i>
         </a>
-        <a href="{{ route('contact', ['produk' => $product->name]) }}#form-penawaran"
-           class="puj-action-pill !px-3 !py-1.5 !text-xs">
-            <span class="puj-action-pill-icon !h-5 !w-5"><i class="fa-solid fa-arrow-right"></i></span>
-            <span>Penawaran</span>
-        </a>
+        @if($cardWaNumber !== '')
+            <a href="https://wa.me/{{ $cardWaNumber }}?text={{ rawurlencode($cardWaText) }}"
+               target="_blank"
+               rel="noopener"
+               class="inline-flex items-center gap-1.5 rounded-full bg-verified px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-600">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Hubungi CS</span>
+            </a>
+        @else
+            <a href="{{ route('contact', ['produk' => $product->name]) }}"
+               class="puj-action-pill !px-3 !py-1.5 !text-xs">
+                <span class="puj-action-pill-icon !h-5 !w-5"><i class="fa-solid fa-arrow-right"></i></span>
+                <span>Kontak</span>
+            </a>
+        @endif
     </div>
 </article>

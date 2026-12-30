@@ -281,7 +281,7 @@
                         <div>
                             <span class="puj-highlight-block text-[11px] uppercase tracking-wider">Produk Terkait</span>
                             <h2 class="mt-3 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Butuh Pasokan Produk Terkait?</h2>
-                            <p class="mt-1 text-xs text-ink-muted sm:text-sm">Klik Minta Penawaran — nama produk akan terisi otomatis di formulir RFQ kami.</p>
+                            <p class="mt-1 text-xs text-ink-muted sm:text-sm">Klik Minta Penawaran — pesan untuk WhatsApp Customer Service akan terisi otomatis dengan nama produk.</p>
                         </div>
                         <a href="{{ route('products.index') }}" class="shrink-0 text-xs font-bold text-brand hover:text-brand-dark">
                             Lihat semua katalog &rarr;
@@ -315,12 +315,26 @@
                                         @endif
                                     </div>
                                 </div>
+                                @php
+                                    $articleWaNumber = \App\Models\Setting::primaryWhatsAppContact($settings ?? null)['digits'] ?? '';
+                                    $articleWaText = 'Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta penawaran untuk produk: '.$product->name.'.';
+                                @endphp
                                 <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline/80 pt-3.5">
-                                    <a href="{{ route('contact', ['produk' => $product->name]) }}#form-penawaran"
-                                       class="puj-action-pill puj-action-pill-solid !px-4 !py-2 !text-xs">
-                                        <span class="puj-action-pill-icon !h-5 !w-5"><i class="fa-solid fa-arrow-right"></i></span>
-                                        <span>Minta Penawaran</span>
-                                    </a>
+                                    @if($articleWaNumber !== '')
+                                        <a href="https://wa.me/{{ $articleWaNumber }}?text={{ rawurlencode($articleWaText) }}"
+                                           target="_blank"
+                                           rel="noopener"
+                                           class="inline-flex items-center gap-1.5 rounded-full bg-verified px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-600">
+                                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                                            <span>Minta Penawaran</span>
+                                        </a>
+                                    @else
+                                        <a href="{{ route('contact', ['produk' => $product->name]) }}"
+                                           class="puj-action-pill puj-action-pill-solid !px-4 !py-2 !text-xs">
+                                            <span class="puj-action-pill-icon !h-5 !w-5"><i class="fa-solid fa-arrow-right"></i></span>
+                                            <span>Minta Penawaran</span>
+                                        </a>
+                                    @endif
                                     <a href="{{ route('products.show', $product) }}" class="text-xs font-bold text-brand hover:text-brand-dark">
                                         Spesifikasi
                                     </a>

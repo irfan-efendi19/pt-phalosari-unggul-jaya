@@ -28,13 +28,26 @@
                         {{ $settings['hero_subtitle'] ?? 'Dari karkas utuh, ayam parting presisi, boneless bersih, hingga MDM standar pabrik—diproses dalam rantai dingin terkendali dan diawasi QAQC ketat.' }}
                     </p>
 
+                    @php
+                        $heroWaNumber = \App\Models\Setting::primaryWhatsAppContact($settings)['digits'] ?? '';
+                    @endphp
                     {{-- Primary Action Row --}}
                     <div class="mt-6 grid gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-                        <a href="{{ route('contact') }}#form-penawaran"
-                           class="puj-action-pill puj-action-pill-solid w-full justify-center !px-5 !py-3.5 !text-sm sm:w-auto sm:!py-3">
-                            <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                            <span>Minta Penawaran</span>
-                        </a>
+                        @if($heroWaNumber !== '')
+                            <a href="https://wa.me/{{ $heroWaNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta penawaran harga produk daging ayam.') }}"
+                               target="_blank"
+                               rel="noopener"
+                               class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-verified px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(16,185,129,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-600 sm:w-auto sm:py-3">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Chat WhatsApp CS</span>
+                            </a>
+                        @else
+                            <a href="{{ route('contact') }}"
+                               class="puj-action-pill puj-action-pill-solid w-full justify-center !px-5 !py-3.5 !text-sm sm:w-auto sm:!py-3">
+                                <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                <span>Hubungi Kami</span>
+                            </a>
+                        @endif
                         <a href="{{ route('products.index') }}"
                            class="puj-action-pill w-full justify-center !px-5 !py-3.5 !text-sm sm:w-auto sm:!py-3">
                             <span class="puj-action-pill-icon"><i class="fa-solid fa-box-open"></i></span>

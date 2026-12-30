@@ -21,11 +21,24 @@
                 <span class="inline-flex items-center gap-2"><i class="fa-solid fa-file-shield text-highlight"></i>CoA &amp; halal batch</span>
             </div>
         </div>
+        @php
+            $ctaWaNumber = \App\Models\Setting::primaryWhatsAppContact($settings ?? null)['digits'] ?? '';
+        @endphp
         <div class="flex flex-wrap items-center gap-3.5" data-aos="fade-up" data-aos-delay="100">
-            <a href="{{ route('contact') }}#form-penawaran" class="puj-action-pill !px-5 !py-3.5 !text-sm">
-                <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                <span>Minta Penawaran Harga</span>
-            </a>
+            @if($ctaWaNumber !== '')
+                <a href="https://wa.me/{{ $ctaWaNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin berkonsultasi mengenai pasokan dan jadwal pengiriman rutin.') }}"
+                   target="_blank"
+                   rel="noopener"
+                   class="inline-flex items-center gap-2.5 rounded-full bg-verified px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(16,185,129,0.3)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-600">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Chat WhatsApp CS</span>
+                </a>
+            @else
+                <a href="{{ route('contact') }}" class="puj-action-pill !px-5 !py-3.5 !text-sm">
+                    <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                    <span>Hubungi Kami</span>
+                </a>
+            @endif
             @if(\App\Models\Setting::hasCatalogPdf($settings ?? null))
                 <button type="button"
                         @click="catalogModal = true"

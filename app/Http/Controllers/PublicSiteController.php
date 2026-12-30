@@ -453,17 +453,8 @@ class PublicSiteController extends Controller
 
     public function contact(Request $request): View
     {
-        $products = Product::query()
-            ->published()
-            ->with('category')
-            ->get();
-
-        $preselectedProduct = $request->string('produk')->toString();
-
         return view('public.contact', [
-            'products' => $products,
-            'preselectedProduct' => $preselectedProduct,
-            'businessTypes' => QuoteRequest::BUSINESS_TYPES,
+            'preselectedProduct' => $request->string('produk')->toString(),
             'settings' => Setting::allCached(),
         ]);
     }

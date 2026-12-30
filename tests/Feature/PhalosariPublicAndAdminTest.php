@@ -69,7 +69,11 @@ test('all public pages render successfully', function (): void {
         ->assertSee('Laporan Hasil Uji Mikrobiologi, AI, dengan parameter sesuai SNI 1 bulan sekali.');
     $this->get(route('careers.index'))->assertOk()->assertSee($job->title);
     $this->get(route('careers.show', $job))->assertOk()->assertSee('Kirim Lamaran');
-    $this->get(route('contact'))->assertOk()->assertSee('Formulir Permintaan Penawaran');
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertSee('WhatsApp Customer Service')
+        ->assertDontSee('Formulir Resmi RFQ')
+        ->assertDontSee('Formulir Permintaan Penawaran');
     $this->get(route('privacy'))->assertOk()->assertSee('UU PDP');
     $this->get(route('sitemap'))->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
     $this->get(route('robots'))->assertOk()->assertSee('Sitemap:');

@@ -1,15 +1,20 @@
 @extends('layouts.public')
 
-@section('meta_title', 'Kontak & Permintaan Penawaran — PT. Phalosari Unggul Jaya')
-@section('meta_description', 'Hubungi tim Sales PT. Phalosari Unggul Jaya atau ajukan permintaan penawaran harga karkas, ayam parting, boneless, dan MDM untuk usaha Anda.')
+@php
+    $waContacts = \App\Models\Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null);
+    $salesContacts = \App\Models\Setting::contactLines($settings['contact_sales_contacts'] ?? null);
+    $hasWaContacts = $waContacts !== [];
+    $locations = \App\Models\Setting::addressLines($settings['contact_address'] ?? "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
+    $contactHours = trim((string) ($settings['contact_hours'] ?? 'Senin – Sabtu, 07.00 – 16.00 WIB'));
+    $waMessage = $preselectedProduct !== ''
+        ? "Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta penawaran untuk produk: {$preselectedProduct}."
+        : 'Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin berkonsultasi mengenai harga, stok, dan pemesanan produk daging ayam.';
+@endphp
+
+@section('meta_title', $hasWaContacts ? 'Kontak & WhatsApp Customer Service — PT. Phalosari Unggul Jaya' : 'Kontak Resmi — PT. Phalosari Unggul Jaya')
+@section('meta_description', $hasWaContacts ? 'Hubungi WhatsApp Customer Service PT. Phalosari Unggul Jaya untuk penawaran harga karkas, ayam parting, boneless, dan MDM.' : 'Hubungi PT. Phalosari Unggul Jaya untuk informasi produk karkas, ayam parting, boneless, dan MDM.')
 
 @section('content')
-    @php
-        $waContacts = \App\Models\Setting::contactLines($settings['contact_whatsapp_contacts'] ?? null);
-        $waNumber = $waContacts[0]['digits'] ?? '';
-        $selectedProducts = old('interested_products', $preselectedProduct !== '' ? [$preselectedProduct] : []);
-        $locations = \App\Models\Setting::addressLines($settings['contact_address'] ?? "Unit 1: Jln. Sumojoyo Prawiro no.11, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nUnit 2: Jln. Mojokrapal 1A, Ngledok, Mojokrapak, Kec. Tembelang, Kabupaten Jombang, Jawa Timur 61452\nGudang Pabrik: Plosogeneng, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61419");
-    @endphp
 
     <section class="relative isolate overflow-hidden border-b border-hairline bg-gradient-to-b from-[#DFF1FC] via-[#D9F0FC] to-canvas">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
@@ -21,202 +26,222 @@
                 <span class="puj-highlight-block text-xl sm:text-2xl">Kontak Resmi</span>
             </div>
             <h1 class="mt-4 max-w-3xl text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                Ajukan Permintaan Penawaran &amp; Konsultasi Pasokan
+                Hubungi Customer Service &amp; Konsultasi Pasokan
             </h1>
             <p class="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink-muted">
-                Isi formulir spesifikasi kebutuhan di bawah ini. Tim Sales kami akan mengirimkan penawaran harga kontrak dan informasi jadwal pengiriman rantai dingin dalam 1×24 jam hari kerja.
+                Tanpa perlu mengisi formulir panjang. Langsung hubungi tim Customer Service kami untuk cek harga terbaru, stok produk, sampel, dan jadwal pengiriman rantai dingin.
             </p>
             <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                <span class="inline-flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-verified-soft text-[9px] text-verified"><i class="fa-solid fa-check"></i></span>Tanpa biaya konsultasi</span>
-                <span class="inline-flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-verified-soft text-[9px] text-verified"><i class="fa-solid fa-check"></i></span>Respons 1×24 jam</span>
-                <span class="inline-flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-verified-soft text-[9px] text-verified"><i class="fa-solid fa-check"></i></span>Data terlindungi UU PDP</span>
+                <span class="inline-flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-verified-soft text-[9px] text-verified"><i class="fa-solid fa-check"></i></span>Tanpa formulir ribet</span>
+                <span class="inline-flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-verified-soft text-[9px] text-verified"><i class="fa-solid fa-check"></i></span>Respons cepat jam kerja</span>
+                <span class="inline-flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-verified-soft text-[9px] text-verified"><i class="fa-solid fa-check"></i></span>Konsultasi gratis</span>
             </div>
         </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" id="form-penawaran">
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" id="hubungi-cs">
         <div class="grid gap-10 lg:grid-cols-12">
-            {{-- Left Column: Form Permintaan Penawaran (PRD 5.2) --}}
-            <div class="lg:col-span-7" data-aos="fade-up">
-                <div class="rounded-3xl border border-hairline bg-surface p-6 shadow-[0_12px_34px_rgba(16,78,124,0.08)] sm:p-8">
-                    <div class="border-b border-hairline pb-5">
-                        <span class="puj-highlight-block text-[11px] uppercase tracking-wider">Formulir Resmi RFQ</span>
-                        <h2 class="mt-2 text-2xl font-extrabold text-ink">Formulir Permintaan Penawaran</h2>
-                        <p class="mt-1.5 text-xs text-ink-muted">Kolom bertanda <span class="font-bold text-crimson">*</span> wajib diisi agar tim sales dapat menyiapkan penawaran akurat.</p>
-                    </div>
+            {{-- Left Column: WhatsApp Customer Service & Kontak Sales --}}
+            <div class="space-y-6 lg:col-span-7" data-aos="fade-up">
+                @if($waContacts !== [])
+                    <div class="rounded-3xl border border-hairline bg-surface p-6 shadow-[0_12px_34px_rgba(16,78,124,0.08)] sm:p-8">
+                        <div class="border-b border-hairline pb-5">
+                            <span class="puj-highlight-block text-[11px] uppercase tracking-wider">Customer Service</span>
+                            <h2 class="mt-2 text-2xl font-extrabold text-ink">WhatsApp Customer Service</h2>
+                            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                                Klik tombol di bawah untuk langsung terhubung ke tim kami. Cukup sebutkan jenis produk, perkiraan kebutuhan, dan kota tujuan pengiriman.
+                            </p>
+                        </div>
 
-                    @if(session('quote_success'))
-                        @php $qs = session('quote_success'); @endphp
-                        <div class="puj-alert-success mt-6">
-                            <div class="flex items-center gap-2 font-bold text-verified">
-                                <i class="fa-solid fa-circle-check text-lg"></i>
-                                <span>Permintaan Penawaran Berhasil Dikirim</span>
+                        @if($preselectedProduct !== '')
+                            <div class="mt-5 flex items-center gap-3 rounded-2xl border border-brand-bright/30 bg-brand-soft px-4 py-3 text-sm text-ink">
+                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand text-xs text-white">
+                                    <i class="fa-solid fa-box-open"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-brand">Produk Dipilih</p>
+                                    <p class="truncate font-extrabold text-ink">{{ $preselectedProduct }}</p>
+                                </div>
                             </div>
-                            <p class="mt-2 leading-relaxed">
-                                Terima kasih Bapak/Ibu <strong>{{ $qs['name'] }}</strong> ({{ $qs['company'] }}). Permintaan Anda tercatat dengan kode referensi:
-                                <span class="rounded-full bg-white px-2.5 py-0.5 font-mono font-bold text-brand">{{ $qs['reference_code'] }}</span>
+                        @endif
+
+                        <div class="mt-6 space-y-3.5">
+                            @foreach($waContacts as $index => $contact)
+                                @php
+                                    $waHref = 'https://wa.me/'.$contact['digits'].'?text='.rawurlencode($waMessage);
+                                @endphp
+                                @if($index === 0)
+                                    <a href="{{ $waHref }}"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="group flex flex-col gap-4 rounded-2xl bg-verified p-5 text-white shadow-[0_10px_28px_rgba(16,185,129,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-600 sm:flex-row sm:items-center sm:justify-between">
+                                        <div class="flex items-center gap-4">
+                                            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-3xl text-white backdrop-blur-xs">
+                                                <i class="fa-brands fa-whatsapp"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-semibold text-emerald-50">{{ $contact['label'] }}</p>
+                                                <p class="font-mono text-lg font-extrabold tracking-tight text-white sm:text-xl">+{{ $contact['phone'] }}</p>
+                                            </div>
+                                        </div>
+                                        <span class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-verified transition group-hover:bg-emerald-50">
+                                            <span>Chat Sekarang</span>
+                                            <i class="fa-solid fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-0.5"></i>
+                                        </span>
+                                    </a>
+                                @else
+                                    <a href="{{ $waHref }}"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="group flex items-center justify-between gap-4 rounded-2xl border border-hairline bg-canvas p-4 transition duration-200 hover:-translate-y-0.5 hover:border-verified hover:bg-verified-soft/40">
+                                        <div class="flex items-center gap-3.5 min-w-0">
+                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-verified text-xl text-white">
+                                                <i class="fa-brands fa-whatsapp"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-semibold text-ink-muted">{{ $contact['label'] }}</p>
+                                                <p class="font-mono text-sm font-extrabold tracking-tight text-ink sm:text-base">+{{ $contact['phone'] }}</p>
+                                            </div>
+                                        </div>
+                                        <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-verified-soft px-3.5 py-1.5 text-xs font-bold text-verified transition group-hover:bg-verified group-hover:text-white">
+                                            <span>Chat</span>
+                                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        </span>
+                                    </a>
+                                @endif
+                            @endforeach
+                        </div>
+
+                        <div class="mt-7 rounded-2xl border border-hairline bg-canvas p-5">
+                            <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-brand">Cara Mudah Minta Penawaran</p>
+                            <ol class="mt-3.5 grid gap-3 sm:grid-cols-3">
+                                <li class="flex items-start gap-2.5 sm:flex-col sm:gap-2">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">1</span>
+                                    <p class="text-xs leading-relaxed text-ink-muted"><strong class="text-ink">Klik tombol WhatsApp</strong> untuk membuka ruang chat resmi kami.</p>
+                                </li>
+                                <li class="flex items-start gap-2.5 sm:flex-col sm:gap-2">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">2</span>
+                                    <p class="text-xs leading-relaxed text-ink-muted"><strong class="text-ink">Sampaikan kebutuhan</strong> seperti produk, estimasi tonase, dan kota tujuan.</p>
+                                </li>
+                                <li class="flex items-start gap-2.5 sm:flex-col sm:gap-2">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">3</span>
+                                    <p class="text-xs leading-relaxed text-ink-muted"><strong class="text-ink">Terima penawaran</strong> harga, opsi sampel, dan jadwal kirim.</p>
+                                </li>
+                            </ol>
+                        </div>
+
+                        @if($contactHours !== '')
+                            <p class="mt-5 flex items-center gap-2 text-xs text-ink-muted">
+                                <i class="fa-regular fa-clock text-brand"></i>
+                                <span>Jam layanan: <strong class="text-ink">{{ $contactHours }}</strong></span>
                             </p>
-                            <p class="mt-2 text-xs text-ink-muted">
-                                Email konfirmasi telah dikirim ke alamat Anda. Untuk percepatan diskusi sampel atau jadwal kirim, Anda juga dapat meneruskan kode RFQ ke WhatsApp Sales kami:
+                        @endif
+                    </div>
+                @else
+                    <div class="rounded-3xl border border-hairline bg-surface p-6 shadow-[0_12px_34px_rgba(16,78,124,0.08)] sm:p-8">
+                        <div class="border-b border-hairline pb-5">
+                            <span class="puj-highlight-block text-[11px] uppercase tracking-wider">Hubungi Kami</span>
+                            <h2 class="mt-2 text-2xl font-extrabold text-ink">Layanan Pelanggan</h2>
+                            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                                Untuk pertanyaan harga, ketersediaan produk, dan kemitraan pasokan, silakan hubungi tim kami melalui kontak resmi yang tersedia.
                             </p>
-                            @if($waNumber !== '')
-                                <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode("Halo Sales PT. Phalosari Unggul Jaya, saya baru mengirim permintaan penawaran {$qs['reference_code']} untuk {$qs['company']} ({$qs['products']}, estimasi {$qs['volume']}, tujuan {$qs['city']}).") }}"
+                        </div>
+
+                        @if($preselectedProduct !== '')
+                            <div class="mt-5 flex items-center gap-3 rounded-2xl border border-brand-bright/30 bg-brand-soft px-4 py-3 text-sm text-ink">
+                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand text-xs text-white">
+                                    <i class="fa-solid fa-box-open"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-brand">Produk Dipilih</p>
+                                    <p class="truncate font-extrabold text-ink">{{ $preselectedProduct }}</p>
+                                </div>
+                            </div>
+                        @endif
+
+                        @if(filled($settings['contact_email'] ?? null))
+                            <a href="mailto:{{ $settings['contact_email'] }}?subject={{ rawurlencode($preselectedProduct !== '' ? 'Permintaan Penawaran: '.$preselectedProduct : 'Permintaan Penawaran Produk') }}"
+                               class="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-brand p-5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-dark">
+                                <div class="flex items-center gap-4 min-w-0">
+                                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-xl text-white">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-semibold text-sky-100">Email Resmi</p>
+                                        <p class="truncate text-base font-extrabold text-white">{{ $settings['contact_email'] }}</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right shrink-0"></i>
+                            </a>
+                        @endif
+
+                        @if($contactHours !== '')
+                            <p class="mt-5 flex items-center gap-2 text-xs text-ink-muted">
+                                <i class="fa-regular fa-clock text-brand"></i>
+                                <span>Jam layanan: <strong class="text-ink">{{ $contactHours }}</strong></span>
+                            </p>
+                        @endif
+                    </div>
+                @endif
+
+                @if($salesContacts !== [])
+                    <div class="rounded-3xl border border-hairline bg-surface p-6 shadow-[0_12px_34px_rgba(16,78,124,0.08)] sm:p-8" id="kontak-sales">
+                        <div class="border-b border-hairline pb-5">
+                            <span class="puj-highlight-block text-[11px] uppercase tracking-wider">Tim Sales</span>
+                            <h2 class="mt-2 text-2xl font-extrabold text-ink">Kontak Sales</h2>
+                            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                                Hubungi tim Sales kami sesuai wilayah Anda untuk diskusi harga, jadwal pengiriman, maupun kerja sama pasokan rutin.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 grid gap-3.5 sm:grid-cols-2">
+                            @foreach($salesContacts as $sales)
+                                @php
+                                    $parts = array_map('trim', explode(' - ', $sales['label'], 2));
+                                    $salesName = $parts[0] !== '' ? $parts[0] : $sales['label'];
+                                    $salesArea = $parts[1] ?? null;
+                                    $salesMessage = $preselectedProduct !== ''
+                                        ? "Halo {$salesName} (Sales PT. Phalosari Unggul Jaya), saya ingin meminta penawaran untuk produk: {$preselectedProduct}."
+                                        : "Halo {$salesName} (Sales PT. Phalosari Unggul Jaya), saya ingin berkonsultasi mengenai harga, stok, dan pemesanan produk daging ayam.";
+                                    $salesHref = 'https://wa.me/'.$sales['digits'].'?text='.rawurlencode($salesMessage);
+                                @endphp
+                                <a href="{{ $salesHref }}"
                                    target="_blank"
                                    rel="noopener"
-                                   class="mt-3 inline-flex items-center gap-2 rounded-full bg-verified px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-600">
-                                    <i class="fa-brands fa-whatsapp"></i>
-                                    <span>Teruskan ke WhatsApp Sales</span>
+                                   class="group flex flex-col justify-between gap-3 rounded-2xl border border-hairline bg-canvas p-4 transition duration-200 hover:-translate-y-0.5 hover:border-verified hover:bg-verified-soft/40">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-verified text-xl text-white">
+                                                <i class="fa-brands fa-whatsapp"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="truncate text-sm font-extrabold text-ink">{{ $salesName }}</p>
+                                                <p class="font-mono text-xs font-bold tracking-tight text-ink-muted">+{{ $sales['phone'] }}</p>
+                                            </div>
+                                        </div>
+                                        @if($salesArea)
+                                            <span class="shrink-0 rounded-full bg-brand-soft px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-brand">{{ $salesArea }}</span>
+                                        @endif
+                                    </div>
+                                    <div class="flex items-center justify-between border-t border-hairline/70 pt-2.5 text-xs font-bold text-verified">
+                                        <span>Chat via WhatsApp</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px] transition-transform duration-200 group-hover:translate-x-0.5"></i>
+                                    </div>
                                 </a>
-                            @endif
+                            @endforeach
                         </div>
-                    @endif
-
-                    @if($errors->any())
-                        <div class="puj-alert-error mt-6">
-                            <p class="flex items-center gap-2 font-bold"><i class="fa-solid fa-circle-exclamation"></i> Mohon lengkapi data berikut:</p>
-                            <ul class="mt-1.5 list-disc space-y-1 pl-5">
-                                @foreach($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('quotes.store') }}" class="mt-6 space-y-7">
-                        @csrf
-                        <div class="hidden" aria-hidden="true">
-                            <label for="website">Website</label>
-                            <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
-                        </div>
-
-                        {{-- Step 1 --}}
-                        <div>
-                            <p class="flex items-center gap-2.5 text-sm font-extrabold text-ink">
-                                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">1</span>
-                                Informasi Perusahaan
-                            </p>
-                            <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                                <div>
-                                    <label for="name" class="puj-label">Nama Lengkap PIC <span class="text-crimson">*</span></label>
-                                    <input id="name" name="name" type="text" required value="{{ old('name') }}" placeholder="cth: Budi Santoso" class="puj-input mt-1.5">
-                                </div>
-                                <div>
-                                    <label for="company" class="puj-label">Nama Perusahaan / Usaha <span class="text-crimson">*</span></label>
-                                    <input id="company" name="company" type="text" required value="{{ old('company') }}" placeholder="cth: CV Boga Nusantara" class="puj-input mt-1.5">
-                                </div>
-                                <div>
-                                    <label for="business_type" class="puj-label">Jenis Usaha <span class="text-crimson">*</span></label>
-                                    <select id="business_type" name="business_type" required class="puj-input mt-1.5">
-                                        <option value="">-- Pilih Jenis Usaha --</option>
-                                        @foreach($businessTypes as $val => $label)
-                                            <option value="{{ $val }}" @selected(old('business_type') === $val)>{{ $label }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="destination_city" class="puj-label">Kota Tujuan Pengiriman <span class="text-crimson">*</span></label>
-                                    <input id="destination_city" name="destination_city" type="text" required value="{{ old('destination_city') }}" placeholder="cth: Surabaya / Jakarta" class="puj-input mt-1.5">
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Step 2 --}}
-                        <div class="border-t border-hairline pt-6">
-                            <p class="flex items-center gap-2.5 text-sm font-extrabold text-ink">
-                                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">2</span>
-                                Kontak &amp; Estimasi Volume
-                            </p>
-                            <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                                <div>
-                                    <label for="email" class="puj-label">Email Bisnis <span class="text-crimson">*</span></label>
-                                    <input id="email" name="email" type="email" required value="{{ old('email') }}" placeholder="purchasing@perusahaan.co.id" class="puj-input mt-1.5">
-                                </div>
-                                <div>
-                                    <label for="whatsapp" class="puj-label">Nomor WhatsApp Aktif <span class="text-crimson">*</span></label>
-                                    <input id="whatsapp" name="whatsapp" type="text" required value="{{ old('whatsapp') }}" placeholder="081234567890" class="puj-input mt-1.5">
-                                </div>
-                                <div class="sm:col-span-2">
-                                    <label for="monthly_volume" class="puj-label">Perkiraan Volume Kebutuhan per Bulan <span class="text-crimson">*</span></label>
-                                    <select id="monthly_volume" name="monthly_volume" required class="puj-input mt-1.5">
-                                        <option value="">-- Pilih Estimasi Volume --</option>
-                                        @foreach(['100 – 500 kg / bulan', '500 kg – 1 Ton / bulan', '1 – 3 Ton / bulan', '3 – 10 Ton / bulan', '> 10 Ton / bulan'] as $vol)
-                                            <option value="{{ $vol }}" @selected(old('monthly_volume') === $vol)>{{ $vol }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Step 3 --}}
-                        <div class="border-t border-hairline pt-6">
-                            <p class="flex items-center gap-2.5 text-sm font-extrabold text-ink">
-                                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">3</span>
-                                Kebutuhan Produk &amp; Catatan
-                            </p>
-                            <div class="mt-4">
-                                <span class="puj-label">Produk yang Diminati <span class="font-semibold text-ink-muted">(bisa pilih lebih dari satu)</span> <span class="text-crimson">*</span></span>
-                                <div class="mt-2.5 grid max-h-96 gap-1.5 overflow-y-auto rounded-2xl border border-hairline bg-canvas p-2.5 sm:grid-cols-2">
-                                    @foreach($products as $product)
-                                        <label class="puj-check-card">
-                                            <input type="checkbox"
-                                                   name="interested_products[]"
-                                                   value="{{ $product->name }}"
-                                                   @checked(in_array($product->name, $selectedProducts, true))
-                                                   class="puj-checkbox">
-                                            <span class="min-w-0">
-                                                <strong class="block text-xs font-bold leading-snug text-ink">{{ $product->name }}</strong>
-                                                <span class="mt-0.5 block font-mono text-[10px] text-ink-muted">{{ collect([$product->category?->name, $product->weight_per_pcs])->filter()->implode(' · ') }}</span>
-                                            </span>
-                                        </label>
-                                    @endforeach
-                                </div>
-                            </div>
-
-                            <div class="mt-4">
-                                <label for="notes" class="puj-label">Catatan Spesifikasi / Jadwal Kirim</label>
-                                <textarea id="notes" name="notes" rows="3" placeholder="cth: Butuh kondisi fresh untuk kirim setiap Senin & Kamis pagi, atau butuh uji sampel..." class="puj-input puj-textarea mt-1.5">{{ old('notes') }}</textarea>
-                            </div>
-                        </div>
-
-                        <label class="flex items-start gap-2.5 text-xs leading-relaxed text-ink-muted">
-                            <input type="checkbox" name="privacy_agreed" value="1" required @checked(old('privacy_agreed')) class="puj-checkbox">
-                            <span>Saya menyetujui penyimpanan dan pemrosesan data kontak perusahaan saya untuk keperluan penawaran bisnis sesuai <a href="{{ route('privacy') }}" target="_blank" class="font-bold text-brand underline underline-offset-2">Kebijakan Privasi (UU PDP)</a>.</span>
-                        </label>
-
-                        <div class="border-t border-hairline pt-5">
-                            <button type="submit" class="puj-btn puj-btn-primary w-full !py-3.5">
-                                <span>Kirim Permintaan Penawaran</span>
-                                <i class="fa-solid fa-paper-plane text-xs"></i>
-                            </button>
-                            <p class="mt-3 text-center text-[11px] text-ink-muted">
-                                <i class="fa-solid fa-lock mr-1 text-brand"></i>
-                                Data Anda hanya digunakan untuk keperluan penawaran resmi.
-                            </p>
-                        </div>
-                    </form>
-                </div>
+                    </div>
+                @endif
             </div>
 
-            {{-- Right Column: PIN POST Frosted Pill Contact Cards & Map --}}
+            {{-- Right Column: Official Email, Locations & Map --}}
             <div class="space-y-6 lg:col-span-5" data-aos="fade-up" data-aos-delay="90">
                 <div class="rounded-3xl border border-hairline bg-gradient-to-b from-[#DFF1FC] to-stone-band p-6 shadow-xs">
                     <div class="flex items-center gap-2.5">
-                        <span class="puj-highlight-block text-lg">Kontak Resmi</span>
+                        <span class="puj-highlight-block text-lg">Informasi &amp; Lokasi</span>
                     </div>
 
                     <div class="mt-5 space-y-3">
-                        @foreach($waContacts as $contact)
-                            <a href="https://wa.me/{{ $contact['digits'] }}" target="_blank" rel="noopener" class="puj-glass-pill flex items-center gap-3.5 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-verified">
-                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-verified text-xl text-white">
-                                    <i class="fa-brands fa-whatsapp"></i>
-                                </div>
-                                <div class="min-w-0 flex-1">
-                                    <p class="text-[11px] font-semibold text-ink-muted">{{ $contact['label'] }}</p>
-                                    <p class="font-mono text-sm font-extrabold tracking-tight text-ink sm:text-base">+{{ $contact['phone'] }}</p>
-                                </div>
-                            </a>
-                        @endforeach
-
                         @if(filled($settings['contact_email'] ?? null))
                             <a href="mailto:{{ $settings['contact_email'] }}" class="puj-glass-pill flex items-center gap-3.5 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-bright">
                                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-lg text-white">
@@ -249,7 +274,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
 

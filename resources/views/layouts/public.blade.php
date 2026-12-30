@@ -192,11 +192,21 @@
                         <span>Katalog PDF</span>
                     </button>
                 @endif
-                <a href="{{ route('contact') }}#form-penawaran"
-                   class="puj-action-pill puj-action-pill-solid hidden !px-3.5 !py-2 sm:inline-flex">
-                    <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                    <span>Minta Penawaran</span>
-                </a>
+                @if($waNumber !== '')
+                    <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta penawaran harga produk.') }}"
+                       target="_blank"
+                       rel="noopener"
+                       class="hidden items-center gap-2 rounded-full bg-verified px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-emerald-600 sm:inline-flex">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>WhatsApp CS</span>
+                    </a>
+                @else
+                    <a href="{{ route('contact') }}"
+                       class="puj-action-pill puj-action-pill-solid hidden !px-3.5 !py-2 sm:inline-flex">
+                        <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                        <span>Hubungi Kami</span>
+                    </a>
+                @endif
                 <button type="button"
                         @click="mobileMenu = !mobileMenu"
                         class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-surface text-ink transition hover:border-brand-bright hover:text-brand xl:hidden"
@@ -247,17 +257,28 @@
                     <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
                 </a>
                 <a href="{{ route('contact') }}" @click="mobileMenu = false" class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition {{ request()->routeIs('contact') ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-stone-band' }}">
-                    <span>Kontak &amp; Penawaran</span>
+                    <span>Kontak</span>
                     <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
                 </a>
             </nav>
 
             <div class="mt-4 grid gap-2.5 border-t border-hairline pt-4">
-                <a href="{{ route('contact') }}#form-penawaran" @click="mobileMenu = false"
-                   class="puj-action-pill puj-action-pill-solid w-full justify-center !py-3 sm:hidden">
-                    <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                    <span>Minta Penawaran Harga</span>
-                </a>
+                @if($waNumber !== '')
+                    <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta penawaran harga produk.') }}"
+                       target="_blank"
+                       rel="noopener"
+                       @click="mobileMenu = false"
+                       class="flex w-full items-center justify-center gap-2 rounded-full bg-verified px-4 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-600 sm:hidden">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Chat WhatsApp CS</span>
+                    </a>
+                @else
+                    <a href="{{ route('contact') }}" @click="mobileMenu = false"
+                       class="puj-action-pill puj-action-pill-solid w-full justify-center !py-3 sm:hidden">
+                        <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                        <span>Hubungi Kami</span>
+                    </a>
+                @endif
                 @if($hasCatalogPdf)
                     <button type="button" @click="mobileMenu = false; catalogModal = true"
                             class="flex w-full items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2.5 text-sm font-bold text-ink transition hover:border-brand-bright hover:text-brand">
@@ -347,7 +368,7 @@
                         <li><a href="{{ route('certifications') }}" class="transition hover:text-white">Sertifikasi Mutu</a></li>
                         <li><a href="{{ route('articles.index') }}" class="transition hover:text-white">Artikel</a></li>
                         <li><a href="{{ route('careers.index') }}" class="transition hover:text-white">Karir</a></li>
-                        <li><a href="{{ route('contact') }}" class="transition hover:text-white">Kontak &amp; Penawaran</a></li>
+                        <li><a href="{{ route('contact') }}" class="transition hover:text-white">Kontak</a></li>
                     </ul>
                 </div>
 

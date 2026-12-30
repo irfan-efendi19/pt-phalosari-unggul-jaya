@@ -114,6 +114,8 @@ test('admin can clear the WhatsApp contact list to hide WhatsApp on the public s
     $this->actingAs($admin);
 
     $setting = Setting::query()->where('key', 'contact_whatsapp_contacts')->firstOrFail();
+    Setting::query()->where('key', 'contact_sales_contacts')->firstOrFail()
+        ->update(['value' => '']);
 
     Livewire::test(EditSetting::class, ['record' => $setting->getRouteKey()])
         ->fillForm([
@@ -134,6 +136,46 @@ test('admin can clear the WhatsApp contact list to hide WhatsApp on the public s
         ->assertOk()
         ->assertDontSee('https://wa.me/', false)
         ->assertDontSee('+6285-8888-8888');
+});
+
+test('contact page renders sales contacts independently and admin can edit them', function (): void {
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertSee('Kontak Sales')
+        ->assertSee('Pak Azman')
+        ->assertSee('Surabaya')
+        ->assertSee('+62813-3046-3217')
+        ->assertSee('https://wa.me/6281330463217', false)
+        ->assertSee('Pak Rio')
+        ->assertSee('+62821-3141-8833')
+        ->assertSee('https://wa.me/6282131418833', false)
+        ->assertSee('Pak Yudi')
+        ->assertSee('Krian')
+        ->assertSee('+62813-5990-4377')
+        ->assertSee('https://wa.me/6281359904377', false);
+
+    $admin = User::query()->where('role', 'super_admin')->firstOrFail();
+    $this->actingAs($admin);
+
+    $setting = Setting::query()->where('key', 'contact_sales_contacts')->firstOrFail();
+
+    Livewire::test(EditSetting::class, ['record' => $setting->getRouteKey()])
+        ->fillForm([
+            'sales_contacts' => [
+                ['label' => 'Pak Budi - Sidoarjo', 'phone' => '0812-9999-0000'],
+            ],
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($setting->fresh()->value)->toBe('Pak Budi - Sidoarjo: 62812-9999-0000');
+
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertSee('Pak Budi')
+        ->assertSee('Sidoarjo')
+        ->assertSee('+62812-9999-0000')
+        ->assertDontSee('Pak Azman');
 });
 
 test('admin can clear the primary WhatsApp number to remove the contact', function (): void {

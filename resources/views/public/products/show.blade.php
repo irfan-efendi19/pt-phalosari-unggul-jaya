@@ -241,20 +241,20 @@
                     {{-- CTA Actions --}}
                     <div class="mt-8 border-t border-hairline pt-6">
                         <div class="flex flex-wrap items-center gap-3">
-                            <a href="{{ route('contact', ['produk' => $product->name]) }}#form-penawaran"
-                               class="puj-action-pill puj-action-pill-solid !px-6 !py-3.5 !text-sm">
-                                <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                <span>Minta Penawaran Produk Ini</span>
-                            </a>
                             @if($waNumber !== '')
                                 <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode($waText) }}"
                                    target="_blank"
                                    rel="noopener"
-                                   class="puj-btn puj-btn-wa">
-                                    <i class="fa-brands fa-whatsapp text-base"></i>
-                                    <span>Tanya via WhatsApp</span>
+                                   class="puj-btn puj-btn-wa !px-6 !py-3.5 !text-sm">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    <span>Minta Penawaran via WhatsApp</span>
                                 </a>
                             @endif
+                            <a href="{{ route('contact', ['produk' => $product->name]) }}"
+                               class="puj-action-pill !px-5 !py-3.5 !text-sm">
+                                <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                <span>Halaman Kontak</span>
+                            </a>
                         </div>
                         <div class="mt-5 grid gap-2.5 text-[11px] font-semibold text-ink-muted sm:grid-cols-3">
                             <span class="inline-flex items-center gap-2 rounded-xl bg-surface px-3 py-2 ring-1 ring-hairline">

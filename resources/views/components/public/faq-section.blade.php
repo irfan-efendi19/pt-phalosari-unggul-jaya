@@ -54,19 +54,19 @@
                             </div>
                         </div>
                         <div class="mt-4 flex flex-wrap items-center gap-2.5">
-                            <a href="{{ route('contact') }}#form-penawaran" class="puj-action-pill puj-action-pill-solid">
-                                <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                <span>Tanya Tim Sales</span>
-                            </a>
                             @if($waNumber !== '')
                                 <a href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin bertanya mengenai pasokan produk daging ayam.') }}"
                                    target="_blank"
                                    rel="noopener"
-                                   class="inline-flex items-center gap-2 rounded-full border border-hairline bg-verified-soft px-4 py-2 text-xs font-bold text-verified transition hover:bg-verified hover:text-white">
+                                   class="inline-flex items-center gap-2 rounded-full bg-verified px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-600">
                                     <i class="fa-brands fa-whatsapp text-sm"></i>
-                                    <span>Chat WhatsApp</span>
+                                    <span>Chat WhatsApp CS</span>
                                 </a>
                             @endif
+                            <a href="{{ route('contact') }}" class="puj-action-pill">
+                                <span class="puj-action-pill-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                <span>Lihat Kontak</span>
+                            </a>
                         </div>
                     </div>
                 </div>

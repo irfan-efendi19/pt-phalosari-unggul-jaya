@@ -41,6 +41,13 @@ class EditSetting extends EditRecord
                     'phone' => $contact['phone'],
                 ])
                 ->all();
+        } elseif ($key === SettingForm::SALES_CONTACTS_KEY) {
+            $data['sales_contacts'] = collect(Setting::contactLines($value))
+                ->map(fn (array $contact): array => [
+                    'label' => $contact['label'],
+                    'phone' => $contact['phone'],
+                ])
+                ->all();
         } elseif ($key === SettingForm::ADDRESS_KEY) {
             $data['setting_textarea'] = $value;
         } elseif ($key === SettingForm::CATALOG_PDF_KEY) {
@@ -76,6 +83,19 @@ class EditSetting extends EditRecord
                 ->implode("\n");
 
             unset($data['whatsapp_contacts']);
+        } elseif ($key === SettingForm::SALES_CONTACTS_KEY) {
+            $rows = is_array($data['sales_contacts'] ?? null) ? $data['sales_contacts'] : [];
+
+            $contacts = collect($rows)
+                ->filter(fn ($row): bool => is_array($row) && filled($row['label'] ?? null) && filled($row['phone'] ?? null))
+                ->map(fn (array $row): string => trim((string) $row['label']).': '.trim((string) $row['phone']))
+                ->implode("\n");
+
+            $data['value'] = collect(Setting::contactLines($contacts))
+                ->map(fn (array $contact): string => $contact['label'].': '.$contact['phone'])
+                ->implode("\n");
+
+            unset($data['sales_contacts']);
         } elseif ($key === SettingForm::ADDRESS_KEY) {
             $data['value'] = $data['setting_textarea'] ?? $data['value'] ?? '';
             unset($data['setting_textarea']);

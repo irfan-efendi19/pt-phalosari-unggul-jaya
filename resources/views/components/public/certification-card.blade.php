@@ -203,11 +203,24 @@
                 <i class="fa-solid fa-arrow-down text-[10px]"></i>
             </a>
         @elseif(! $hasDocument)
-            <a href="{{ route('contact') }}#form-penawaran"
-               class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-brand transition hover:text-brand-dark">
-                <span>Minta Salinan</span>
-                <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </a>
+            @php
+                $certCardWaNumber = \App\Models\Setting::primaryWhatsAppContact()['digits'] ?? '';
+            @endphp
+            @if($certCardWaNumber !== '')
+                <a href="https://wa.me/{{ $certCardWaNumber }}?text={{ rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta salinan dokumen sertifikasi: '.$certification->title.'.') }}"
+                   target="_blank"
+                   rel="noopener"
+                   class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-verified transition hover:text-emerald-700">
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
+                    <span>Minta Salinan</span>
+                </a>
+            @else
+                <a href="{{ route('contact') }}"
+                   class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-brand transition hover:text-brand-dark">
+                    <span>Minta Salinan</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            @endif
         @endif
     </div>
 </article>

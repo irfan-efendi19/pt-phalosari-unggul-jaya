@@ -21,6 +21,8 @@ class SettingForm
 {
     public const WHATSAPP_CONTACTS_KEY = 'contact_whatsapp_contacts';
 
+    public const SALES_CONTACTS_KEY = 'contact_sales_contacts';
+
     public const ADDRESS_KEY = 'contact_address';
 
     public const CATALOG_PDF_KEY = 'catalog_pdf';
@@ -46,6 +48,7 @@ class SettingForm
     public static function isCustomKey(?string $key): bool
     {
         return $key === self::WHATSAPP_CONTACTS_KEY
+            || $key === self::SALES_CONTACTS_KEY
             || $key === self::ADDRESS_KEY
             || $key === self::CATALOG_PDF_KEY
             || $key === self::MAINTENANCE_MODE_KEY
@@ -103,6 +106,26 @@ class SettingForm
                         ->defaultItems(0)
                         ->columnSpanFull()
                         ->visible(fn ($record): bool => $record?->key === self::WHATSAPP_CONTACTS_KEY),
+
+                    Repeater::make('sales_contacts')
+                        ->label(fn ($record): string => $record->label ?? 'Daftar Kontak Sales')
+                        ->helperText('Tampil pada bagian Kontak Sales di halaman Kontak. Gunakan format nama dan wilayah, misalnya "Pak Azman - Surabaya". Kosongkan daftar untuk menyembunyikan bagian Kontak Sales.')
+                        ->schema([
+                            TextInput::make('label')
+                                ->label('Nama & Wilayah')
+                                ->placeholder('Pak Azman - Surabaya'),
+                            TextInput::make('phone')
+                                ->label('Nomor WhatsApp')
+                                ->placeholder('62813-3046-3217')
+                                ->helperText('Boleh diawali 08 atau 62; otomatis dinormalisasi ke format 62. Kosongkan nomor untuk menghapus kontak saat disimpan.')
+                                ->tel(),
+                        ])
+                        ->itemLabel(fn (array $state): ?string => filled($state['label'] ?? null) ? (string) $state['label'] : null)
+                        ->columns(2)
+                        ->addActionLabel('Tambah kontak sales')
+                        ->defaultItems(0)
+                        ->columnSpanFull()
+                        ->visible(fn ($record): bool => $record?->key === self::SALES_CONTACTS_KEY),
 
                     Textarea::make('setting_textarea')
                         ->label(fn (?Setting $record): string => $record instanceof Setting ? $record->label : 'Nilai Pengaturan')

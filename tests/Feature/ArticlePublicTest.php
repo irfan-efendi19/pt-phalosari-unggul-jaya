@@ -4,6 +4,7 @@ use App\Models\Article;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
@@ -148,6 +149,11 @@ test('article detail sanitizes scripts shows max 3 related articles share button
         'title' => 'Artikel Kategori Berbeda',
     ]);
 
+    Setting::query()->updateOrCreate(
+        ['key' => 'contact_whatsapp_contacts'],
+        ['group' => 'contact', 'label' => 'Daftar Kontak WhatsApp Resmi', 'type' => 'textarea', 'value' => 'CS Test: 0812-3456-7890'],
+    );
+
     $response = $this->get(route('articles.show', $article))->assertOk();
     $response->assertSee('Konten aman.')
         ->assertDontSee('<script>window.__xss=true</script>', false)
@@ -167,17 +173,19 @@ test('article detail sanitizes scripts shows max 3 related articles share button
         ->assertSee('aria-label="Bagikan ke LinkedIn"', false)
         ->assertSee('fa-link', false)
         ->assertSee('Minta Penawaran')
-        ->assertSee(route('contact', ['produk' => $product->name]).'#form-penawaran', false)
+        ->assertSee('https://wa.me/6281234567890?text='.rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta penawaran untuk produk: '.$product->name.'.'), false)
         ->assertDontSee($otherArticle->title);
 
     // Ensure max 3 related articles shown
     expect(substr_count($response->getContent(), 'Baca Selengkapnya'))->toBe(3);
 
-    // Visiting the quote link pre-selects the product name in contact form
+    // Visiting the contact link with a product query shows it in the WhatsApp CS card
     $this->get(route('contact', ['produk' => $product->name]))
         ->assertOk()
-        ->assertSee('value="'.$product->name.'"', false)
-        ->assertSee('checked', false);
+        ->assertSee('WhatsApp Customer Service')
+        ->assertSee($product->name)
+        ->assertSee('https://wa.me/6281234567890?text='.rawurlencode('Halo Tim Customer Service PT. Phalosari Unggul Jaya, saya ingin meminta penawaran untuk produk: '.$product->name.'.'), false)
+        ->assertDontSee('Formulir Permintaan Penawaran');
 });
 
 test('home page shows latest 3 articles with lazy 16:9 thumbnails and navigation links', function (): void {

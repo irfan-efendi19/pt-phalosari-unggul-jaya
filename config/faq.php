@@ -19,15 +19,15 @@ return [
         ],
         [
             'question' => 'Apakah bisa memesan potongan khusus, gramasi tertentu, atau marinasi?',
-            'answer' => 'Bisa. Kami melayani kebutuhan potongan kustom, grading bobot, marinasi standar Horeca/QSR, serta kemasan food-grade sesuai spesifikasi usaha Anda. Silakan cantumkan detail kebutuhan pada formulir permintaan penawaran agar tim Sales kami dapat menyesuaikan spesifikasi dan jadwal produksi.',
+            'answer' => 'Bisa. Kami melayani kebutuhan potongan kustom, grading bobot, marinasi standar Horeca/QSR, serta kemasan food-grade sesuai spesifikasi usaha Anda. Silakan sampaikan detail kebutuhan langsung melalui WhatsApp Customer Service kami agar tim Sales dapat menyesuaikan spesifikasi dan jadwal produksi.',
         ],
         [
             'question' => 'Bagaimana cara menjaga kesegaran produk selama penyimpanan dan pengiriman?',
             'answer' => 'Seluruh proses pengolahan berlangsung dalam ruang berpendingin dan rantai dingin terkendali dengan pilihan pembekuan cepat ABF serta penyimpanan beku di cold storage (−18°C s.d. −20°C). Pengiriman dilakukan menggunakan armada berpendingin dengan label batch dan tanggal produksi.',
         ],
         [
-            'question' => 'Bagaimana cara mengajukan permintaan penawaran harga (RFQ)?',
-            'answer' => 'Anda dapat mengisi Formulir Permintaan Penawaran di halaman Kontak dengan mencantumkan jenis usaha, produk yang diminati, perkiraan volume bulanan, dan kota tujuan pengiriman. Tim Sales kami akan merespons dalam 1×24 jam hari kerja, atau Anda dapat menghubungi kami langsung melalui WhatsApp resmi.',
+            'question' => 'Bagaimana cara mengajukan permintaan penawaran harga?',
+            'answer' => 'Anda tidak perlu mengisi formulir panjang. Cukup klik tombol WhatsApp Customer Service di situs atau halaman Kontak, lalu sebutkan produk yang diminati, perkiraan kebutuhan, dan kota tujuan pengiriman. Tim kami akan merespons dengan informasi harga dan jadwal kirim pada jam operasional.',
         ],
         [
             'question' => 'Apakah tersedia dokumen CoA atau kunjungan audit pabrik (plant visit)?',

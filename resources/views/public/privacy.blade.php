@@ -23,7 +23,7 @@
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft font-mono text-xs font-bold text-brand">01</span>
                 <div>
                     <h2 class="text-base font-extrabold text-ink">Data yang Kami Kumpulkan</h2>
-                    <p class="mt-1.5">Kami mengumpulkan data identitas kontak bisnis (nama, nama perusahaan, email, nomor WhatsApp, kota tujuan pengiriman) melalui formulir permintaan penawaran, unduhan katalog, serta data lamaran kerja (nama, kontak, pendidikan, dan berkas CV) melalui halaman Karir.</p>
+                    <p class="mt-1.5">Kami mengumpulkan data identitas kontak bisnis (nama, nama perusahaan, email, nomor WhatsApp, kota tujuan pengiriman) melalui komunikasi WhatsApp, unduhan katalog, serta data lamaran kerja (nama, kontak, pendidikan, dan berkas CV) melalui halaman Karir.</p>
                 </div>
             </div>
             <div class="flex gap-4 border-t border-hairline pt-8">
