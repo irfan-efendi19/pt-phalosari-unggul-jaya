@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ProductCategories\Schemas;
 
 use App\Filament\Support\OptimizedFileUpload;
+use App\Models\Product;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Textarea;
@@ -42,11 +43,17 @@ class ProductCategoryForm
                         ->valueLabel('Keterangan')
                         ->addActionLabel('Tambah Subkategori')
                         ->columnSpanFull(),
-                    OptimizedFileUpload::configureImage(
-                        FileUpload::make('image')
-                            ->label('Foto Kategori')
-                            ->columnSpanFull(),
-                        directory: 'categories',
+                    OptimizedFileUpload::configureOgImageCropper(
+                        OptimizedFileUpload::configureImage(
+                            FileUpload::make('image')
+                                ->label('Foto Kategori')
+                                ->helperText('Otomatis membuka Cropper.js ukuran Open Graph 1200×630 px dan dikonversi ke WebP.')
+                                ->columnSpanFull(),
+                            directory: 'categories',
+                        ),
+                        width: Product::OG_IMAGE_WIDTH,
+                        height: Product::OG_IMAGE_HEIGHT,
+                        enforceAspectRatio: true,
                     ),
                     Toggle::make('is_active')
                         ->label('Aktif Ditampilkan')

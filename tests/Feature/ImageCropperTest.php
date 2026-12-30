@@ -1,6 +1,7 @@
 <?php
 
 use App\Filament\Resources\Articles\Pages\CreateArticle;
+use App\Filament\Resources\ProductCategories\Pages\EditProductCategory;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Models\Article;
 use App\Models\Category;
@@ -186,6 +187,64 @@ test('article manual thumbnail rejects non-og aspect ratio and accepts 1200x630'
         ->and($article->thumbnail_path)->toEndWith('.webp');
 
     $savedImage = ImageManager::gd()->read(Storage::disk('public')->get($article->thumbnail_path));
+    expect($savedImage->width())->toBe(1200)
+        ->and($savedImage->height())->toBe(630);
+});
+
+test('edit product category form configures cropper.js for og image size and enforces 1200x630', function (): void {
+    $admin = User::factory()->create(['role' => 'super_admin', 'is_active' => true]);
+    $category = ProductCategory::query()->create([
+        'name' => 'Kategori Crop Edit',
+        'slug' => 'kategori-crop-edit',
+        'sort_order' => 1,
+        'is_active' => true,
+    ]);
+    $this->actingAs($admin);
+
+    $component = Livewire::test(EditProductCategory::class, ['record' => $category->getRouteKey()]);
+    $form = $component->instance()->form;
+
+    /** @var FileUpload $image */
+    $image = $form->getComponent(fn ($c): bool => $c instanceof FileUpload && $c->getName() === 'image');
+    expect($image)->toBeInstanceOf(FileUpload::class)
+        ->and($image->hasImageEditor())->toBeTrue()
+        ->and($image->getImageEditorMode())->toBe(1)
+        ->and($image->getImageAspectRatio())->toBe('1200:630')
+        ->and($image->shouldAutomaticallyOpenImageEditorForAspectRatio())->toBeTrue()
+        ->and($image->shouldAutomaticallyCropImagesToAspectRatio())->toBeTrue()
+        ->and($image->getAutomaticallyResizeImagesWidth())->toBe('1200')
+        ->and($image->getAutomaticallyResizeImagesHeight())->toBe('630')
+        ->and($image->shouldAutomaticallyUpscaleImagesWhenResizing())->toBeFalse()
+        ->and($image->getImageEditorViewportWidth())->toBe(360)
+        ->and($image->getImageEditorViewportHeight())->toBe(189)
+        ->and($image->getImageEditorAspectRatioOptionsForJs())->toBe([])
+        ->and($image->getAcceptedFileTypes())->toContain('image/webp')
+        ->and($image->getAcceptedFileTypes())->not->toContain('image/*');
+
+    $this->get("/admin/product-categories/{$category->id}/edit")
+        ->assertOk()
+        ->assertSee('automaticallyOpenImageEditorForAspectRatio', false)
+        ->assertSee('Cropper.js', false)
+        ->assertSee('1200×630', false);
+
+    $component
+        ->fillForm([
+            'image' => UploadedFile::fake()->image('square.jpg', 800, 800),
+        ])
+        ->call('save')
+        ->assertHasFormErrors(['image']);
+
+    Livewire::test(EditProductCategory::class, ['record' => $category->getRouteKey()])
+        ->fillForm([
+            'image' => UploadedFile::fake()->image('og.jpg', 1200, 630),
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $category->refresh();
+    expect($category->image)->toEndWith('.webp');
+
+    $savedImage = ImageManager::gd()->read(Storage::disk('public')->get($category->image));
     expect($savedImage->width())->toBe(1200)
         ->and($savedImage->height())->toBe(630);
 });

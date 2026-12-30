@@ -367,8 +367,8 @@ test('filament admin forms optimize uploaded images to webp and keep pdf documen
 
     $this->actingAs($admin);
 
-    // Product Category image upload -> WebP
-    $categoryImage = UploadedFile::fake()->image('kategori.jpg', 2400, 1200);
+    // Product Category image upload (OG 1200:630 ratio) -> WebP
+    $categoryImage = UploadedFile::fake()->image('kategori.jpg', 2400, 1260);
     Livewire::test(CreateProductCategory::class)
         ->fillForm([
             'name' => 'Kategori WebP Test',
