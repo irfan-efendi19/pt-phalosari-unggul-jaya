@@ -267,6 +267,20 @@
                                 <i class="fa-solid fa-headset text-verified"></i>Sales responsif
                             </span>
                         </div>
+
+                        {{-- Share Buttons (icon-only) --}}
+                        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-5">
+                            <x-public.share-buttons
+                                :url="route('products.show', $product)"
+                                :title="$product->name"
+                                label="Bagikan Produk"
+                            />
+
+                            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand transition hover:text-brand-dark">
+                                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                                <span>Semua Produk</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

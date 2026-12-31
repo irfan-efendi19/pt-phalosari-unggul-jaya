@@ -127,7 +127,17 @@ test('product detail outputs 1200x630 Open Graph thumbnail metadata', function (
         ->assertSee('og:image:width" content="1200"', false)
         ->assertSee('og:image:height" content="630"', false)
         ->assertSee('og:image:type" content="image/webp"', false)
-        ->assertSee('twitter:image" content="'.$product->og_image_url.'"', false);
+        ->assertSee('twitter:image" content="'.$product->og_image_url.'"', false)
+        ->assertSee('Bagikan Produk')
+        ->assertSee('facebook.com/sharer/sharer.php', false)
+        ->assertSee('wa.me/?text=', false)
+        ->assertSee('x.com/intent/tweet', false)
+        ->assertSee('linkedin.com/sharing/share-offsite', false)
+        ->assertSee('aria-label="Bagikan ke Facebook"', false)
+        ->assertSee('aria-label="Bagikan ke WhatsApp"', false)
+        ->assertSee('aria-label="Bagikan ke X"', false)
+        ->assertSee('aria-label="Bagikan ke LinkedIn"', false)
+        ->assertSee('fa-link', false);
 });
 
 test('catalog pdf download returns pdf and records download metric', function (): void {
