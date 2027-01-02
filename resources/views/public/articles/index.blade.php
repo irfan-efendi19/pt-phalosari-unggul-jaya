@@ -150,9 +150,7 @@
             </div>
 
             @if($articles->hasPages())
-                <nav aria-label="Navigasi halaman artikel" class="mt-12 flex items-center justify-center">
-                    {{ $articles->links() }}
-                </nav>
+                {{ $articles->links('components.public.pagination') }}
             @endif
         @endif
     </section>
