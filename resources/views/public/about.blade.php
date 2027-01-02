@@ -79,6 +79,8 @@
         </div>
     </section>
 
+    <x-public.company-profile-video />
+
     {{-- Fasilitas Produksi Lengkap (PRD.md 01-08) --}}
     <section id="fasilitas-produksi" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-aos="fade-up">
